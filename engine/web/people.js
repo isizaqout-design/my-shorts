@@ -12,6 +12,11 @@ export const OUTFITS = {
   delivery: { jacket: "#d63a2f", pants: "#2c2c38", boots: "#2b2b33", hat: "cap", cap: "#d63a2f", skin: "#e0b48f" },
   dave: { jacket: "#e9e4d8", pants: "#4a6a9a", boots: "#6b4a30", hat: "hair", hair: "#8a5a2a", skin: "#d9a47a", build: "stout" },
   lady: { jacket: "#b05ab0", pants: "#7a3e7a", boots: "#f2c6d6", hat: "hair", hair: "#e6e0d6", dress: "#b05ab0", skin: "#ecd0b6" },
+  ginger: { jacket: "#4f9a5a", pants: "#3e7a4a", boots: "#f4f1ea", hat: "hair", hair: "#d2622a", skin: "#d9a47a", build: "stout" },
+  sixc: { jacket: "#7a5ab0", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#1e1a18", skin: "#8a5a3c", moustache: "#1e1a18" },
+  sixcWife: { jacket: "#e2a03a", pants: "#b07a2a", boots: "#6b4a30", hat: "hair", hair: "#2a1a14", dress: "#e2a03a", skin: "#8a5a3c" },
+  sixcKid: { jacket: "#e45b4b", pants: "#3a5d9a", boots: "#f4f1ea", hat: "cap", cap: "#f2c14e", skin: "#8a5a3c" },
+  oldMan: { jacket: "#b8b2a6", pants: "#5a4a3a", boots: "#3a2a22", hat: "hair", hair: "#e6e0d6", skin: "#ecd0b6", moustache: "#e6e0d6" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -47,6 +52,13 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 50 * u, y - 4 * u], [x + 50 * u, y - 4 * u], [x + 50 * u, y + 8 * u], [x - 50 * u, y + 8 * u]], "#c9a66a", 2.4 * u);
     p.ell(x, y - 12 * u, 16 * u, 5 * u, "#d63a2f", 1.4 * u);
     for (const dx of [-38, 38]) p.ell(x + dx * u, y + 6 * u, 9 * u, 7 * u, "#ecd0b6", 2 * u);
+  } else if (kind === "key") {
+    // ring held in the fist, shaft up, tag "6C" hanging to the side
+    p.poly([[x - 34 * u, y - 4 * u], [x - 8 * u, y - 4 * u], [x - 8 * u, y + 16 * u], [x - 34 * u, y + 16 * u], [x - 42 * u, y + 6 * u]], "#f4efe0", 1.6 * u);
+    g.save(); g.fillStyle = "#c0302a"; g.font = `bold ${13 * u}px 'Archivo Black'`; g.textAlign = "center"; g.textBaseline = "middle"; const [tx, ty] = p.P ? p.P(x - 21 * u, y + 6 * u) : [x - 21 * u, y + 6 * u]; g.fillText("6C", tx, ty); g.restore();
+    p.poly([[x - 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 6 * u], [x - 2.5 * u, y - 6 * u]], "#e0b33a", 1.6 * u);
+    p.poly([[x + 2.5 * u, y - 30 * u], [x + 8 * u, y - 30 * u], [x + 8 * u, y - 25 * u], [x + 2.5 * u, y - 25 * u]], "#e0b33a", 1.4 * u);
+    p.ell(x, y, 8 * u, 8 * u, "#e0b33a", 2 * u); p.ell(x, y, 3 * u, 3 * u, "#5a4a2a", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -87,7 +99,7 @@ export const drawPerson = (g, o, s) => {
 export const person = (s) => {
   const o = typeof s.outfit === "string" ? OUTFITS[s.outfit] : s.outfit;
   const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
-  return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, shadow: s.shadow, opacity: s.opacity });
+  return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, rz: s.rz, shadow: s.shadow, opacity: s.opacity });
 };
 
 /** blink amount at frame f for a seed: quick 4-frame blinks every ~0.6-2.3 s */

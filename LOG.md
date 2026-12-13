@@ -35,7 +35,14 @@
   - tags: shorts, viral, fyp, foryou, foryoupage, trending, viral video, youtube shorts, trending shorts, viral shorts
   - TikTok/IG caption: At 2:13 AM a pizza I never ordered had a note in MY handwriting… 😳 Would you give it back? #viral #fyp #foryou #trending
   - also fixed in the engine this run: props.phone body was offset from its screen (now aligned); pizzaBox, plaque props; delivery/dave/lady outfits; knock/boxOut poses; person() opacity.
-- IN PROGRESS 2026-12-13 night-steps "My Smartwatch Said I Walked 1,200 Steps at 2:13 AM… I Was Asleep"
-  - script gate v1: originality 8 (smartwatch night-walk route to the neighbour's door; self-filmed sleep where I switch the camera off; none of the banned tropes), hook 9 (impossible personal data in line 1), escalation 8 (route -> neighbour hears breathing -> film myself -> I turn camera off -> key), twist 9 (his spare key in my pocket: I've been trying to get in; replay), clarity 9 (~120 words), visual 9 (watch + map UI, hallway with neighbour family, IR sleep-cam, key close-up).
-  - narrator: ginger hair, tan skin, green pajamas, stout. Sets: mustard bedroom, teal/grey hallway (new palettes).
-
+- NEEDS REVIEW 2026-12-13 night-steps "My Smartwatch Said I Went for a Walk at 3:47 AM… I Was Asleep #shorts #viral" — NOT published (independent review still below 8 after 3 rounds). Saved as a Metricool DRAFT.
+  - download: https://static.metricool.com/planner/202612/8837559-file-6957391011584347638.mp4 (Metricool planner: https://app.metricool.com/planner/calendar?blogId=8837559&openWithPostUuid=-2052549663684276491)
+  - premise: 3:47 AM smartwatch logs a 300-step "night walk" while I sleep; app map shows my route to apartment 6C every night; 6C neighbour confronts me; I film myself sleeping: I sit up, walk to the camera, smile and switch it off; morning: a brand-new key to 6C in my pocket, "They changed their locks yesterday." 43 s, Voice 2, 14 shots.
+  - narrator: ginger hair, tan skin, green pajamas, stout. Sets: mustard bedroom, grey-blue hallway with teal carpet.
+  - review scores (round 1 → 2 → 3): originality 7→7→8, hook 8→8→9, story 7→8→8, visuals 7→7→7, readability 8→9→9, polish 7→7→7.
+  - round-3 fix list (items 1-6 were applied AFTER the 3rd review, not re-reviewed): (1) floating sweat drops removed; (2) neighbour kept scared + paler; (3) wife no longer clipped by the door edge, though the kid being pulled in is still only implied; (4) duplicate 6C plaque removed; (5) IR timestamp now 2026-12-14; (6) wrist lighter skin tone. Still open: (7) the phone-on-tripod setup shot is small and dim; (8) no visible hand reaching to the lens before the glitch.
+  - final file: 42.8 s, -14.8 LUFS, no freezes or black frames, 66.7 MB.
+  - description: At 3:47 AM my smartwatch congratulated me on a night walk… I was asleep. The map showed exactly where I went. / Subscribe, and check your steps tonight. / 📌 Would you have filmed yourself sleeping? / #shorts #viral #fyp #foryou #trending
+  - tags: shorts, viral, fyp, foryou, foryoupage, trending, viral video, youtube shorts, trending shorts, viral shorts
+  - TikTok/IG caption: At 3:47 AM my smartwatch said I went for a walk… I was asleep 😳 Would you film yourself sleeping? #viral #fyp #foryou #trending
+  - lesson: reviewers mark down the hallway acting (emotion and pull actions are hard to sell with card poses). Next time keep the confrontation to one strong reaction shot; avoid 2:13 AM and the neighbour-door setup (pizza-note overlap).
