@@ -53,11 +53,12 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
 (e.g. "0-399", "400-799", …) so nothing is killed. Then `bash engine/finish.sh <frames> mix.wav <slug>.mp4` — check no freezes ≥0.4 s, no black frames, ≈ -14 LUFS.
 
 ## 7. Upload (Public, right away)
-1. Host the file: `git checkout --orphan upload-<slug>`, add only `videos/<slug>.mp4`, commit, `git push -f origin upload-<slug>`.
-   URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload-<slug>/videos/<slug>.mp4` (must be < 100 MB).
+1. Host the file on the single `upload` branch, replacing whatever is there (branch deletes are blocked; force-push works):
+   in a scratch clone: `git checkout --orphan tmp && git rm -rq --cached . && mkdir -p videos && cp <mp4> videos/<slug>.mp4 && git add videos && git commit -m <slug> && git push -f origin tmp:upload`.
+   URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload/videos/<slug>.mp4` (must be < 100 MB).
 2. Windsor `execute_action` connector `youtube`, account from get_connectors, action `upload_video`:
    title (≤ 60 chars, curiosity, no clickbait lies), description, made_for_kids false, privacy_status "public", NO tags.
    Description = 1-2 hook sentences + a line asking to subscribe + the pinned-comment text ("📌 …" a question to viewers) + only big popular hashtags: #shorts #viral #fyp #foryou #trending.
-3. After YouTube returns the id, delete the upload branch: `git push origin --delete upload-<slug>`.
+3. Leave the upload branch as is (the next run overwrites it).
 4. LOG.md: replace the IN PROGRESS line with `DONE <date> <slug> "<title>" https://youtu.be/<id>` plus the TikTok/Instagram caption (one line + the same hashtags). Commit + push to main.
 5. PushNotification / final message: the title and link.
