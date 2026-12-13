@@ -1,4 +1,4 @@
-# Quality bar — nothing below this is ever published
+# Quality bar — aim for this on every video
 
 The owner wants EVERY video high quality. A video that fails this bar is never posted Public.
 Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/reference_kitchen-text.jpg`.
@@ -66,6 +66,7 @@ Fix what it lists and re-review (max 3 rounds).
 ## D. Final file gate
 finish.sh: no freezes >= 0.4 s, no black frames, ~-14 to -15 LUFS, < 90 MB. Extract 12 frames from the final MP4 and look at them.
 
-## If it still fails after 3 review rounds
-Do NOT publish. Save it as a Metricool draft (not public) and write `NEEDS REVIEW <date> <slug>` in LOG.md with the reviewer's scores
-and fix list. The next run should start a NEW idea (do not retry the same failing video forever).
+## If it still fails after 3 review rounds (owner's decision 2026-12-13: ALWAYS PUBLISH)
+Publish it anyway: apply every fix you can in the time left, pass the final file gate (D), then upload it Public exactly like a passing video
+(PIPELINE.md step 7). Never hold a finished video back for quality. In LOG.md write the normal DONE line plus one line
+`review: <final scores>; unfixed: <short fix list>` so the next run learns from it. Every run must end with a published video.
