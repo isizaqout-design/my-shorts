@@ -1,5 +1,7 @@
 # Automated cartoon Shorts — run book
 
+**Read QUALITY.md first. Its gates (script, stills, independent review, final file) are mandatory: nothing below the bar is ever published.**
+
 Every scheduled run makes ONE new short from scratch and uploads it Public to the owner's YouTube channel.
 Work alone: never ask the owner anything. If a step truly cannot be done, write why in LOG.md, push, and stop.
 
