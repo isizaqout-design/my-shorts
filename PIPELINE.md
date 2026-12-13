@@ -67,5 +67,11 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
    Description = 1-2 hook sentences + a subscribe line + the pinned-comment text ("📌 …" a question to viewers) + #shorts #viral #fyp #foryou #trending.
    Title ≤ 60 chars, curiosity, no lies. The MP4 must be < 90 MB: if finish.sh says TOO BIG, re-run it with the CRF it suggests.
 3. Leave the upload branch as is (the next run overwrites it).
+3b. IF BOTH UPLOADERS REFUSE (plan/daily limit) — never stop making videos, the owner uploads these himself:
+   - Push the MP4 to its OWN branch `pending/<slug>` (orphan commit with only videos/<slug>.mp4, `git push -f origin tmp:pending/<slug>`), so it is never overwritten.
+   - Also create a Metricool DRAFT with everything filled in (same createScheduledPost call with "draft": true, "autoPublish": false) so he can publish it from Metricool's planner.
+   - In LOG.md write `PENDING <date> <slug>` with: download link `https://raw.githubusercontent.com/isizaqout-design/my-shorts/pending/<slug>/videos/<slug>.mp4`,
+     the title, the full description, the tags (comma-separated) and the TikTok/Instagram caption — ready to copy-paste. Push main, then send the push notification
+     "New video ready to upload manually: <title>".
 4. LOG.md: replace the IN PROGRESS line with `DONE <date> <slug> "<title>" https://youtu.be/<id>` plus the TikTok/Instagram caption (one line + the same hashtags). Commit + push to main.
 5. PushNotification / final message: the title and link.
