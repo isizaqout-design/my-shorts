@@ -25,6 +25,14 @@ export const OUTFITS = {
   commuterD: { jacket: "#e9e4d8", pants: "#5a6a3a", boots: "#6b4a30", hat: "hair", hair: "#2a1a14", dress: "#d9a03a", skin: "#8a5a3c" },
   commuterE: { jacket: "#3b6fb0", pants: "#2c3e5c", boots: "#f4f1ea", hat: "hair", hair: "#c9c2b8", skin: "#ecd0b6", moustache: "#c9c2b8", build: "stout" },
   hallNeighbor: { jacket: "#5ab08a", pants: "#3e7a5a", boots: "#f2c6d6", hat: "hair", hair: "#9a9a9a", dress: "#5ab08a", skin: "#e0b48f" },
+  blondeSpecs: { jacket: "#2f9e9a", pants: "#c9a46a", boots: "#7a4a30", hat: "hair", hair: "#f0d27a", skin: "#f6d8c0", glasses: "#3a2418" },
+  waiter: { jacket: "#f4f1ea", pants: "#1d1d24", boots: "#1d1d24", hat: "hair", hair: "#2a1a14", skin: "#c99067", moustache: "#2a1a14", apron: "#b8322e", buttons: "#9a948a" },
+  diner1: { jacket: "#d9a03a", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#5a3a22", dress: "#e9a03a", skin: "#a8704a" },
+  diner2: { jacket: "#5a7ab0", pants: "#2c2c38", boots: "#2b2b33", hat: "cap", cap: "#3fa39a", skin: "#ecd0b6" },
+  diner3: { jacket: "#b05a7a", pants: "#3b3f52", boots: "#e9e4d8", hat: "hair", hair: "#141012", skin: "#7a4a30", dress: "#b05a7a" },
+  robeMan: { jacket: "#7a6ab0", pants: "#5a4a8a", boots: "#e9e4d8", hat: "hair", hair: "#c9c2b8", skin: "#e0b48f", moustache: "#c9c2b8", build: "stout" },
+  curlers: { jacket: "#e88aa8", pants: "#b05a7a", boots: "#f4f1ea", hat: "hair", hair: "#8a3a2a", dress: "#e88aa8", skin: "#f0c8a8" },
+  kidPj: { jacket: "#f2c14e", pants: "#4a7bd0", boots: "#f4f1ea", hat: "hair", hair: "#2a1a14", skin: "#8a5a3c" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -70,6 +78,18 @@ const drawHeld = (p, kind, x, y, u, glow) => {
   } else if (kind === "card") {
     p.poly([[x - 14 * u, y - 9 * u], [x + 14 * u, y - 9 * u], [x + 14 * u, y + 9 * u], [x - 14 * u, y + 9 * u]], "#2f7de1", 1.8 * u);
     p.poly([[x - 14 * u, y - 3 * u], [x + 14 * u, y - 3 * u], [x + 14 * u, y + 1 * u], [x - 14 * u, y + 1 * u]], "#ffffff", 0);
+  } else if (kind === "pager") {
+    p.poly([[x - 16 * u, y - 16 * u], [x + 16 * u, y - 16 * u], [x + 16 * u, y + 16 * u], [x - 16 * u, y + 16 * u]], "#1d1d24", 2.2 * u);
+    for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; p.ell(x + Math.cos(a) * 11 * u, y + Math.sin(a) * 11 * u, 2.6 * u, 2.6 * u, glow ? "#ff3b30" : "#6a2a2a", 0); }
+    p.poly([[x - 6 * u, y - 4 * u], [x + 6 * u, y - 4 * u], [x + 6 * u, y + 4 * u], [x - 6 * u, y + 4 * u]], glow ? "#ff8a80" : "#3a1a1a", 0);
+  } else if (kind === "base") {
+    p.poly([[x - 30 * u, y - 20 * u], [x + 30 * u, y - 20 * u], [x + 30 * u, y + 20 * u], [x - 30 * u, y + 20 * u]], "#2b2b33", 2.4 * u);
+    p.poly([[x - 24 * u, y - 15 * u], [x + 24 * u, y - 15 * u], [x + 24 * u, y - 4 * u], [x - 24 * u, y - 4 * u]], "#7fe08a", 1.2 * u);
+    for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) p.ell(x - 18 * u + c * 12 * u, y + 4 * u + r * 9 * u, 3.6 * u, 3 * u, c === 3 && r === 1 ? "#e5322d" : "#e9e4d8", 1 * u);
+  } else if (kind === "bill") {
+    p.poly([[x - 22 * u, y - 34 * u], [x + 22 * u, y - 34 * u], [x + 22 * u, y + 30 * u], [x - 22 * u, y + 30 * u]], "#fbf7ee", 2 * u);
+    for (let i = 0; i < 6; i++) p.poly([[x - 16 * u, y - 24 * u + i * 8 * u], [x + (i % 2 ? 8 : 14) * u, y - 24 * u + i * 8 * u], [x + (i % 2 ? 8 : 14) * u, y - 22 * u + i * 8 * u], [x - 16 * u, y - 22 * u + i * 8 * u]], "#8a8478", 0);
+    p.poly([[x - 16 * u, y + 20 * u], [x + 16 * u, y + 20 * u], [x + 16 * u, y + 24 * u], [x - 16 * u, y + 24 * u]], "#e5322d", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -101,6 +121,16 @@ export const drawPerson = (g, o, s) => {
     [outer, inner.reverse()].forEach((ring) => ring.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }));
     g.fillStyle = col; g.fill("evenodd"); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke();
     g.save(); g.globalAlpha = 0.35; g.beginPath(); inner.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.lineWidth = 9 * u; g.strokeStyle = "#000"; g.stroke(); g.restore();
+  }
+  if (o.apron && F) {
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, top = F.cy + 118 * u, bot = F.cy + (s.mode === "sit" ? 200 : 290) * u;
+    p.poly([[cx - 34 * u, top], [cx + 34 * u, top], [cx + 40 * u, bot], [cx - 40 * u, bot]], o.apron, 3 * u);
+    p.poly([[cx - 16 * u, top + 30 * u], [cx + 16 * u, top + 30 * u], [cx + 16 * u, top + 52 * u], [cx - 16 * u, top + 52 * u]], mix(o.apron, "#000000", 0.25), 2 * u);
+  }
+  if (o.glasses && F) {
+    p.rot = F.rot; const u = F.W / 100, fx = F.cx + 7 * u * (s.facing ?? 0), g2 = p.g;
+    for (const sd of [-1, 1]) { g2.save(); g2.globalAlpha = 0.22; p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, "#cfe9ff", 0); g2.restore(); p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, null, 3.2 * u); }
+    p.stroke([[fx - 3 * u, F.cy - 2 * u], [fx + 3 * u, F.cy - 2 * u]], 3 * u);
   }
   STYLE.eyeGlow = false; STYLE.faceShadow = 0;
   if (s.held && out.hold) { p.rot = out.rot; drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
