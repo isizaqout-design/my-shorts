@@ -31,7 +31,7 @@ const SH = [
   { id: "loop", a: TOTAL - 14, b: TOTAL },
 ];
 const shotAt = (f) => SH.find((s) => f >= s.a && f < s.b) ?? SH[SH.length - 1];
-const OPEN_A = 498, OPEN_B = 520, OPEN_D = 545, FEET = 632, APRON = 781, SUBF = 985, CLICK = 1024;
+const OPEN_A = 490, OPEN_B = 504, OPEN_D = 518, FEET = 632, APRON = 781, SUBF = 985, CLICK = 1024;
 const KICKS = [0, 150, 228, 326, 398, 450, 663, 700, 724, 916];
 const BUZZ = [[0, 112], [398, 485], [663, 724], [TOTAL - 14, TOTAL]];
 const buzzing = (f) => BUZZ.some(([a, b]) => f >= a && f < b);
@@ -62,8 +62,9 @@ const drawPagerFront = (g, w, h, f, on) => {
   g.fillStyle = on ? "#2a0a08" : "#1a0c0c"; rrect(g, 116, 150, 280, 212, 22); g.fill();
   g.strokeStyle = "#0c0c10"; g.lineWidth = 8; rrect(g, 116, 150, 280, 212, 22); g.stroke();
   g.textAlign = "center"; g.textBaseline = "middle";
-  g.fillStyle = on ? "#ff6a4a" : "#5a2a22"; g.font = "bold 52px 'Archivo Black'"; g.fillText("TABLE", w / 2, 196);
-  g.font = "bold 140px 'Archivo Black'"; g.fillText("7", w / 2, 296);
+  if (f >= 419 || !on) { g.fillStyle = on ? "#ff6a4a" : "#5a2a22"; g.font = "bold 52px 'Archivo Black'"; g.fillText("TABLE", w / 2, 196);
+  g.font = "bold 140px 'Archivo Black'"; g.fillText("7", w / 2, 296); }
+  else { g.fillStyle = "#ff6a4a"; g.font = "bold 50px 'Archivo Black'"; g.fillText("PAGING", w / 2, 220); g.fillText(".".repeat(1 + Math.floor(f / 6) % 3), w / 2, 280); }
   g.fillStyle = "#e9e4d8"; g.font = "bold 40px 'Archivo Black'"; g.fillText("ROSA'S", w / 2, 108);
   g.fillStyle = on && (f % 10) < 6 ? "#ff4636" : "#8a8478"; g.font = "bold 34px 'Fira Sans'"; g.fillText(on ? "● READY" : "● ● ●", w / 2, 410);
 };
@@ -81,9 +82,8 @@ const drawPagerBack = (g, w, h) => {
 const drawHand = (g, w, h, skin) => {
   g.lineJoin = "round"; g.lineWidth = 9; g.strokeStyle = "#241726"; g.fillStyle = skin;
   // palm + wrist below the pager, fingers peeking at the right edge, thumb on the left
-  g.beginPath(); g.moveTo(190, 512); g.quadraticCurveTo(180, 420, 215, 380); g.lineTo(320, 380); g.quadraticCurveTo(345, 430, 330, 512); g.closePath(); g.fill(); g.stroke();
   for (const y of [120, 175, 230, 285]) { g.beginPath(); g.ellipse(398, y, 34, 24, 0, 0, 7); g.fill(); g.stroke(); }
-  g.beginPath(); g.ellipse(112, 300, 30, 50, -0.4, 0, 7); g.fill(); g.stroke();
+  g.beginPath(); g.ellipse(118, 330, 30, 54, -0.5, 0, 7); g.fill(); g.stroke();
 };
 
 export const build = (E) => {
@@ -157,16 +157,16 @@ export const build = (E) => {
     g.fillStyle = "#fbf7ee"; g.fillRect(0, 0, w, h);
     g.fillStyle = "#2b2b33"; g.textAlign = "center"; g.textBaseline = "middle"; g.font = "bold 40px 'Archivo Black'"; g.fillText("ROSA'S", w / 2, 50);
     g.font = "600 30px 'DejaVu Sans Mono'"; g.fillText("TABLE 7", w / 2, 100);
-    g.textAlign = "left"; g.font = "500 28px 'DejaVu Sans Mono'";
-    [["Lasagna", "18.50"], ["Pizza", "16.00"], ["Tiramisu x2", "14.00"], ["Drinks", "21.90"]].forEach(([a, b], i) => { g.fillText(a, 24, 160 + i * 44); g.textAlign = "right"; g.fillText(b, w - 24, 160 + i * 44); g.textAlign = "left"; });
-    g.fillRect(24, 340, w - 48, 4); g.font = "bold 34px 'DejaVu Sans Mono'"; g.fillText("TOTAL", 24, 378); g.textAlign = "right"; g.fillText("$70.40", w - 24, 378);
-    g.save(); g.translate(w / 2, 450); g.rotate(-0.12); g.strokeStyle = "#e5322d"; g.lineWidth = 8; g.strokeRect(-140, -42, 280, 84); g.fillStyle = "#e5322d"; g.textAlign = "center"; g.font = "bold 58px 'Archivo Black'"; g.fillText("UNPAID", 0, 4); g.restore();
+    g.textAlign = "left"; g.font = "500 34px 'DejaVu Sans Mono'";
+    [["Lasagna", "18.50"], ["Pizza", "16.00"], ["Drinks", "35.90"]].forEach(([a, b], i) => { g.fillText(a, 24, 160 + i * 50); g.textAlign = "right"; g.fillText(b, w - 24, 160 + i * 50); g.textAlign = "left"; });
+    g.fillRect(24, 318, w - 48, 5); g.font = "bold 40px 'Archivo Black'"; g.fillText("TOTAL", 24, 368); g.textAlign = "right"; g.fillText("$70.40", w - 24, 368);
+    g.save(); g.translate(w / 2, 462); g.rotate(-0.06); g.strokeStyle = "#e5322d"; g.lineWidth = 8; g.strokeRect(-160, -50, 320, 100); g.fillStyle = "#e5322d"; g.textAlign = "center"; g.font = "bold 70px 'Archivo Black'"; g.fillText("UNPAID", 0, 4); g.restore();
   })), HX + 1.5, 1.42, -0.42, Math.PI, 0); W.bill.userData.noink = true;
 
   // ================= DINER (x = DX) =================
   const dn = S.room({ x: DX, z: 0, w: 7, d: 6, h: 3.0, floor: P.tiles("#efe9dc", "#2b2b33", 8, 6, 5), wall: P.subway("#f4e9d0", 4, 2), ceil: P.plaster("#e9e1d3", 3, 3), walls: ["n", "e", "w"], skirt: "#b8322e" });
   E.box(7, 0.25, 0.02, E.mat("#b8322e"), 0, 1.05, -2.99, 0, dn);
-  E.plane(2.6, 0.62, E.mat(sign("rosas", "ROSA'S KITCHEN", "#1f4a3a", "#ffd27a", 900, 210, "bold 92px 'Archivo Black'"), { emissive: "#ffffff", ei: 0.35 }), 0.2, 2.35, -2.97, 0, 0, dn);
+  E.plane(1.3, 0.46, E.mat(sign("rosas", "ROSA'S", "#1f4a3a", "#ffd27a", 600, 210, "bold 130px 'Archivo Black'"), { emissive: "#ffffff", ei: 0.35 }), -0.9, 2.55, -2.97, 0, 0, dn);
   // counter at the back
   S.counter(dn, -3.0, -2.55, 2.4, { top: "#d9d4c8", cab: "#b8322e" });
   E.box(0.5, 0.35, 0.35, E.mat("#c6ccd3"), -2.4, 1.0, -2.55, 0, dn); // espresso machine
@@ -191,21 +191,21 @@ export const build = (E) => {
 const drawMap = (g, f, a) => {
   const t = (f - a) / 30;
   g.fillStyle = "#1a2130"; g.fillRect(0, 0, 1080, 1920);
-  g.fillStyle = "#222b3d"; for (let x = -40; x < 1080; x += 230) for (let y = -60; y < 1920; y += 250) rrect(g, x + 30, y + 30, 170, 190, 14), g.fill();
+  g.fillStyle = "#33405a"; for (let x = -40; x < 1080; x += 230) for (let y = -60; y < 1920; y += 250) rrect(g, x + 30, y + 30, 170, 190, 14), g.fill();
   g.fillStyle = "#24493a"; rrect(g, 720, 1180, 300, 420, 20); g.fill();
-  g.strokeStyle = "#3a4560"; g.lineWidth = 26; for (let x = 0; x < 1080; x += 230) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 250) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
+  g.strokeStyle = "#7a86a8"; g.lineWidth = 26; for (let x = 0; x < 1080; x += 230) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 250) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
   const cx = 540, cy = 900, R = 330 * ease(t / 0.5);
   g.fillStyle = "rgba(229,50,45,.18)"; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.fill();
   g.setLineDash([26, 18]); g.strokeStyle = "#ff4a3a"; g.lineWidth = 8; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.setLineDash([]);
   const pr = (t * 1.3) % 1; g.strokeStyle = `rgba(255,74,58,${1 - pr})`; g.lineWidth = 6; g.beginPath(); g.arc(cx, cy, R * pr, 0, 7); g.stroke();
   // my building pin
   g.fillStyle = "#2f7de1"; g.beginPath(); g.arc(cx, cy, 34, 0, 7); g.fill(); g.strokeStyle = "#fff"; g.lineWidth = 8; g.stroke();
-  g.fillStyle = "#fff"; g.font = "bold 50px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("ME", cx, cy - 80);
+  g.fillStyle = "#fff"; g.font = "bold 50px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#2f7de1"; rrect(g, cx - 130, cy - 130, 260, 80, 40); g.fill(); g.fillStyle = "#fff"; g.fillText("MY HOME", cx, cy - 88);
   if (R > 200) { g.fillStyle = "#ff6a5a"; g.font = "bold 64px 'Archivo Black'"; g.fillText("100 m", cx + 150, cy + 250); }
   // restaurant far away, off the top
   g.fillStyle = "rgba(245,246,248,.96)"; rrect(g, 120, 150, 840, 170, 34); g.fill();
-  g.fillStyle = "#b8322e"; g.font = "bold 58px 'Archivo Black'"; g.fillText("▲ ROSA'S KITCHEN", 540, 210);
-  g.fillStyle = "#3a4250"; g.font = "700 48px 'Fira Sans'"; g.fillText("4.2 km away", 540, 278);
+  g.fillStyle = "#b8322e"; g.font = "bold 58px 'Archivo Black'"; g.fillText("▲ ROSA'S KITCHEN", 540, 205);
+  g.fillStyle = "#3a4250"; g.font = "800 56px 'Fira Sans'"; g.fillText("4.2 km away", 540, 280);
   // unknown dot inside the circle, blinking
   if (t > 0.9) { const k = (f % 12) < 7; g.fillStyle = k ? "#ffd60a" : "rgba(255,214,10,.4)"; g.beginPath(); g.arc(cx - 150, cy + 140, 24, 0, 7); g.fill(); g.fillStyle = "#ffd60a"; g.font = "bold 72px 'Archivo Black'"; g.fillText("?", cx - 150, cy + 60); }
 };
@@ -246,7 +246,7 @@ export const frame = (E, f) => {
   const s = shotAt(f), id = s.id;
   let cam, light = APT(0.3 * Math.sin(f * 0.9) + 0.2 * Math.sin(f * 2.3)), dof = { cInf: 0 }, grade = NG, camfx = {}, flash = 0;
   if (id === "cold" || id === "buzz" || id === "loop") {
-    cam = rigCam(f, s, RIG_A, id === "cold" ? 0.36 : 0.4, id === "cold" ? 0.32 : 0.34);
+    cam = rigCam(f, s, RIG_A, id === "cold" ? 0.44 : 0.4, id === "cold" ? 0.31 : 0.34);
     dof = { cInf: 12, focus: 0.3 };
     light.points[2].i = buzzing(f) && (f % 6) < 3 ? 1.4 : 0.4;
   } else if (id === "flip" || id === "sticker") {
@@ -263,14 +263,14 @@ export const frame = (E, f) => {
   } else if (id === "diner" || id === "pocket") {
     light = DINER; grade = WG;
     if (id === "diner") cam = mv(f, s, { pos: [DX + 0.25, 1.45, 2.8], look: [DX - 0.05, 1.0, -1.0], fov: 56 }, { pos: [DX + 0.2, 1.42, 2.45], look: [DX - 0.05, 1.0, -1.0], fov: 54 });
-    else cam = mv(f, s, { pos: [DX - 0.5, 1.5, 1.75], look: [DX - 0.7, 1.28, -0.6], fov: 44 }, { pos: [DX - 0.55, 1.45, 1.45], look: [DX - 0.7, 1.22, -0.6], fov: 42 }, ease);
+    else cam = mv(f, s, { pos: [DX - 0.5, 1.35, 1.75], look: [DX - 0.7, 1.05, -0.6], fov: 48 }, { pos: [DX - 0.55, 1.3, 1.45], look: [DX - 0.7, 1.0, -0.6], fov: 46 }, ease);
     dof = { cInf: 4, focus: id === "diner" ? 3.0 : 1.6 };
     if (f < 156 && id === "diner") flash = 1 - (f - 150) / 6;
   } else if (id === "hall") {
-    cam = mv(f, s, { pos: [HX + 5.4, 1.6, 0.15], look: [HX - 3.5, 1.15, -0.05], fov: 50 }, { pos: [HX + 4.6, 1.55, 0.1], look: [HX - 3.5, 1.15, -0.05], fov: 48 });
+    cam = mv(f, s, { pos: [HX + 5.4, 1.6, 0.15], look: [HX - 3.5, 1.15, -0.05], fov: 50 }, { pos: [HX + 3.9, 1.5, 0.1], look: [HX - 3.5, 1.15, -0.05], fov: 46 });
     light = HALL; dof = { cInf: 3, focus: 3.5 };
   } else if (id === "doorIn") {
-    cam = mv(f, s, { pos: [0.85, 1.5, 0.55], look: [1.35, 1.1, -2.2], fov: 50 }, { pos: [1.0, 1.42, 0.0], look: [1.3, 0.95, -2.2], fov: 48 });
+    cam = mv(f, s, { pos: [0.85, 1.5, 0.55], look: [1.35, 1.1, -2.2], fov: 50 }, { pos: [0.95, 1.42, 0.05], look: [1.2, 0.95, -2.2], fov: 50 });
     dof = { cInf: 5, focus: 1.9 };
   } else if (id === "buzz2") {
     cam = rigCam(f, s, RIG_B, 0.4, 0.33);
@@ -285,11 +285,11 @@ export const frame = (E, f) => {
     if (id === "bill") cam = mv(f, s, { pos: [z0, 1.45, -1.0], look: [z0, 1.45, 1.0], fov: 50 }, { pos: [z0, 1.45, -1.0], look: [z0, 1.47, 1.0], fov: 44 });
     light = HALL; camfx = { fish: 0.45, zoom: 1.0 + 0.002 * (f - s.a) }; grade = { sat: 1.0, gain: [1.05, 1.0, 0.92], lift: [0.02, 0.015, 0.0], vig: 0.2 };
   } else if (id === "paging") {
-    cam = mv(f, s, { pos: [HX + 0.75, 1.55, -0.95], look: [HX + 0.1, 1.2, 1.0], fov: 50 }, { pos: [HX + 0.65, 1.52, -0.85], look: [HX + 0.1, 1.2, 1.0], fov: 48 });
+    cam = mv(f, s, { pos: [HX + 0.55, 1.5, -1.0], look: [HX + 0.15, 1.25, 1.0], fov: 60 }, { pos: [HX + 0.5, 1.48, -0.92], look: [HX + 0.15, 1.25, 1.0], fov: 58 });
     light = HALL; dof = { cInf: 4, focus: 1.3 };
   } else if (id === "ear" || id === "sub") {
     if (id === "ear") cam = mv(f, s, { pos: [HX + 2.1, 1.5, 0.95], look: [HX + 1.45, 1.15, -1.0], fov: 46 }, { pos: [HX + 1.95, 1.45, 0.75], look: [HX + 1.45, 1.1, -1.0], fov: 44 });
-    else cam = mv(f, s, { pos: [HX + 1.75, 1.5, 1.0], look: [HX + 1.6, 1.1, -1.0], fov: 60 }, { pos: [HX + 1.75, 1.48, 0.95], look: [HX + 1.6, 1.1, -1.0], fov: 58 });
+    else cam = mv(f, s, { pos: [HX + 1.7, 1.5, 1.0], look: [HX + 1.62, 0.9, -1.0], fov: 62 }, { pos: [HX + 1.7, 1.45, 0.95], look: [HX + 1.62, 0.88, -1.0], fov: 60 });
     light = HALL; dof = { cInf: 3, focus: 1.8 };
   }
   const kk = kick(f, KICKS);
@@ -307,21 +307,21 @@ export const place = (E, f, st) => {
   W.rig.visible = rigShots.includes(id);
   if (W.rig.visible) {
     const R = id === "buzz2" ? RIG_B : RIG_A, on = buzzing(f);
-    const sh = on ? [Math.sin(f * 5.1) * 0.003, Math.cos(f * 6.7) * 0.003, Math.sin(f * 4.3) * 0.05] : [0, 0, 0];
+    const amp = id === "cold" ? 2.2 : 1; const sh = on ? [Math.sin(f * 5.1) * 0.003 * amp, Math.cos(f * 6.7) * 0.003 * amp, Math.sin(f * 4.3) * 0.05 * amp] : [0, 0, 0];
     W.rig.position.set(R[0] + sh[0], R[1] + sh[1], R[2]); W.rig.rotation.set(0, 0, sh[2]);
     W.pager.rotation.y = id === "flip" ? Math.PI * ease((f - 236) / 14) : id === "sticker" ? Math.PI : 0;
     W.pFront.set("p" + (on ? f : "off"), (g, w, h) => drawPagerFront(g, w, h, f, on));
   }
   if (id === "diner" || id === "pocket") W.dpFront.set("d" + (f % 8 < 4), (g, w, h) => drawPagerFront(g, w, h, f, false));
   // light under my door: feet appear once he's outside
-  const feet = f >= FEET;
+  const feet = false;
   W.aFeet.forEach((b) => (b.visible = feet));
   W.dPager.visible = id === "diner";
   // hallway doors
   const op = (t0) => clamp((f - t0) / 8) * 1.1;
-  W.doors["5A"].leaf.rotation.y = -(id === "hall" ? op(OPEN_A) : ["paging", "ear", "sub"].includes(id) ? 1.1 : 0);
-  W.doors["5B"].leaf.rotation.y = -(id === "hall" ? op(OPEN_B) : ["paging", "ear", "sub", "peep", "bill"].includes(id) ? 1.1 : 0);
-  W.doors["5D"].leaf.rotation.y = -(id === "hall" ? op(OPEN_D) * 0.6 : ["ear", "sub", "peep", "bill"].includes(id) ? 0.66 : 0);
+  W.doors["5A"].leaf.rotation.y = (id === "hall" ? op(OPEN_A) : ["paging", "ear", "sub"].includes(id) ? 1.1 : 0);
+  W.doors["5B"].leaf.rotation.y = (id === "hall" ? op(OPEN_B) : ["paging", "ear", "sub", "peep", "bill"].includes(id) ? 1.1 : 0);
+  W.doors["5D"].leaf.rotation.y = (id === "hall" ? op(OPEN_D) * 0.6 : ["ear", "sub", "peep", "bill"].includes(id) ? 0.66 : 0);
   W.doors["5C"].leaf.rotation.y = id === "sub" ? 1.3 * smooth((f - 976) / 10) : 0;
   W.doors["5C"].leaf.visible = !(id === "peep" || id === "bill");
   W.bill.visible = id === "bill";
@@ -332,17 +332,21 @@ export const place = (E, f, st) => {
     const up = f >= 72;
     person({ ...me, expr: up ? "shock" : "neutral", pose: up ? "phoneOut" : "hang", held: up ? "pager" : undefined, glow: (f % 6) < 3, blink: up ? 0 : bl(9), x: -0.15, y: 0.06, z: -1.5, h: 1.78, mode: "sit", shake: f < 112 ? f : 0, look: up ? 0 : -1 });
   }
-  if (id === "myTable") person({ ...me, expr: "shock", pose: "phoneHigh", held: "pager", glow: (f % 6) < 3, blink: 0, x: -0.2, y: 0.06, z: -1.5, h: 1.78, mode: "sit", shake: f });
+  if (id === "myTable") person({ ...me, expr: "shock", pose: "mouth", held: "pager", glow: (f % 6) < 3, blink: 0, x: -0.2, y: 0.06, z: -1.5, h: 1.78, mode: "sit", shake: f });
   if (id === "doorIn") {
+    const fast = f < 610 ? 10 : f < 640 ? 6 : 3;
+    person({ ...me, expr: f < 640 ? "nervous" : "shock", pose: "phone", held: "pager", glow: (f % fast) < fast / 2, blink: f < 640 ? bl(9) : 0, x: 1.0, y: 0, z: -1.7, h: 1.78, mode: "stand", look: f < 610 ? 1 : f < 630 ? 0 : 1, headTilt: f < 640 ? 0.08 : 0, shadow: false });
+  }
+  if (false) {
     const lk = f < 610 ? 1 : f < 630 ? 0 : 1;
     person({ ...me, expr: f < 640 ? "nervous" : "shock", pose: "phone", held: "pager", blink: f < 640 ? bl(9) : 0, x: 1.0, y: 0, z: -1.7, h: 1.78, mode: "stand", look: lk, headTilt: f < 640 ? 0.08 : 0 });
   }
-  if (id === "meShock") person({ ...me, expr: "shock", pose: "phoneHigh", held: "pager", glow: (f % 6) < 3, blink: 0, x: 1.1, y: 0, z: -1.75, h: 1.78, mode: "stand", shake: f });
-  if (id === "facepalm") person({ ...me, expr: f < 962 ? "shock" : "nervous", pose: f < 962 ? "hang" : "cheeks", blink: bl(9), x: 1.1, y: 0, z: -1.75, h: 1.78, mode: "stand", headTilt: 0.06 });
+  if (id === "meShock") person({ ...me, expr: "shock", pose: "phoneOut", held: "pager", glow: (f % 6) < 3, blink: 0, x: 1.1, y: 0, z: -1.75, h: 1.78, mode: "stand", shake: f, shadow: false });
+  if (id === "facepalm") person({ ...me, expr: f < 962 ? "shock" : "nervous", pose: f < 962 ? "hang" : "cheeks", blink: bl(9), x: 1.1, y: 0, z: -1.75, h: 1.78, mode: "stand", headTilt: 0.06, shadow: false });
   if (id === "diner" || id === "pocket") {
     const X = DX;
     if (id === "diner") person({ ...me, expr: "laugh", pose: "hang", blink: bl(9), x: X - 0.62, y: 0, z: -0.42, h: 1.78, mode: "sit", look: 1 });
-    else person({ ...me, expr: "smile", pose: f < 205 ? "boxOut" : "hang", held: f < 205 ? "pager" : undefined, blink: bl(9), x: X - 0.65, y: 0, z: -0.55, h: 1.78, mode: "stand", look: 1, headTilt: 0.05 });
+    else person({ ...me, expr: "smile", pose: f < 212 ? "pocket" : "hang", held: f < 212 ? "pager" : undefined, blink: bl(9), x: X - 0.65, y: 0, z: -0.55, h: 1.78, mode: "stand", look: 1, headTilt: 0.05 });
     person({ outfit: "diner1", seed: 51, expr: "laugh", pose: "mugHold", held: "mug", blink: bl(51), x: X + 0.62, y: 0, z: -0.42, h: 1.7, mode: "sit", look: -1 });
     person({ outfit: "waiter", seed: 52, expr: "smile", pose: "boxOut", held: "pizza", blink: bl(52), x: X + lerp(-1.6, -1.0, (f - 150) / 78), y: 0, z: 0.1, h: 1.8, mode: "stroll", phase: ((f - 150) / 30) % 1 });
     person({ outfit: "diner2", seed: 53, expr: "smile_closed", pose: "glass", held: "glass", blink: bl(53), x: X - 2.1, y: 0, z: -2.15, h: 1.75, mode: "sit" });
@@ -351,9 +355,9 @@ export const place = (E, f, st) => {
   }
   if (id === "hall") {
     const lookL = -1;
-    if (f >= OPEN_A + 3) person({ outfit: "robeMan", seed: 61, expr: f < 540 ? "stern" : "nervous", pose: "hang", blink: bl(61), x: HX - 1.6, y: 0, z: -0.95 + 0.25 * clamp((f - OPEN_A) / 12), h: 1.74, mode: "stand", look: lookL });
-    if (f >= OPEN_B + 3) person({ outfit: "curlers", seed: 62, expr: "nervous", pose: "throat", blink: bl(62), x: HX + 0.0, y: 0, z: 0.95 - 0.25 * clamp((f - OPEN_B) / 12), h: 1.7, mode: "stand", look: lookL });
-    if (f >= OPEN_D + 3) person({ outfit: "kidPj", seed: 63, expr: "shock", pose: "hang", blink: bl(63), x: HX + 3.12, y: 0, z: 0.95, h: 1.25, mode: "stand", look: lookL });
+    if (f >= OPEN_A + 3) person({ outfit: "robeMan", seed: 61, expr: f < 540 ? "stern" : "nervous", pose: f < 545 ? "hang" : "throat", blink: bl(61), x: HX - 1.6, y: 0, z: -0.95 + 0.45 * clamp((f - OPEN_A) / 12), h: 1.74, mode: "stand", look: f < 545 ? lookL : 0 });
+    if (f >= OPEN_B + 3) person({ outfit: "curlers", seed: 62, expr: f < 552 ? "nervous" : "shock", pose: f < 552 ? "throat" : "cheeks", blink: bl(62), x: HX + 0.0, y: 0, z: 0.95 - 0.45 * clamp((f - OPEN_B) / 12), h: 1.7, mode: "stand", look: f < 552 ? lookL : 0 });
+    if (f >= OPEN_D + 3) person({ outfit: "kidPj", seed: 63, expr: "shock", pose: "hang", blink: bl(63), x: HX + 3.12, y: 0, z: 0.62, h: 1.25, mode: "stand", look: lookL });
   }
   if (id === "peep") {
     const close = f < APRON;
@@ -374,12 +378,14 @@ export const place = (E, f, st) => {
   }
   if (id === "sub") {
     const out = smooth((f - 980) / 14);
-    person({ ...me, expr: f < 1000 ? "nervous" : "smile", pose: "phoneOut", held: "pager", blink: bl(9), x: HX + 1.35, y: 0, z: lerp(-1.25, -0.95, out), h: 1.78, mode: "stand", headTilt: 0.06 });
-    person({ outfit: "waiter", seed: 52, expr: f < 1010 ? "stern" : "smile", pose: f < 1010 ? "point" : "shrug", blink: bl(52), x: HX + 1.98, y: 0, z: -0.55, h: 1.8, mode: "stand", look: -1, flip: true });
+    const snatched = f >= 1008;
+    person({ ...me, expr: "nervous", pose: snatched ? "cheeks" : "phoneOut", held: snatched ? undefined : "pager", blink: bl(9), x: HX + 1.35, y: 0, z: lerp(-1.25, -0.95, out), h: 1.78, mode: "stand", headTilt: 0.06 });
+    person({ outfit: "waiter", seed: 52, expr: snatched ? "grin" : "stern", pose: snatched ? "phoneHigh" : "point", held: snatched ? "pager" : undefined, glow: true, blink: bl(52), x: HX + 1.85, y: 0, z: -0.55, h: 1.8, mode: "stand", look: -1, flip: true });
     person({ outfit: "robeMan", seed: 61, expr: "laugh", pose: "cheeks", blink: bl(61), x: HX + 1.0, y: 0, z: -0.05, h: 1.74, mode: "stand", look: 1 });
     person({ outfit: "kidPj", seed: 63, expr: "laugh", pose: "hang", blink: bl(63), x: HX + 2.45, y: 0, z: -0.15, h: 1.25, mode: "stand", look: 1 });
   }
 
+  if (id === "sub" && f >= 1002 && f < 1010) bzz(E.overlay, 620, 820, f, 70, "#ffd60a", -0.3);
   // ---------- overlay ----------
   if (id === "map") drawMap(O, f, 326);
   if (id === "peep" || id === "bill") peephole(O, f);
@@ -387,17 +393,25 @@ export const place = (E, f, st) => {
   if (id === "cold") {
     const k = 1;
     O.save(); O.globalAlpha = k; O.fillStyle = "rgba(10,12,20,.82)"; rrect(O, 250, 150, 580, 160, 80); O.fill();
-    O.fillStyle = "#ffffff"; O.font = "bold 96px 'Archivo Black'"; O.textAlign = "center"; O.textBaseline = "middle"; O.fillText("12:47 AM", 540, 234); O.restore();
+    O.fillStyle = "#ffffff"; O.font = "bold 96px 'Archivo Black'"; O.textAlign = "center"; O.textBaseline = "middle"; O.fillText("12:47 AM", 540, 234);
+    O.fillStyle = "#ffd60a"; rrect(O, 110, 1240, 860, 110, 24); O.fill(); O.fillStyle = "#111"; O.font = "bold 54px 'Archivo Black'"; O.fillText("LEFT ROSA'S 5 HRS AGO", 540, 1297); O.restore();
   }
   if (id === "cold" || id === "buzz" || id === "buzz2" || id === "loop") bzz(O, id === "buzz2" ? 300 : 790, 470, f, 100);
   if (id === "sofa" && f >= 72 && f < 112) bzz(O, 760, 560, f, 84);
-  if (id === "ear" && (f % 20) < 14) bzz(O, 360, 1150, f, 70, "#ff4a3a", 0.1);
+  if (id === "ear" && (f % 20) < 14) bzz(O, 300, 1680, f, 80, "#ff4a3a", 0.1);
   if (id === "diner") {
-    const k = ease((f - 152) / 6); O.save(); O.globalAlpha = k; O.fillStyle = "#ffd60a"; rrect(O, 60, 150, 560, 100, 18); O.fill();
-    O.fillStyle = "#111"; O.font = "bold 56px 'Archivo Black'"; O.textAlign = "left"; O.textBaseline = "middle"; O.fillText("7:47 PM", 90, 202); O.font = "700 40px 'Fira Sans'"; O.fillText("TABLE 7", 420, 204); O.restore();
+    const k = ease((f - 152) / 6); O.save(); O.globalAlpha = k; O.fillStyle = "#ffd60a"; rrect(O, 60, 150, 760, 110, 18); O.fill();
+    O.fillStyle = "#111"; O.font = "bold 60px 'Archivo Black'"; O.textAlign = "left"; O.textBaseline = "middle"; O.fillText("7:47 PM", 90, 207); O.fillText("TABLE 7", 470, 207); O.restore();
   }
   if (false) {
     O.save(); O.strokeStyle = "#ffd60a"; O.lineWidth = 10; O.beginPath(); O.arc(560, 1090, 120 + 6 * Math.sin(f), 0, 7); O.stroke(); O.restore();
+  }
+  if (id === "doorIn") {
+    const n = f < 605 ? 2 : f < 625 ? 3 : f < 645 ? 4 : 5;
+    O.save(); O.fillStyle = "rgba(10,12,20,.85)"; rrect(O, 560, 150, 460, 150, 30); O.fill();
+    O.fillStyle = "#fff"; O.font = "bold 44px 'Archivo Black'"; O.textAlign = "left"; O.textBaseline = "middle"; O.fillText("SIGNAL", 590, 225);
+    for (let i = 0; i < 5; i++) { O.fillStyle = i < n ? (n >= 5 ? "#ff3b30" : "#ffd60a") : "#3a3f4a"; O.fillRect(815 + i * 38, 260 - (i + 1) * 20, 26, (i + 1) * 20); }
+    O.restore();
   }
   const cap = captionsAt(PH, f / 30);
   const subOn = f >= SUBF;
