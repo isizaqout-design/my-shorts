@@ -26,8 +26,17 @@ Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/r
 ## 0c. Lessons from the channel's analytics (apply every video)
 - Frame 0 must already be the most striking image (no fade-in, no establishing shot) AND have a sound cue at 0:00 (a chime, buzz, sting or glitch hit) so fewer people swipe away.
 - Keep the twist section tight: no shot longer than ~3 s in the last third; cut the moment the reveal lands.
-- Sparking comments/shares: in the Metricool post set `firstCommentText` to a question viewers want to answer (e.g. "Would you check your cameras or just move out? 👇")
-  and end the description with a share nudge ("Send this to someone who has a doorbell camera 😳"). YouTube can't pin it via the API; the owner may pin it by hand.
+- No pinned/first comment needed (owner's choice). End the description with a share nudge only.
+
+## 0d. RETENTION TARGET: 80% "stayed to watch" (owner's goal; last video got 53.6%)
+Most viewers decide in the first 1-2 seconds. Every video must do ALL of this:
+1. Voice starts at 0.0 s (no lead-in silence) and the first line is the whole hook in under 3 seconds.
+2. Frame 0 = mid-action, the strangest image of the video (e.g. the impossible footage itself), plus a sound hit at 0:00.
+3. Something visibly changes every 1-2 seconds (cut, zoom, push-in, UI pop, character reaction) — never a static second anywhere.
+4. Shorter is stronger: aim for 28-35 s of voice (~95-120 words). Cut every word that doesn't add tension.
+5. Open a question in line 1 that is only answered in the last line; tease the payoff mid-way ("and that's when I saw it").
+6. Make it loop: the last line/image should flow straight back into the first frame so rewatches count (e.g. ending on the same time stamp or object).
+7. The independent reviewer must also score "first 2 seconds" (would YOU stop scrolling?) — must be >= 9.
 
 ## A. Script gate (before any voice/render)
 Score each 1-10; all must be >= 8 or rewrite:

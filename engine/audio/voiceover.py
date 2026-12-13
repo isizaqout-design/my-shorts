@@ -5,7 +5,7 @@ from kokoro_onnx import Kokoro
 k=Kokoro('/root/tts/model.onnx','/root/tts/voices.npz')
 src,out,voice,speed=sys.argv[1],sys.argv[2],sys.argv[3],float(sys.argv[4])
 lines=[l.strip() for l in open(src) if l.strip()]
-sr=24000; buf=[np.zeros(int(.15*sr),np.float32)]; t=.15; ph=[]
+sr=24000; buf=[np.zeros(int(.02*sr),np.float32)]; t=.02; ph=[]
 def trim(a):
     i=np.where(np.abs(a)>0.01)[0]
     return a[max(0,i[0]-120):i[-1]+240] if len(i) else a

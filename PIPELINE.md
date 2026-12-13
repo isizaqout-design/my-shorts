@@ -24,7 +24,7 @@ Write 2-4 lines of findings at the top of LOG.md (what hooks/premises hold viewe
 Owner's rules (all required):
 - Made-up FIRST-PERSON suspense story, everyday relatable premise ("I", phone, home, school, work, car, elevator, neighbours…).
 - First line = a precise-time hook: "At exactly 2:13 AM, …" — hooky, never a title-style opener.
-- ~35-42 s of voice (~120-135 words). Tight, mysterious, a twist on the last story line.
+- ~28-35 s of voice (~95-120 words) — see QUALITY.md 0d retention rules. Tight, mysterious, a twist on the last story line.
 - Ends with a subscribe line tied to the story ("Subscribe, so next time you're the one who gets the warning.").
 - No religion or religious symbols. No stories involving the narrator's mom. Doesn't need to be kid-friendly, but nothing graphic.
 - Lived-in places WITH people around (neighbours, coworkers, strangers), expressive characters, action acted out in the scene.
