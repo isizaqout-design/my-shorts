@@ -30,12 +30,12 @@ Owner's rules (all required):
 Claim the idea: append `IN PROGRESS <date> <slug> <title>` to LOG.md, commit, push (avoids two runs doing the same story).
 
 ## 3. Voice (Voice 2 only = Kokoro `am_michael`, speed 1.12)
-Write `stories/<slug>/script.txt`, one spoken line per line, numbers as words, "AM" not "a.m.".
+Write `stories/<slug>/script.txt`, one spoken line per line, numbers as words, "AM" not "a.m.". A line `~0.5` inserts a 0.5 s dramatic pause (use one before the scariest line).
 `python3 engine/audio/voiceover.py stories/<slug>/script.txt <work> am_michael 1.12` → voice.wav + phrases.json (exact phrase times).
 Copy phrases.json into `engine/web/stories/<slug>/phrases.js` as `export default {...};`.
 
 ## 4. Story file (`engine/web/stories/<slug>/story.js`)
-Start from `engine/web/stories/kitchen-text/story.js` (the reference). Exports TOTAL, build(E), frame(E,f) → {cam, light, dof, grade, flash, shot}, place(E,f,st).
+Start from `engine/web/stories/doorbell/story.js` (best reference: night-vision camera footage look via `camfx: {ir, fish, zoom, cx, cy}`, camera UI overlay, hooded figure with `hood`, `faceShadow`, `eyeGlow`, lying-down card with `rx`) or `kitchen-text/story.js`. Exports TOTAL, build(E), frame(E,f) → {cam, light, dof, grade, flash, shot}, place(E,f,st).
 - Sets from `props.js` (room, window_, door, bed, blanket, nightstand, lamp, clock, phone, glass, mug, plant, shelf, posterOn, rug, counter, upperCabs, fridge, table, chair, ceilingLamp, rbox) + painted textures in `paint.js`. Add new props there in the same style when needed.
 - People from `people.js`: person({outfit, pose, expr, held, …}); outfits pajamas/robe/hoodie/worker (add more); poses phone/phoneHigh/phoneOut/throat/blanket/shrug/mouth/glass/mugHold/point/cheeks; expressions neutral stern grin laugh whistle nervous shock relief relief_open dazed pained smile smile_closed lick. Every person blinks (blinkAt).
 - One shot per phrase or two; vary sizes; every hold creeps; reactions land 0-3 frames before their word; a 6-frame white flash on time jumps; kicks on impacts.

@@ -10,6 +10,8 @@ def trim(a):
     i=np.where(np.abs(a)>0.01)[0]
     return a[max(0,i[0]-120):i[-1]+240] if len(i) else a
 for li,l in enumerate(lines):
+    if l.startswith('~'):
+        gap=float(l[1:]); buf.append(np.zeros(int(gap*sr),np.float32)); t+=gap; continue
     sents=re.findall(r'[^.!?]+[.!?]+["”]?|[^.!?]+$',l)
     for si,s in enumerate(sents):
         s=s.strip()

@@ -1,11 +1,14 @@
 // People cards: wraps toon.js bodyFront with arm poses and held props (phone, glass, mug).
-import { Pen, bodyFront, INK } from "./toon.js";
+import { Pen, bodyFront, INK, STYLE, mix } from "./toon.js";
 import { card } from "./engine.js";
 
 export const OUTFITS = {
   pajamas: { jacket: "#4f8fd0", pants: "#3a5d9a", boots: "#f4f1ea", hat: "hair", hair: "#3a2a22" },
   robe: { jacket: "#b05ab0", pants: "#7a3e7a", boots: "#f2c6d6", hat: "hair", hair: "#c9c2b8", dress: "#b05ab0" },
   hoodie: { jacket: "#e2a03a", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#1e1a18", skin: "#c99067" },
+  meHoodie: { jacket: "#3b4f7a", pants: "#2f3542", boots: "#e9e4d8", hat: "hair", hair: "#3a2a22" },
+  neighbor: { jacket: "#5a9a4a", pants: "#6b5a44", boots: "#3a2a22", hat: "cap", cap: "#d94f3d", skin: "#c99067", build: "stout" },
+  carrier: { jacket: "#3d6fb0", pants: "#2c3e5c", boots: "#2b2b33", hat: "cap", cap: "#24365a", skin: "#ecd0b6" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -53,15 +56,27 @@ export const drawPerson = (g, o, s) => {
     if (pose.hold) out.hold = pt(pose.hold);
     return [[-1, pose.L], [1, pose.R]].map(([side, [e, h]]) => ({ pts: [sh(side), pt(e), pt(h)], front: true }));
   };
+  STYLE.eyeGlow = !!s.eyeGlow; STYLE.faceShadow = s.faceShadow ?? 0; STYLE.lastFace = null;
   bodyFront(p, o, opts);
+  const F = STYLE.lastFace;
+  if (s.hood && F) {
+    p.rot = F.rot; const u = F.W / 100, col = o.jacket;
+    const outer = [], inner = [];
+    for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2; outer.push([F.cx + Math.cos(a) * 66 * u, F.cy - 8 * u + Math.sin(a) * (a > 0 && a < Math.PI ? 64 : 74) * u]); inner.push([F.cx + Math.cos(a) * 44 * u, F.cy + 2 * u + Math.sin(a) * 50 * u]); }
+    const g = p.g; g.beginPath();
+    [outer, inner.reverse()].forEach((ring) => ring.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }));
+    g.fillStyle = col; g.fill("evenodd"); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke();
+    g.save(); g.globalAlpha = 0.35; g.beginPath(); inner.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.lineWidth = 9 * u; g.strokeStyle = "#000"; g.stroke(); g.restore();
+  }
+  STYLE.eyeGlow = false; STYLE.faceShadow = 0;
   if (s.held && out.hold) { p.rot = out.rot; drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
 };
 
 /** place a person card in the world. s: {id, outfit, x,y,z, h, pose, expr, blink, mode, held, glow, shake, tilt, headTilt, look, flip, tint, lit} */
 export const person = (s) => {
   const o = typeof s.outfit === "string" ? OUTFITS[s.outfit] : s.outfit;
-  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
-  return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, shadow: s.shadow });
+  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
+  return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, shadow: s.shadow });
 };
 
 /** blink amount at frame f for a seed: quick 4-frame blinks every ~0.6-2.3 s */

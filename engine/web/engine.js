@@ -227,13 +227,26 @@ export const overlay = overlayCanvas.getContext("2d");
 const overlayTex = new THREE.CanvasTexture(overlayCanvas); overlayTex.colorSpace = THREE.SRGBColorSpace;
 const finalMat = new THREE.ShaderMaterial({
   uniforms: { tC: { value: null }, tO: { value: overlayTex }, sat: { value: 1.08 }, gain: { value: new THREE.Vector3(1, 1, 1) }, lift: { value: new THREE.Vector3(0, 0, 0) },
-    vig: { value: 0.28 }, flash: { value: 0 }, flashCol: { value: new THREE.Color(1, 1, 1) }, fade: { value: 0 } },
+    vig: { value: 0.28 }, flash: { value: 0 }, flashCol: { value: new THREE.Color(1, 1, 1) }, fade: { value: 0 },
+    ir: { value: 0 }, fish: { value: 0 }, zoom: { value: new THREE.Vector3(0.5, 0.5, 1) }, seed: { value: 0 } },
   vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }`,
-  fragmentShader: `varying vec2 vUv; uniform sampler2D tC,tO; uniform float sat,vig,flash,fade; uniform vec3 gain,lift,flashCol;
+  fragmentShader: `varying vec2 vUv; uniform sampler2D tC,tO; uniform float sat,vig,flash,fade,ir,fish,seed; uniform vec3 gain,lift,flashCol,zoom;
+  float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + seed*7.31) * 43758.5453); }
   vec3 toS(vec3 c){ return mix(c*12.92, 1.055*pow(max(c,0.),vec3(1./2.4))-0.055, step(0.0031308,c)); }
   void main(){
-    vec3 c = texture2D(tC,vUv).rgb;
+    vec2 q0 = vUv - 0.5; vec2 qa = q0*vec2(0.5625,1.); float r2 = dot(qa,qa);
+    vec2 uv = zoom.xy + (q0*(1. + fish*r2*2.2))/zoom.z;
+    vec3 c = texture2D(tC,uv).rgb;
+    if (uv.x<0.||uv.x>1.||uv.y<0.||uv.y>1.) c = vec3(0.);
     c = c*gain + lift;
+    if (ir > 0.5) {
+      float l0 = dot(c, vec3(.3,.59,.11));
+      l0 = pow(clamp(l0*1.9,0.,1.), 0.8);
+      l0 += (hash(floor(vUv*vec2(540.,960.))) - 0.5)*0.09;
+      l0 *= 0.93 + 0.07*sin(vUv.y*960.*3.1416);
+      c = vec3(l0)*vec3(0.92,1.0,0.94);
+      c *= 1. - 0.75*smoothstep(0.12, 0.42, r2*1.4);
+    }
     float l = dot(c, vec3(.2126,.7152,.0722)); c = mix(vec3(l), c, sat);
     vec2 q = vUv-0.5; q.x *= 0.62; c *= 1. - vig*smoothstep(0.18, 0.62, length(q));
     c = toS(clamp(c,0.,1.));
@@ -299,6 +312,9 @@ export const renderFrame = (f) => {
   finalMat.uniforms.sat.value = g.sat ?? 1.08; finalMat.uniforms.vig.value = g.vig ?? 0.28;
   finalMat.uniforms.gain.value.set(...(g.gain ?? [1, 1, 1])); finalMat.uniforms.lift.value.set(...(g.lift ?? [0, 0, 0]));
   finalMat.uniforms.flash.value = st.flash ?? 0; finalMat.uniforms.fade.value = st.fade ?? 0;
+  const cm = st.camfx ?? {};
+  finalMat.uniforms.ir.value = cm.ir ? 1 : 0; finalMat.uniforms.fish.value = cm.fish ?? 0; finalMat.uniforms.seed.value = f % 97;
+  finalMat.uniforms.zoom.value.set(cm.cx ?? 0.5, cm.cy ?? 0.5, cm.zoom ?? 1);
   overlayTex.needsUpdate = true;
   fsQuad(finalMat, null);
   sweepCards();

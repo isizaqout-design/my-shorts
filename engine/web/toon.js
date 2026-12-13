@@ -1,4 +1,6 @@
 export const INK = "#241726";
+/** per-draw style hooks: eyeGlow (IR camera eyes), faceShadow 0..1, lastFace = {cx, cy, W, rot} */
+export const STYLE = { eyeGlow: false, faceShadow: 0, lastFace: null };
 export const SKIN = "#ffe2c2";
 const WHITE = "#ffffff";
 const MOUTH = "#5a1e28";
@@ -793,13 +795,16 @@ const mouth = (p, kind, mx, my, u, k = 1)=>{
 const faceFront = (p, cx, cy, W, expr, facing, look, lid, brim, skin, moustache, stout = false)=>{
     const u = W / 100, F = FACE[expr], fx = cx + 7 * u * facing;
     const ex = (F.eye[0] === "shock" ? 12 : 13) * u, ey = cy;
+    STYLE.lastFace = { cx, cy, W, rot: p.rot ? [...p.rot] : null };
+    if (STYLE.faceShadow > 0) { p.g.save(); p.g.globalAlpha = STYLE.faceShadow; p.ell(cx, cy - 4 * u, 50 * u, 52 * u, "#0b0a10", 0); p.g.restore(); }
     for (const side of [
         -1,
         1
     ]){
         const x = fx + side * ex;
         const kind = eyeKind(F.eye[(facing ? side === facing : side > 0) ? 1 : 0], lid);
-        eye(p, kind, x, ey, u, side, look, skin);
+        if (STYLE.faceShadow < 0.6) eye(p, kind, x, ey, u, side, look, skin);
+        if (STYLE.eyeGlow) { const [gx, gy] = p.P(x + look * 3 * u, ey); const gr = p.g.createRadialGradient(gx, gy, 0, gx, gy, 14 * u); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(255,255,255,0)"); p.g.fillStyle = gr; p.g.beginPath(); p.g.arc(gx, gy, 14 * u, 0, 7); p.g.fill(); }
         const [dI, dO] = F.brow, by = ey - (brim ? 17 : 20) * u;
         if (kind === "shock" || kind === "shockHalf") p.arc(x, by - 6 * u, 9 * u, 3 * u, 200, 340, 4 * u);
         else taper(p, [

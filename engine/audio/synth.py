@@ -70,3 +70,10 @@ def ding(f0=1568):
     return s * expd(len(x), 3.2) * 0.45
 def click(): d = 0.05; return (bp(noise(d, 7), 1000, 7000) * expd(int(d * SR), 90)) * 0.7
 def flash_whoosh(): return swoosh(0.6, 300, 6000, 13) * 1.2
+def chime(f1=659.25, f2=523.25):
+    def tone(f, d=1.3):
+        x = t(d); return (np.sin(2*np.pi*f*x) + 0.4*np.sin(2*np.pi*f*2.01*x) + 0.15*np.sin(2*np.pi*f*3.0*x)) * expd(len(x), 2.8)
+    out = np.zeros(int(2.0*SR)); place(out, tone(f1), 0.0, 0.6); place(out, tone(f2), 0.55, 0.6)
+    return reverb(out, 0.3, 1.4)
+def static(d, seed=51): return bp(noise(d, seed), 1500, 7000) * 0.12
+def heartbeat(): n = int(0.18*SR); return np.sin(2*np.pi*np.cumsum(60*np.ones(n))/SR) * expd(n, 20)

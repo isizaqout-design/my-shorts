@@ -120,3 +120,25 @@ export const view = (night) => tex("view" + night, 512, 640, (g, r, w, h) => {
     x += bw + 4;
   }
 });
+
+export const siding = (col = "#c9d6df", rx = 1, ry = 1) => tex("siding" + col, 512, 512, (g, r, w, h) => {
+  const n = 12, bh = h / n;
+  for (let i = 0; i < n; i++) { g.fillStyle = jitter(r, col, 0.03); g.fillRect(0, i * bh, w, bh); g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(0, i * bh + bh - 5, w, 5); g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(0, i * bh, w, 3); }
+  speckle(g, r, w, h, 300, "#333", 0.05);
+}, rx, ry);
+export const grass = (col = "#5f9a46", rx = 1, ry = 1) => tex("grass" + col, 512, 512, (g, r, w, h) => {
+  g.fillStyle = col; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 2600; i++) { g.strokeStyle = jitter(r, col, 0.2); g.lineWidth = 2; const x = r() * w, y = r() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 6, y - 6 - r() * 8); g.stroke(); }
+}, rx, ry);
+export const asphalt = (rx = 1, ry = 1) => tex("asphalt", 512, 512, (g, r, w, h) => {
+  g.fillStyle = "#4a4d55"; g.fillRect(0, 0, w, h); speckle(g, r, w, h, 5000, "#000", 0.12, 2); speckle(g, r, w, h, 2000, "#fff", 0.06, 2);
+}, rx, ry);
+export const concrete = (rx = 1, ry = 1) => tex("concrete", 512, 512, (g, r, w, h) => {
+  g.fillStyle = "#bdb8ae"; g.fillRect(0, 0, w, h); speckle(g, r, w, h, 2500, "#555", 0.08, 2);
+  g.strokeStyle = "rgba(60,60,60,.5)"; g.lineWidth = 4; for (let y = 0; y <= h; y += 128) { g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+}, rx, ry);
+export const doormat = (word = "HOME") => tex("mat" + word, 512, 256, (g, r, w, h) => {
+  g.fillStyle = "#a0673a"; g.fillRect(0, 0, w, h); speckle(g, r, w, h, 4000, "#3a2410", 0.15, 2);
+  g.strokeStyle = "#3a2410"; g.lineWidth = 10; g.strokeRect(14, 14, w - 28, h - 28);
+  g.fillStyle = "#2a1a0c"; g.font = "bold 110px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(word, w / 2, h / 2 + 6);
+});
