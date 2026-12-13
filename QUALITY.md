@@ -15,6 +15,14 @@ Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/r
    Occasionally (about 1 in 4) make a non-horror suspense/funny-twist story so the channel isn't one note.
 4. Score "originality" 1-10 honestly (would a viewer say "I've never seen that before"?). Must be >= 8 or pick another premise.
 
+## 0b. New look every video (owner's rule)
+- Every video gets a NEW-LOOKING narrator: never reuse the blue-shirt/brown-hair guy (outfits `pajamas`, `meHoodie`) or any narrator look already
+  listed in LOG.md. Pass a fresh outfit object to person(): change at least hair colour, skin tone, clothing colours/style and build
+  (e.g. ginger hair + green jacket + `stout`; black curls + yellow hoodie + dark skin; blonde + red tracksuit; a woman narrator with a dress; a cap or glasses).
+  A woman narrator is fine — use a woman's line of narration only if the voice still fits (it is always Voice 2), so keep the narrator male-voiced or neutral.
+- New places and palettes too: don't reuse the same wallpaper/room colours/doormat as the last 3 videos in LOG.md; build or recolour sets.
+- Write the narrator look in LOG.md (e.g. `narrator: ginger hair, green jacket, stout`) so later runs avoid it.
+
 ## A. Script gate (before any voice/render)
 Score each 1-10; all must be >= 8 or rewrite:
 1. Hook: first line is a precise time + an impossible/creepy fact that makes you NEED the next line ("my doorbell camera caught me ringing my own doorbell").
