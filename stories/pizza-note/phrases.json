@@ -1,131 +1,143 @@
 {
- "duration": 41.788875,
+ "duration": 43.058625,
  "phrases": [
   {
-   "text": "At exactly two thirteen AM, a delivery guy knocked with a pizza I never ordered.",
+   "text": "At exactly two thirteen AM, I got a pizza I never ordered.",
    "line": 0,
    "start": 0.15,
-   "end": 5.57
+   "end": 4.145
   },
   {
-   "text": "Sweating, he said, \"It's paid.",
+   "text": "Inside the lid, in my own handwriting: \"Don't open the door again tonight.\"",
    "line": 1,
-   "start": 5.95,
-   "end": 7.594
+   "start": 4.525,
+   "end": 8.573
+  },
+  {
+   "text": "The driver was sweating.",
+   "line": 2,
+   "start": 8.953,
+   "end": 10.044
+  },
+  {
+   "text": "\"It's paid.",
+   "line": 2,
+   "start": 10.264,
+   "end": 10.963
   },
   {
    "text": "Just take it.\"",
-   "line": 1,
-   "start": 7.814,
-   "end": 8.631
+   "line": 2,
+   "start": 11.183,
+   "end": 12.0
   },
   {
    "text": "My neighbor Dave laughed.",
-   "line": 2,
-   "start": 9.011,
-   "end": 10.211
+   "line": 3,
+   "start": 12.38,
+   "end": 13.58
   },
   {
    "text": "\"Free pizza, man!\"",
-   "line": 2,
-   "start": 10.431,
-   "end": 11.484
-  },
-  {
-   "text": "Inside the lid, in marker: \"Don't open the door again tonight.\"",
    "line": 3,
-   "start": 11.864,
-   "end": 15.247
-  },
-  {
-   "text": "It was my handwriting.",
-   "line": 4,
-   "start": 15.627,
-   "end": 16.806
+   "start": 13.8,
+   "end": 14.853
   },
   {
    "text": "Two twenty.",
-   "line": 5,
-   "start": 17.186,
-   "end": 17.93
+   "line": 4,
+   "start": 15.233,
+   "end": 15.977
   },
   {
-   "text": "Another knock.",
-   "line": 5,
-   "start": 18.15,
-   "end": 18.934
+   "text": "The pizza app buzzed.",
+   "line": 4,
+   "start": 16.197,
+   "end": 17.338
   },
   {
-   "text": "Through the peephole, the same delivery guy.",
-   "line": 6,
-   "start": 19.314,
-   "end": 21.553
+   "text": "\"Your driver is back.\"",
+   "line": 4,
+   "start": 17.558,
+   "end": 18.732
+  },
+  {
+   "text": "Through the peephole, the same guy.",
+   "line": 5,
+   "start": 19.112,
+   "end": 20.725
   },
   {
    "text": "But now, he was smiling.",
-   "line": 6,
-   "start": 21.773,
-   "end": 22.943
+   "line": 5,
+   "start": 20.945,
+   "end": 22.115
   },
   {
    "text": "\"Wrong order.",
-   "line": 7,
-   "start": 23.323,
-   "end": 23.987
+   "line": 6,
+   "start": 22.495,
+   "end": 23.159
   },
   {
    "text": "I need that one back.\"",
-   "line": 7,
-   "start": 24.207,
-   "end": 25.483
+   "line": 6,
+   "start": 23.379,
+   "end": 24.655
   },
   {
    "text": "I didn't move.",
-   "line": 9,
-   "start": 26.163,
-   "end": 27.016
+   "line": 8,
+   "start": 25.335,
+   "end": 26.188
   },
   {
-   "text": "So he knocked on Dave's door.",
-   "line": 10,
-   "start": 27.396,
-   "end": 28.987
+   "text": "On the app map, his dot slid to Dave's door.",
+   "line": 9,
+   "start": 26.568,
+   "end": 29.163
   },
   {
    "text": "And Dave opened it.",
-   "line": 12,
-   "start": 29.667,
-   "end": 30.718
+   "line": 11,
+   "start": 29.843,
+   "end": 30.895
   },
   {
    "text": "In the morning, Dave's door was wide open.",
+   "line": 12,
+   "start": 31.275,
+   "end": 33.559
+  },
+  {
+   "text": "On his table, a pizza box.",
    "line": 13,
-   "start": 31.098,
-   "end": 33.383
+   "start": 33.939,
+   "end": 35.595
   },
   {
-   "text": "Just a pizza box on his table.",
-   "line": 14,
-   "start": 33.763,
-   "end": 35.625
+   "text": "Same warning, in Dave's handwriting.",
+   "line": 13,
+   "start": 35.815,
+   "end": 37.813
   },
   {
-   "text": "Same warning.",
+   "text": "Addressed to four B.",
+   "line": 15,
+   "start": 38.343,
+   "end": 39.485
+  },
+  {
+   "text": "My apartment.",
+   "line": 15,
+   "start": 39.705,
+   "end": 40.591
+  },
+  {
+   "text": "Subscribe, and never give it back.",
    "line": 16,
-   "start": 36.405,
-   "end": 37.231
-  },
-  {
-   "text": "In Dave's handwriting.",
-   "line": 16,
-   "start": 37.451,
-   "end": 38.602
-  },
-  {
-   "text": "Subscribe, and never answer the second knock.",
-   "line": 17,
-   "start": 38.982,
-   "end": 41.409
+   "start": 40.971,
+   "end": 42.679
   }
  ]
 }

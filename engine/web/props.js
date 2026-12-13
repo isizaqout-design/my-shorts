@@ -85,7 +85,7 @@ export const clock = (parent, x, y, z, ry) => {
 /** phone lying or held: returns {group, screen} — screen 540x1080 canvas */
 export const phone = (parent, x, y, z) => {
   const g = group(x, y, z, parent);
-  const b = box(0.075, 0.155, 0.009, M("#1d1d24"), 0, 0, 0, 0, g); b.position.y = -0.0775; b.position.z = -0.0045;
+  const b = box(0.075, 0.155, 0.009, M("#1d1d24"), 0, 0, 0, 0, g); b.position.y = -0.155; b.position.z = -0.0045;
   const s = dynTex(720, 1546);
   const p = plane(0.068, 0.146, new THREE.MeshBasicMaterial({ map: s.tex, toneMapped: false }), 0, -0.0775, 0.0012, 0, 0, g); p.userData.noink = true;
   return { group: g, screen: s };
@@ -173,9 +173,9 @@ export const pizzaBox = (parent, x, y, z, ry = 0, sz = 0.42) => {
   const g = group(x, y, z, parent); g.rotation.y = ry;
   const cb = M("#d9b77a");
   box(sz, 0.045, sz, cb, 0, 0, 0, 0, g);
-  const pz = cyl(sz * 0.44, sz * 0.44, 0.012, M("#e8a03a"), 0, 0.04, 0, 32, g); pz.castShadow = false;
-  cyl(sz * 0.38, sz * 0.38, 0.006, M("#d9532f"), 0, 0.05, 0, 32, g).castShadow = false;
-  for (let i = 0; i < 7; i++) { const a = i * 0.9, r = (i % 2 ? 0.1 : 0.06) * sz / 0.42; cyl(0.02, 0.02, 0.006, M("#a3262a"), Math.cos(a) * r * 1.5, 0.055, Math.sin(a) * r * 1.5, 12, g).castShadow = false; }
+  const pz = cyl(sz * 0.44, sz * 0.44, 0.012, M("#e8a03a"), 0, 0.022, 0, 32, g); pz.castShadow = false;
+  cyl(sz * 0.38, sz * 0.38, 0.006, M("#d9532f"), 0, 0.032, 0, 32, g).castShadow = false;
+  for (let i = 0; i < 7; i++) { const a = i * 0.9, r = (i % 2 ? 0.1 : 0.06) * sz / 0.42; cyl(0.02, 0.02, 0.006, M("#a3262a"), Math.cos(a) * r * 1.5, 0.036, Math.sin(a) * r * 1.5, 12, g).castShadow = false; }
   const lid = group(0, 0.045, -sz / 2, g);
   const top = tex("pizzaTop", 512, 512, (c, r, w, h) => { c.fillStyle = "#e3c48a"; c.fillRect(0, 0, w, h); c.fillStyle = "#d63a2f"; c.beginPath(); c.arc(w / 2, h / 2, 150, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "bold 70px 'Archivo Black'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("HOT", w / 2, h / 2 - 40); c.fillText("PIZZA", w / 2, h / 2 + 40); c.strokeStyle = "#b8955a"; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20); });
   box(sz, 0.01, sz, M("#d9b77a"), 0, 0, sz / 2, 0, lid);
