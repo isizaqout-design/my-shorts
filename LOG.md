@@ -56,3 +56,5 @@
   - lesson: avoid "a double of me" twists for a while (used twice now); reviewers reward a concrete new reveal at the end, not a repeat.
   - final file: 36.2 s, -15.0 LUFS, no freezes/black frames, 21 MB.
   - TikTok/IG caption: At 1:12 AM the subway gate said I was already inside… 😨 Would you open that door? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-13 pager-buzz "The Restaurant Pager Buzzed 5 Hours After I Left"
+  - script gate: hook 9 (impossible device + precise time), escalation 8 (range 100 m -> neighbours' doors -> outside mine), twist 9 (creepy hunt reframed as the waiter tracking an unpaid bill — funny-twist video, channel's ~1 in 4 non-horror), clarity 9, visual 9 (pager screen, peephole fisheye, hallway with neighbours, flashback diner).
