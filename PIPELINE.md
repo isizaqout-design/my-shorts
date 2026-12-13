@@ -67,7 +67,7 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
    Then poll `getScheduledPosts` until the YouTube status is published and note the link. If Metricool refuses (plan limit), fall back to
    Windsor `execute_action` youtube `upload_video` (privacy_status "public", made_for_kids false, same tags) — limit 1/day on its free plan.
    Description = 1-2 hook sentences + a subscribe line + the pinned-comment text ("📌 …" a question to viewers) + #shorts #viral #fyp #foryou #trending.
-   Title ≤ 60 chars, curiosity, no lies. The MP4 must be < 90 MB: if finish.sh says TOO BIG, re-run it with the CRF it suggests.
+   Title = the hook title (≤ 60 chars, curiosity, no lies) + " #shorts #viral" at the end (exactly these two hashtags in the title, the rest stay in the description). The MP4 must be < 90 MB: if finish.sh says TOO BIG, re-run it with the CRF it suggests.
 3. Leave the upload branch as is (the next run overwrites it).
 3b. IF BOTH UPLOADERS REFUSE (plan/daily limit) — never stop making videos, the owner uploads these himself:
    - Create a Metricool DRAFT with everything filled in (same createScheduledPost call, using the `upload` branch raw URL as media, with "draft": true,
