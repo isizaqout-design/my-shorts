@@ -14,7 +14,7 @@
 - DONE 2026-12-13 doorbell-double "My Doorbell Camera Caught Me Ringing My Own Doorbell" https://youtube.com/shorts/ZY0DE2lOoaQ (via Metricool)
   - premise: doorbell cam shows me ringing my own bell at 4:12 AM; living-room cam reveals someone in my hoodie behind me. 37 s, night-vision camera look.
   - TikTok/IG caption: My doorbell camera caught me ringing my own doorbell at 4:12 AM… 😳 Would you check your cameras after this? #viral #fyp #foryou #trending
-- DONE 2026-12-13 vacuum-room "My Robot Vacuum Cleaned a Room I Don't Have 😨 #shorts #viral" — published Public via Metricool (post 466585708, 22:15 Indian/Mayotte) on the owner's request after he chose "always publish"; it had failed review round 3 (visuals 7, readability 7).
+- DONE 2026-12-13 vacuum-room "My Robot Vacuum Cleaned a Room I Don't Have 😨 #shorts #viral" — https://youtube.com/shorts/4u8G2a4hUuo — published Public via Metricool (post 466585708) on the owner's request after he chose "always publish"; it had failed review round 3 (visuals 7, readability 7).
   - premise: robot-vacuum app map shows a hidden "Room 4" behind my bedroom wall; vacuum vanishes under the wardrobe into a gap; Room 4 renamed "Please put the wardrobe back"; the other shared user is my landlord, who swore the wall was solid brick; the map now shows him standing in my kitchen. 42.4 s, 18 shots, Voice 2.
   - review round 1: originality 7, hook 8, story 8, visuals 6, readability 7, polish 6 (old ending "previous tenant never left" judged a creepypasta trope -> rewritten to the landlord twist).
   - review round 2: originality 8, hook 8, story 7, visuals 7, readability 8, polish 7 (ending pulled two ways -> made it the landlord in the kitchen; added reaction shots, scrape marks, torch POV).
