@@ -22,3 +22,7 @@
   - tags: shorts, viral, fyp, foryou, foryoupage, trending, viral video, youtube shorts, trending shorts, viral shorts
   - TikTok/IG caption: At 2:13 AM a pizza I never ordered had a note in MY handwriting… 😳 Would you give it back? #viral #fyp #foryou #trending
   - also fixed in the engine this run: props.phone body was offset from its screen (now aligned); pizzaBox, plaque props; delivery/dave/lady outfits; knock/boxOut poses; person() opacity.
+- IN PROGRESS 2026-12-13 night-steps "My Smartwatch Said I Walked 1,200 Steps at 2:13 AM… I Was Asleep"
+  - script gate v1: originality 8 (smartwatch night-walk route to the neighbour's door; self-filmed sleep where I switch the camera off; none of the banned tropes), hook 9 (impossible personal data in line 1), escalation 8 (route -> neighbour hears breathing -> film myself -> I turn camera off -> key), twist 9 (his spare key in my pocket: I've been trying to get in; replay), clarity 9 (~120 words), visual 9 (watch + map UI, hallway with neighbour family, IR sleep-cam, key close-up).
+  - narrator: ginger hair, tan skin, green pajamas, stout. Sets: mustard bedroom, teal/grey hallway (new palettes).
+
