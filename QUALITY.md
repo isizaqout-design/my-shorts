@@ -31,6 +31,7 @@ Every still must pass ALL of these, or fix and re-render the stills:
 - Nothing floating or clipping (feet on floors, phones in hands or on surfaces, cards not inside furniture).
 - Lighting readable: night is blue but faces are visible; no all-black or blown-out frames.
 - Text on screens/UI is sharp, large (>= 40 px at 1080 wide) and never overlaps captions.
+- NO MIRRORED TEXT anywhere (doormats, signs, notes, screens, house numbers): planes seen from behind or flipped cards show text backwards — zoom into every still with text and read it. Fix by rotating the plane or flipping the texture.
 - Characters show the right emotion for the line; other people are around where the story allows.
 - It looks as good as the reference sheets.
 
