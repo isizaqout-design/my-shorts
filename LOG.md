@@ -47,6 +47,12 @@
   - TikTok/IG caption: At 3:47 AM my smartwatch said I went for a walk… I was asleep 😳 Would you film yourself sleeping? #viral #fyp #foryou #trending
   - note: this run's scheduled-task prompt says a video that fails 3 review rounds must NOT be published (draft + NEEDS REVIEW), so it was held back even though QUALITY.md was changed mid-run to "always publish". The draft is ready to publish from Metricool in one click.
   - lesson: reviewers mark down the hallway acting (emotion and pull actions are hard to sell with card poses). Next time keep the confrontation to one strong reaction shot; avoid 2:13 AM and the neighbour-door setup (pizza-note overlap).
-- IN PROGRESS 2026-12-13 already-inside "The Subway Gate Said I Was Already Inside 😨"
-  - script gate: hook 9 (precise time + impossible personal fact in 3 s), escalation 8 (gate -> CCTV -> app exit at my stop -> race home), twist 9 (smart lock repeats "already inside" at my own door: loops line 1), clarity 9 (~103 words), visual 8 (gate screen, CCTV, app, lock screen all 2D UI the engine draws well).
-  - narrator: dark skin, short black hair, red jacket, grey-blue jeans (new look). Sets: green-tiled subway concourse + platform, brick street with taxi, beige apartment hallway.
+- DONE 2026-12-13 already-inside "The Subway Gate Said I Was Already Inside 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 466848893) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 1:12 AM subway gate says "Passenger already inside" for my card; platform CCTV shows a man in my red jacket (the one I'm wearing), hood up, at the edge; guard stops laughing; platform packed, he's gone; transit app "Trip complete. Exit: Linden Park" (my stop); I taxi home ahead of the trains; smart lock flashes "Resident already inside"; light + two feet under my door. Cold open on the CCTV double with the red gate banner; ends on the lock screen to loop. 36.2 s, 19 shots, Voice 2.
+  - narrator: dark skin, short black hair, red jacket, grey-blue jeans (new look). Sets: mint-tiled subway concourse with gates + info booth, cream-tiled platform, red-brick street with yellow taxi, beige hallway with green door 12.
+  - script gate: hook 9, escalation 8, twist 9, clarity 9, visual 8.
+  - review (round 1 -> 2 -> 3): originality 7->7->7, hook 8->9->9, first 2 s 7->8->8, story 8->8->8, visuals 7->8->8, readability 7->8->8, polish 7->7->8.
+  - review: final originality 7, first 2 s 8, others 8-9; unfixed: "a double in my own clothes" is too close to doorbell-double (concept-level, can't fix in frames); round-3 fixes (face under the hood, feet as gaps in the light strip, shorter dark door shot, stronger guard reaction) were applied but not re-reviewed.
+  - lesson: avoid "a double of me" twists for a while (used twice now); reviewers reward a concrete new reveal at the end, not a repeat.
+  - final file: 36.2 s, -15.0 LUFS, no freezes/black frames, 21 MB.
+  - TikTok/IG caption: At 1:12 AM the subway gate said I was already inside… 😨 Would you open that door? #viral #fyp #foryou #trending

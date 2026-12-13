@@ -17,6 +17,14 @@ export const OUTFITS = {
   sixcWife: { jacket: "#e2a03a", pants: "#b07a2a", boots: "#6b4a30", hat: "hair", hair: "#2a1a14", dress: "#e2a03a", skin: "#8a5a3c" },
   sixcKid: { jacket: "#e45b4b", pants: "#3a5d9a", boots: "#f4f1ea", hat: "cap", cap: "#f2c14e", skin: "#8a5a3c" },
   oldMan: { jacket: "#b8b2a6", pants: "#5a4a3a", boots: "#3a2a22", hat: "hair", hair: "#e6e0d6", skin: "#ecd0b6", moustache: "#e6e0d6" },
+  redJacket: { jacket: "#c8322e", pants: "#4a5a78", boots: "#f4f1ea", hat: "hair", hair: "#141012", skin: "#7a4a30" },
+  guard: { jacket: "#2c3e5c", pants: "#23293a", boots: "#1e1a18", hat: "cap", cap: "#1f2a44", skin: "#ecd0b6", moustache: "#6b4a30", build: "stout" },
+  commuterA: { jacket: "#3fa39a", pants: "#2f3542", boots: "#e9e4d8", hat: "hair", hair: "#e0b33a", dress: "#3fa39a", skin: "#f0c8a8" },
+  commuterB: { jacket: "#6b6f7a", pants: "#2c2c38", boots: "#2b2b33", hat: "cap", cap: "#e2a03a", skin: "#a8704a" },
+  commuterC: { jacket: "#8a5ab0", pants: "#3b3f52", boots: "#e9e4d8", hat: "hair", hair: "#5a3a22", skin: "#d9a47a" },
+  commuterD: { jacket: "#e9e4d8", pants: "#5a6a3a", boots: "#6b4a30", hat: "hair", hair: "#2a1a14", dress: "#d9a03a", skin: "#8a5a3c" },
+  commuterE: { jacket: "#3b6fb0", pants: "#2c3e5c", boots: "#f4f1ea", hat: "hair", hair: "#c9c2b8", skin: "#ecd0b6", moustache: "#c9c2b8", build: "stout" },
+  hallNeighbor: { jacket: "#5ab08a", pants: "#3e7a5a", boots: "#f2c6d6", hat: "hair", hair: "#9a9a9a", dress: "#5ab08a", skin: "#e0b48f" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -59,6 +67,9 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 6 * u], [x - 2.5 * u, y - 6 * u]], "#e0b33a", 1.6 * u);
     p.poly([[x + 2.5 * u, y - 30 * u], [x + 8 * u, y - 30 * u], [x + 8 * u, y - 25 * u], [x + 2.5 * u, y - 25 * u]], "#e0b33a", 1.4 * u);
     p.ell(x, y, 8 * u, 8 * u, "#e0b33a", 2 * u); p.ell(x, y, 3 * u, 3 * u, "#5a4a2a", 0);
+  } else if (kind === "card") {
+    p.poly([[x - 14 * u, y - 9 * u], [x + 14 * u, y - 9 * u], [x + 14 * u, y + 9 * u], [x - 14 * u, y + 9 * u]], "#2f7de1", 1.8 * u);
+    p.poly([[x - 14 * u, y - 3 * u], [x + 14 * u, y - 3 * u], [x + 14 * u, y + 1 * u], [x - 14 * u, y + 1 * u]], "#ffffff", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
