@@ -1,0 +1,72 @@
+// People cards: wraps toon.js bodyFront with arm poses and held props (phone, glass, mug).
+import { Pen, bodyFront, INK } from "./toon.js";
+import { card } from "./engine.js";
+
+export const OUTFITS = {
+  pajamas: { jacket: "#4f8fd0", pants: "#3a5d9a", boots: "#f4f1ea", hat: "hair", hair: "#3a2a22" },
+  robe: { jacket: "#b05ab0", pants: "#7a3e7a", boots: "#f2c6d6", hat: "hair", hair: "#c9c2b8", dress: "#b05ab0" },
+  hoodie: { jacket: "#e2a03a", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#1e1a18", skin: "#c99067" },
+  worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
+};
+
+const q = (v, s = 1) => Math.round(v * s) / s;
+/** arm poses: each side gets [elbow, hand] in (HH units from tcx, chin). side -1 = screen left. */
+const POSES = {
+  hang: null,
+  phone: { L: [[-0.38, 0.85], [-0.1, 0.62]], R: [[0.38, 0.85], [0.1, 0.62]], hold: [0, 0.6] },
+  phoneHigh: { L: [[-0.42, 0.55], [-0.08, 0.2]], R: [[0.42, 0.55], [0.08, 0.2]], hold: [0, 0.17] },
+  phoneOut: { L: [[-0.45, 0.95], [-0.5, 1.28]], R: [[0.42, 0.5], [0.62, 0.18]], hold: [0.62, 0.14], holdSide: 1 },
+  throat: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.3, 0.6], [0.02, 0.14]] },
+  blanket: { L: [[-0.36, 0.6], [-0.1, 0.12]], R: [[0.36, 0.6], [0.1, 0.12]] },
+  shrug: { L: [[-0.62, 0.62], [-0.78, 0.32]], R: [[0.62, 0.62], [0.78, 0.32]] },
+  mouth: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.3, 0.55], [0.03, -0.12]] },
+  glass: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.45, 0.85], [0.35, 0.62]], hold: [0.35, 0.58], holdSide: 1 },
+  mugHold: { L: [[-0.4, 0.85], [-0.12, 0.7]], R: [[0.4, 0.85], [0.12, 0.7]], hold: [0, 0.66] },
+  point: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.55, 0.55], [0.5, 0.1]] },
+  cheeks: { L: [[-0.55, 0.5], [-0.35, -0.2]], R: [[0.55, 0.5], [0.35, -0.2]] },
+};
+
+const drawHeld = (p, kind, x, y, u, glow) => {
+  const g = p.g;
+  if (kind === "phone") {
+    p.poly([[x - 9 * u, y - 16 * u], [x + 9 * u, y - 16 * u], [x + 9 * u, y + 16 * u], [x - 9 * u, y + 16 * u]], "#1d1d24", 2.2 * u);
+    if (glow) { g.save(); g.globalAlpha = 0.9; p.poly([[x - 7 * u, y - 13 * u], [x + 7 * u, y - 13 * u], [x + 7 * u, y + 13 * u], [x - 7 * u, y + 13 * u]], "#bfe6ff", 0); g.restore(); }
+  } else if (kind === "glass") {
+    p.poly([[x - 7 * u, y - 12 * u], [x + 7 * u, y - 12 * u], [x + 6 * u, y + 12 * u], [x - 6 * u, y + 12 * u]], "rgba(210,236,250,0.85)", 1.8 * u);
+  } else if (kind === "mug") {
+    p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
+    p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
+  }
+};
+
+/** draw a person onto a 2D context (design space 600 x 1000, soles at 975) */
+export const drawPerson = (g, o, s) => {
+  const p = new Pen(g);
+  const pose = POSES[s.pose ?? "hang"];
+  const out = {};
+  const opts = { mode: s.mode ?? "stand", expr: s.expr ?? "neutral", blink: s.blink ?? 0, look: s.look ?? 0, tilt: s.tilt ?? 0, headTilt: s.headTilt ?? 0,
+    phase: s.phase ?? 0, seed: s.seed ?? 3, facing: s.facing ?? 0, light: s.light, lift: s.lift ?? 60 };
+  if (pose) opts.armFn = ({ sh, tcx, HH, u, chin }) => {
+    const shake = s.shake ? [Math.sin(s.shake * 7.1) * 3 * u, Math.cos(s.shake * 9.3) * 3 * u] : [0, 0];
+    const pt = ([dx, dy]) => [tcx + dx * HH + shake[0], chin + dy * HH + shake[1]];
+    out.u = u; out.rot = p.rot ? [...p.rot] : null;
+    if (pose.hold) out.hold = pt(pose.hold);
+    return [[-1, pose.L], [1, pose.R]].map(([side, [e, h]]) => ({ pts: [sh(side), pt(e), pt(h)], front: true }));
+  };
+  bodyFront(p, o, opts);
+  if (s.held && out.hold) { p.rot = out.rot; drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
+};
+
+/** place a person card in the world. s: {id, outfit, x,y,z, h, pose, expr, blink, mode, held, glow, shake, tilt, headTilt, look, flip, tint, lit} */
+export const person = (s) => {
+  const o = typeof s.outfit === "string" ? OUTFITS[s.outfit] : s.outfit;
+  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
+  return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, shadow: s.shadow });
+};
+
+/** blink amount at frame f for a seed: quick 4-frame blinks every ~0.6-2.3 s */
+export const blinkAt = (f, seed = 1) => {
+  let t = 7 + (seed * 13) % 23;
+  while (t < f) { const ph = f - t; if (ph < 4) return [0.6, 1, 1, 0.5][ph]; t += 18 + ((t * 7 + seed * 31) % 52); }
+  return 0;
+};

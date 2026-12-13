@@ -1,0 +1,63 @@
+# Automated cartoon Shorts — run book
+
+Every scheduled run makes ONE new short from scratch and uploads it Public to the owner's YouTube channel.
+Work alone: never ask the owner anything. If a step truly cannot be done, write why in LOG.md, push, and stop.
+
+## 0. Setup (fresh cloud workspace)
+```bash
+git clone --depth 1 https://github.com/isizaqout-design/my-shorts ~/my-shorts   # (attach with add_repo, access "push")
+cd ~/my-shorts/engine && npm i three@0.160.0 playwright-core && cp node_modules/three/build/three.module.js web/
+pip install -q kokoro-onnx soundfile scipy
+mkdir -p ~/tts/voices && cd ~/tts && B=https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main
+curl -sSL -o model.onnx $B/onnx/model.onnx && curl -sSL -o voices/am_michael.bin $B/voices/am_michael.bin
+python3 ~/my-shorts/engine/audio/mkvoices.py   # run inside ~/tts: builds voices.npz
+```
+Browser: `/usr/bin/google-chrome` (SwiftShader WebGL). ~1.3–1.6 s per 1080x1920 frame on 2 cores.
+
+## 1. Learn from the channel (Windsor.ai connector, `youtube`)
+get_fields then get_data for the last 30 days per video: views, average view percentage/duration, likes, subscribers gained.
+Write 2-4 lines of findings at the top of LOG.md (what hooks/premises hold viewers). Bias the next idea toward winners.
+
+## 2. Pick the idea (never repeat a premise already in LOG.md)
+Owner's rules (all required):
+- Made-up FIRST-PERSON suspense story, everyday relatable premise ("I", phone, home, school, work, car, elevator, neighbours…).
+- First line = a precise-time hook: "At exactly 2:13 AM, …" — hooky, never a title-style opener.
+- ~35-42 s of voice (~120-135 words). Tight, mysterious, a twist on the last story line.
+- Ends with a subscribe line tied to the story ("Subscribe, so next time you're the one who gets the warning.").
+- No religion or religious symbols. No stories involving the narrator's mom. Doesn't need to be kid-friendly, but nothing graphic.
+- Lived-in places WITH people around (neighbours, coworkers, strangers), expressive characters, action acted out in the scene.
+- No series badge, no translated text, no claims of being a big/viral channel.
+Claim the idea: append `IN PROGRESS <date> <slug> <title>` to LOG.md, commit, push (avoids two runs doing the same story).
+
+## 3. Voice (Voice 2 only = Kokoro `am_michael`, speed 1.12)
+Write `stories/<slug>/script.txt`, one spoken line per line, numbers as words, "AM" not "a.m.".
+`python3 engine/audio/voiceover.py stories/<slug>/script.txt <work> am_michael 1.12` → voice.wav + phrases.json (exact phrase times).
+Copy phrases.json into `engine/web/stories/<slug>/phrases.js` as `export default {...};`.
+
+## 4. Story file (`engine/web/stories/<slug>/story.js`)
+Start from `engine/web/stories/kitchen-text/story.js` (the reference). Exports TOTAL, build(E), frame(E,f) → {cam, light, dof, grade, flash, shot}, place(E,f,st).
+- Sets from `props.js` (room, window_, door, bed, blanket, nightstand, lamp, clock, phone, glass, mug, plant, shelf, posterOn, rug, counter, upperCabs, fridge, table, chair, ceilingLamp, rbox) + painted textures in `paint.js`. Add new props there in the same style when needed.
+- People from `people.js`: person({outfit, pose, expr, held, …}); outfits pajamas/robe/hoodie/worker (add more); poses phone/phoneHigh/phoneOut/throat/blanket/shrug/mouth/glass/mugHold/point/cheeks; expressions neutral stern grin laugh whistle nervous shock relief relief_open dazed pained smile smile_closed lick. Every person blinks (blinkAt).
+- One shot per phrase or two; vary sizes; every hold creeps; reactions land 0-3 frames before their word; a 6-frame white flash on time jumps; kicks on impacts.
+- Framing: card people are 1.75-1.8 m tall with big heads — keep cameras 1.5-2.2 m from a person (never closer than 1.3 m). The vertical frame is narrow (half-width ≈ 0.28 × distance at fov 40).
+- Phone screen inserts: camera along the screen normal ~0.3 m away; draw UI on the 720x1546 screen canvas (540-unit design width, text ≥ 40 px).
+- Captions ALWAYS on (captionsAt/drawCaption), and the white subscribe pill bar (subscribeBar) on the subscribe line: thumbs-up, red SUBSCRIBE! clicked to grey SUBSCRIBED, bell.
+- Look check before the full render: `node engine/render.mjs <slug> /tmp/stills "f1,f2,…"` then `python3 engine/sheet.py /tmp/stills /tmp/sheet.jpg 6` and LOOK at it; fix framing/blocking until every shot reads.
+
+## 5. Sound
+Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (synth kit: engine/audio/synth.py).
+`python3 engine/audio/mix.py voice.wav music.wav sfx.wav mix.wav` — must print music -6.0 dB vs voice and sfx ≤ -6 dB.
+
+## 6. Render + finish
+`node engine/render.mjs <slug> <frames> "0-<TOTAL-1>"` (RESUME=1 to continue). Keep it in the foreground in ≤9-minute chunks if needed
+(e.g. "0-399", "400-799", …) so nothing is killed. Then `bash engine/finish.sh <frames> mix.wav <slug>.mp4` — check no freezes ≥0.4 s, no black frames, ≈ -14 LUFS.
+
+## 7. Upload (Public, right away)
+1. Host the file: `git checkout --orphan upload-<slug>`, add only `videos/<slug>.mp4`, commit, `git push -f origin upload-<slug>`.
+   URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload-<slug>/videos/<slug>.mp4` (must be < 100 MB).
+2. Windsor `execute_action` connector `youtube`, account from get_connectors, action `upload_video`:
+   title (≤ 60 chars, curiosity, no clickbait lies), description, made_for_kids false, privacy_status "public", NO tags.
+   Description = 1-2 hook sentences + a line asking to subscribe + the pinned-comment text ("📌 …" a question to viewers) + only big popular hashtags: #shorts #viral #fyp #foryou #trending.
+3. After YouTube returns the id, delete the upload branch: `git push origin --delete upload-<slug>`.
+4. LOG.md: replace the IN PROGRESS line with `DONE <date> <slug> "<title>" https://youtu.be/<id>` plus the TikTok/Instagram caption (one line + the same hashtags). Commit + push to main.
+5. PushNotification / final message: the title and link.
