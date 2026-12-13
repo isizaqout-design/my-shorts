@@ -57,7 +57,8 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
    in a scratch clone: `git checkout --orphan tmp && git rm -rq --cached . && mkdir -p videos && cp <mp4> videos/<slug>.mp4 && git add videos && git commit -m <slug> && git push -f origin tmp:upload`.
    URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload/videos/<slug>.mp4` (must be < 100 MB).
 2. Windsor `execute_action` connector `youtube`, account from get_connectors, action `upload_video`:
-   title (≤ 60 chars, curiosity, no clickbait lies), description, made_for_kids false, privacy_status "public", NO tags.
+   title (≤ 60 chars, curiosity, no clickbait lies), description, made_for_kids false, privacy_status "public",
+   tags (always): ["shorts","viral","fyp","foryou","foryoupage","trending","viral video","youtube shorts","trending shorts","viral shorts"].
    Description = 1-2 hook sentences + a line asking to subscribe + the pinned-comment text ("📌 …" a question to viewers) + only big popular hashtags: #shorts #viral #fyp #foryou #trending.
 3. Leave the upload branch as is (the next run overwrites it).
 4. LOG.md: replace the IN PROGRESS line with `DONE <date> <slug> "<title>" https://youtu.be/<id>` plus the TikTok/Instagram caption (one line + the same hashtags). Commit + push to main.
