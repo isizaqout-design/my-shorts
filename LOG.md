@@ -12,3 +12,5 @@
   - premise: doorbell cam shows me ringing my own bell at 4:12 AM; living-room cam reveals someone in my hoodie behind me. 37 s, night-vision camera look.
   - TikTok/IG caption: My doorbell camera caught me ringing my own doorbell at 4:12 AM… 😳 Would you check your cameras after this? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-13 pizza-note "A Pizza I Didn't Order Came With a Note in My Handwriting"
+- IN PROGRESS 2026-12-13 vacuum-room "My Robot Vacuum Cleaned a Room I Don't Have"
+  - script gate v1: originality 8 (robot-vacuum map shows a hidden room; no ghost/knock trope), hook 9 (impossible fact in line 1), escalation 8 (map -> landlord denies -> vacuum vanishes -> rename), twist 9 (previous tenant never left, uses my vacuum account; replay), clarity 8 (~125 words, one listen), visual 8 (app map UI, wardrobe, wall gap, hallway with landlord + neighbor).
