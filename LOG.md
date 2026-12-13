@@ -1,6 +1,9 @@
 # Shorts log
 
 ## Findings
+- 2026-12-13 YouTube Studio, doorbell-double first 3 h: 1,278 views (ABOVE the channel's typical 180-1,200), 53.6% stayed to watch, avg 25 s (67%), 13 likes, 4 new subs, but 0 shares and 1 comment.
+  -> The security-camera / night-vision footage format + impossible-personal-fact hook is the current winner: lean into "device/footage shows something impossible" stories.
+  -> Weak spots: shares and comments; stayed-to-watch should go above 59%.
 - 2026-12-13 (last 30 d): best retention = first-person creepy warnings ("My Alarm Turned Itself Off and Saved My Life" 88% avg view, 6 subs; "Floor 13" elevator 70%; "MISSING poster" 74%). Story Shorts hold ~70-88% vs history/facts ~20-75%.
 - Hooks that work: an impossible personal detail in the first line (own face/number/handwriting) + a warning the viewer can replay to re-read.
 

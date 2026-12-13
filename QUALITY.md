@@ -23,6 +23,12 @@ Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/r
 - New places and palettes too: don't reuse the same wallpaper/room colours/doormat as the last 3 videos in LOG.md; build or recolour sets.
 - Write the narrator look in LOG.md (e.g. `narrator: ginger hair, green jacket, stout`) so later runs avoid it.
 
+## 0c. Lessons from the channel's analytics (apply every video)
+- Frame 0 must already be the most striking image (no fade-in, no establishing shot) AND have a sound cue at 0:00 (a chime, buzz, sting or glitch hit) so fewer people swipe away.
+- Keep the twist section tight: no shot longer than ~3 s in the last third; cut the moment the reveal lands.
+- Sparking comments/shares: in the Metricool post set `firstCommentText` to a question viewers want to answer (e.g. "Would you check your cameras or just move out? 👇")
+  and end the description with a share nudge ("Send this to someone who has a doorbell camera 😳"). YouTube can't pin it via the API; the owner may pin it by hand.
+
 ## A. Script gate (before any voice/render)
 Score each 1-10; all must be >= 8 or rewrite:
 1. Hook: first line is a precise time + an impossible/creepy fact that makes you NEED the next line ("my doorbell camera caught me ringing my own doorbell").
