@@ -27,9 +27,9 @@ const SH = [
   { id: "clock2", a: 809, b: 910 },
   { id: "scr5", a: 910, b: 962 },
   { id: "morning", a: 962, b: 1112 },
-  { id: "sub", a: 1112, b: 100000 },
+  { id: "sub", a: 1112, b: 1227 },
 ];
-const shotAt = (f) => SH.find((s) => f >= s.a && f < s.b);
+const shotAt = (f) => SH.find((s) => f >= s.a && f < s.b) ?? SH[SH.length - 1];
 const KICKS = [T(24.53), 1100];
 const BUZZ = [[2, 50], [262, 298], [T(28.45), T(29.9)]];
 const buzzing = (f) => BUZZ.some(([a, b]) => f >= a && f < b);
