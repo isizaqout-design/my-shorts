@@ -47,3 +47,6 @@
   - TikTok/IG caption: At 3:47 AM my smartwatch said I went for a walk… I was asleep 😳 Would you film yourself sleeping? #viral #fyp #foryou #trending
   - note: this run's scheduled-task prompt says a video that fails 3 review rounds must NOT be published (draft + NEEDS REVIEW), so it was held back even though QUALITY.md was changed mid-run to "always publish". The draft is ready to publish from Metricool in one click.
   - lesson: reviewers mark down the hallway acting (emotion and pull actions are hard to sell with card poses). Next time keep the confrontation to one strong reaction shot; avoid 2:13 AM and the neighbour-door setup (pizza-note overlap).
+- IN PROGRESS 2026-12-13 already-inside "The Subway Gate Said I Was Already Inside 😨"
+  - script gate: hook 9 (precise time + impossible personal fact in 3 s), escalation 8 (gate -> CCTV -> app exit at my stop -> race home), twist 9 (smart lock repeats "already inside" at my own door: loops line 1), clarity 9 (~103 words), visual 8 (gate screen, CCTV, app, lock screen all 2D UI the engine draws well).
+  - narrator: dark skin, short black hair, red jacket, grey-blue jeans (new look). Sets: green-tiled subway concourse + platform, brick street with taxi, beige apartment hallway.
