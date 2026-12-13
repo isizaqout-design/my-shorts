@@ -14,8 +14,18 @@
 - DONE 2026-12-13 doorbell-double "My Doorbell Camera Caught Me Ringing My Own Doorbell" https://youtube.com/shorts/ZY0DE2lOoaQ (via Metricool)
   - premise: doorbell cam shows me ringing my own bell at 4:12 AM; living-room cam reveals someone in my hoodie behind me. 37 s, night-vision camera look.
   - TikTok/IG caption: My doorbell camera caught me ringing my own doorbell at 4:12 AM… 😳 Would you check your cameras after this? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-13 vacuum-room "My Robot Vacuum Cleaned a Room I Don't Have"
-  - script gate v1: originality 8 (robot-vacuum map shows a hidden room; no ghost/knock trope), hook 9 (impossible fact in line 1), escalation 8 (map -> landlord denies -> vacuum vanishes -> rename), twist 9 (previous tenant never left, uses my vacuum account; replay), clarity 8 (~125 words, one listen), visual 8 (app map UI, wardrobe, wall gap, hallway with landlord + neighbor).
+- NEEDS REVIEW 2026-12-13 vacuum-room "My Robot Vacuum Cleaned a Room I Don't Have 😨 #shorts #viral" — held back (not published): failed the independent review 3 rounds.
+  - premise: robot-vacuum app map shows a hidden "Room 4" behind my bedroom wall; vacuum vanishes under the wardrobe into a gap; Room 4 renamed "Please put the wardrobe back"; the other shared user is my landlord, who swore the wall was solid brick; the map now shows him standing in my kitchen. 42.4 s, 18 shots, Voice 2.
+  - review round 1: originality 7, hook 8, story 8, visuals 6, readability 7, polish 6 (old ending "previous tenant never left" judged a creepypasta trope -> rewritten to the landlord twist).
+  - review round 2: originality 8, hook 8, story 7, visuals 7, readability 8, polish 7 (ending pulled two ways -> made it the landlord in the kitchen; added reaction shots, scrape marks, torch POV).
+  - review round 3 (final): originality 8, hook 9, story 8, visuals 7, readability 7, polish 8.
+  - remaining fix list: 1) the wardrobe drag (f0615-0645) still doesn't read as moving: show straining + clear slide; 2) the wall gap (f0670/0710) reads as a black box stuck on the wall: cut it into the wall behind the baseboard, visible torch cone, vacuum glow deep inside; 3) kitchen map payoff (f1160/1180): landlord icon 2-3x bigger, pulsing, labelled "Frank" on the map or zoom on the kitchen; 4) narrator should look uneasy, not smiling, in the landlord hallway scene (f0380/0440); 5) the two "OUT." stills are the same shot: push-in or other angle; 6) trim "The same guy who swore..." so the reveal lands sooner; 7) map room labels >= 45 px.
+  - Metricool DRAFT (not public) id 466580094, video: https://static.metricool.com/planner/202612/8837559-file-7723001198889536113.mp4
+  - title: My Robot Vacuum Cleaned a Room I Don't Have 😨 #shorts #viral
+  - description: At 3:40 AM my robot vacuum cleaned a room my flat doesn't have… then someone renamed it. Subscribe, and check your vacuum's map tonight. / 📌 Would you push the wardrobe back… or look inside? 👇 / #shorts #viral #fyp #foryou #trending
+  - tags: shorts, viral, fyp, foryou, foryoupage, trending, viral video, youtube shorts, trending shorts, viral shorts
+  - TikTok/IG caption: At 3:40 AM my robot vacuum cleaned a room I don't have… 😨 Would you push the wardrobe back? #viral #fyp #foryou #trending
+  - next run: start a NEW idea (per QUALITY.md, don't retry this one forever).
 - NEEDS REVIEW 2026-12-13 pizza-note "A Pizza I Didn't Order Had a Note in MY Handwriting 😨 #shorts #viral" — NOT published (failed the QUALITY.md independent review after 3 rounds). Saved as a Metricool DRAFT.
   - download: https://static.metricool.com/planner/202612/8837559-file-17721426742443111519.mp4 (Metricool planner: https://app.metricool.com/planner/calendar?blogId=8837559&openWithPostUuid=-4662051635666402126)
   - premise: 2:13 AM unordered pizza, warning inside the lid in my own handwriting; the driver comes back (pizza app "Your driver is back"), smiles through the peephole, app map dot moves to neighbor Dave's door, Dave opens; morning: Dave gone, same warning in Dave's handwriting "FOR: 4B". 43 s, Voice 2.
