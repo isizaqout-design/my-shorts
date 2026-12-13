@@ -1,7 +1,8 @@
 # Shorts log
 
 ## Findings
-- (first video — no data yet)
+- 2026-12-13 (last 30 d): best retention = first-person creepy warnings ("My Alarm Turned Itself Off and Saved My Life" 88% avg view, 6 subs; "Floor 13" elevator 70%; "MISSING poster" 74%). Story Shorts hold ~70-88% vs history/facts ~20-75%.
+- Hooks that work: an impossible personal detail in the first line (own face/number/handwriting) + a warning the viewer can replay to re-read.
 
 ## Videos
 - DONE 2026-12-13 kitchen-text "I Got a Text From My Own Number at 3:07 AM" https://youtu.be/SI6_X3zacCY

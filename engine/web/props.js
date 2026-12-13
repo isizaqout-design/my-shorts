@@ -1,5 +1,5 @@
 // Reusable set pieces. Units: metres, y up. Each builder returns a THREE.Group positioned at its base.
-import { THREE, box, cyl, sphere, plane, group, mat, dynTex } from "./engine.js";
+import { THREE, box, cyl, sphere, plane, group, mat, dynTex, tex } from "./engine.js";
 import * as P from "./paint.js";
 import { RoundedBoxGeometry } from "./geo/RoundedBoxGeometry.js";
 
@@ -167,3 +167,23 @@ export const ceilingLamp = (parent, x, y, z, on = false) => {
   s.position.y = -0.62; s.castShadow = false; g.add(s);
   return g;
 };
+
+/** pizza box: returns {group, lid, inner} — lid.rotation.x = -angle opens it; inner = dynTex (512x512) on the lid's underside */
+export const pizzaBox = (parent, x, y, z, ry = 0, sz = 0.42) => {
+  const g = group(x, y, z, parent); g.rotation.y = ry;
+  const cb = M("#d9b77a");
+  box(sz, 0.045, sz, cb, 0, 0, 0, 0, g);
+  const pz = cyl(sz * 0.44, sz * 0.44, 0.012, M("#e8a03a"), 0, 0.04, 0, 32, g); pz.castShadow = false;
+  cyl(sz * 0.38, sz * 0.38, 0.006, M("#d9532f"), 0, 0.05, 0, 32, g).castShadow = false;
+  for (let i = 0; i < 7; i++) { const a = i * 0.9, r = (i % 2 ? 0.1 : 0.06) * sz / 0.42; cyl(0.02, 0.02, 0.006, M("#a3262a"), Math.cos(a) * r * 1.5, 0.055, Math.sin(a) * r * 1.5, 12, g).castShadow = false; }
+  const lid = group(0, 0.045, -sz / 2, g);
+  const top = tex("pizzaTop", 512, 512, (c, r, w, h) => { c.fillStyle = "#e3c48a"; c.fillRect(0, 0, w, h); c.fillStyle = "#d63a2f"; c.beginPath(); c.arc(w / 2, h / 2, 150, 0, 7); c.fill(); c.fillStyle = "#fff"; c.font = "bold 70px 'Archivo Black'"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("HOT", w / 2, h / 2 - 40); c.fillText("PIZZA", w / 2, h / 2 + 40); c.strokeStyle = "#b8955a"; c.lineWidth = 10; c.strokeRect(10, 10, w - 20, h - 20); });
+  box(sz, 0.01, sz, M("#d9b77a"), 0, 0, sz / 2, 0, lid);
+  plane(sz * 0.98, sz * 0.98, M(top), 0, 0.011, sz / 2, 0, -Math.PI / 2, lid).userData.noink = true;
+  const inner = dynTex(512, 512);
+  const ip = plane(sz * 0.97, sz * 0.97, new THREE.MeshBasicMaterial({ map: inner.tex, toneMapped: false }), 0, -0.002, sz / 2, 0, Math.PI / 2, lid); ip.userData.noink = true;
+  ip.rotation.set(Math.PI / 2, 0, 0);
+  return { group: g, lid, inner };
+};
+/** number plaque on a door (call with the door group) */
+export const plaque = (doorGroup, label, col = "#e8d8a0") => plane(0.22, 0.12, M(tex("plq" + label, 256, 140, (g, r, w, h) => { g.fillStyle = "#2b2b33"; g.fillRect(0, 0, w, h); g.fillStyle = col; g.font = "bold 90px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(label, w / 2, h / 2 + 4); })), 0.74, 1.45, 0.03, 0, 0, doorGroup);

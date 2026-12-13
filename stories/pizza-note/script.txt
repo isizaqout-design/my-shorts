@@ -1,18 +1,18 @@
 At exactly two thirteen AM, a delivery guy knocked with a pizza I never ordered.
-He was sweating. "It's paid for. Please. Just take it."
-Across the hall, my neighbor Dave laughed. "Free pizza, man!"
-I opened the box. On the lid, in marker: "Don't open the door again tonight."
+Sweating, he said, "It's paid. Just take it."
+My neighbor Dave laughed. "Free pizza, man!"
+Inside the lid, in marker: "Don't open the door again tonight."
 It was my handwriting.
 Two twenty. Another knock.
-Through the peephole, the same delivery guy. Same box. But now, he was smiling.
-"Sorry. Wrong order. I need that one back."
-~0.4
+Through the peephole, the same delivery guy. But now, he was smiling.
+"Wrong order. I need that one back."
+~0.3
 I didn't move.
-So he knocked on Dave's door instead.
-~0.4
+So he knocked on Dave's door.
+~0.3
 And Dave opened it.
-In the morning, Dave's door was wide open. Nobody home.
-Just a pizza box on his table. Same warning.
-~0.5
-In Dave's handwriting.
+In the morning, Dave's door was wide open.
+Just a pizza box on his table.
+~0.4
+Same warning. In Dave's handwriting.
 Subscribe, and never answer the second knock.
