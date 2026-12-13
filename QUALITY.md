@@ -3,6 +3,18 @@
 The owner wants EVERY video high quality. A video that fails this bar is never posted Public.
 Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/reference_kitchen-text.jpg`.
 
+## 0. Originality gate (the owner's rule: out-of-the-box, NOT what everyone else does)
+1. Brainstorm 15 premises. Cross out anything that is an overused short-video trope: generic ghost/demon, "don't look behind you",
+   creepy mirror reflection, the 3 AM knocking, unknown caller/unknown number, doll that moves, "it was all a dream", haunted house,
+   copied creepypasta plots, "the call is coming from inside the house". Also cross out anything close to a premise already in LOG.md.
+2. Keep ideas with a FRESH everyday mechanism nobody expects: a food-delivery app tracking a driver who is already inside your flat,
+   a smart fridge shopping list you didn't write, a school group chat message from a student who moved away, GPS rerouting you to
+   your own address, a receipt printed for tomorrow, an elevator that has one more button every night, a lost-and-found tag with your
+   name from 2041, a gym mirror that lags one second… (examples only — invent new ones; never reuse these exact ones twice).
+3. Prefer premises that mix formats (app screens, camera footage, receipts, maps, chat UIs) with an ironic or clever twist, not just a jump scare.
+   Occasionally (about 1 in 4) make a non-horror suspense/funny-twist story so the channel isn't one note.
+4. Score "originality" 1-10 honestly (would a viewer say "I've never seen that before"?). Must be >= 8 or pick another premise.
+
 ## A. Script gate (before any voice/render)
 Score each 1-10; all must be >= 8 or rewrite:
 1. Hook: first line is a precise time + an impossible/creepy fact that makes you NEED the next line ("my doorbell camera caught me ringing my own doorbell").
@@ -24,7 +36,7 @@ Every still must pass ALL of these, or fix and re-render the stills:
 
 ## C. Independent review (mandatory)
 Spawn a fresh agent (Agent tool) that has NOT seen your work. Give it: QUALITY.md, the reference sheets, your script, and your contact sheet.
-Ask for a score out of 10 for hook, story, visuals, readability, polish, and a numbered fix list. Publish only if every score is >= 8.
+Ask for a score out of 10 for originality, hook, story, visuals, readability, polish, and a numbered fix list. Publish only if every score is >= 8.
 Fix what it lists and re-review (max 3 rounds).
 
 ## D. Final file gate
