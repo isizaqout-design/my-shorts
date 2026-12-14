@@ -65,5 +65,13 @@
   - lesson: avoid door/peephole/hallway endings for a while; open on the most striking frame of the story with a big on-screen impossible fact.
   - final file: 35.1 s, -15.0 LUFS, no freezes/black frames, 17.9 MB.
   - TikTok/IG caption: At 12:47 AM a restaurant pager buzzed in my pocket… 5 hours after I left 😨 Would you open the door? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-14 wifi-warning "A Wi-Fi Network Called 'I CAN SEE YOU' Showed Up at 1:08 AM"
+- DONE 2026-12-14 wifi-warning "A Wi-Fi Network Called "I CAN SEE YOU" Showed Up at 1:08 AM 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 466975141, scheduled 05:08 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 1:08 AM a new Wi-Fi network "I CAN SEE YOU"; old man across the street waving; 2nd network "NOT ME. YOUR BALCONY"; masked man with a crowbar behind the balcony glass behind my sofa; 3rd "DON'T LOOK. CALL THE POLICE"; I call and fake-watch TV; cops drag him off; next morning I bring the old man a cake — binocular POV: he watches my TV through that glass every night, the burglar was blocking his view; tonight's network "TURN UP THE VOLUME" (suspense -> comedy twist). Cold open on the glitching Wi-Fi list; loops back to the 1:08 screen. 36.6 s, 20 shots, Voice 2.
+  - narrator: medium-brown skin, wavy brown hair + moustache, maroon hoodie, olive pants (outfit wifiMe). Sets: terracotta-wallpaper living room with navy sofa + glass balcony door, terracotta-brick building across the street full of lit windows, yellow-wallpaper old man's flat with green armchair (daylight).
+  - script gate: hook 9, escalation 8, twist 9, clarity 9, visual 9.
+  - review (round 1 -> 2 -> 3): originality 7->7->8, hook 7->7->9, first 2 s 7->7->8, story 7->8->8, visuals 6->7->7, readability 7->8->8, polish 7->7->7.
+  - review: final scores above; unfixed: burglar still reads as a dark "shadow" head (needs a real balaclava look with eye slit + visible crowbar); sofa section (f0336-0600) uses one set from similar angles; narrator's TV never shown in his own room before the binocular reveal; old man small in wide shots; cops overlap the burglar in the drag shot; "first 2 s" still a UI list rather than impossible footage.
+  - lesson: card characters seen through glass behind furniture read as blobs — give villains a distinctive costume (stripes, balaclava band) and shoot them uncovered; plan 1-2 reverse shots per set so a long single-set section doesn't feel static.
+  - final file: 36.6 s, -14.9 LUFS, no freezes/black frames, 23.6 MB.
+  - TikTok/IG caption: At 1:08 AM a Wi-Fi network called "I CAN SEE YOU" showed up on my phone… 😨 What would you name yours? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 car-wash-roof "Someone Wrote on My Windshield INSIDE a Car Wash 😨" (run 01:21 UTC)
