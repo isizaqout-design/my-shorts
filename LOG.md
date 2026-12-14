@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-14 (pickles-cup run): Metricool "videos published in range" returned no rows for the last 2 weeks — no fresh per-video stats this run; kept the rotation (first CRAZY TRUE STORY + first FOOTBALL video).
 - 2026-12-14 owner: every video so far was the same creepy 'impossible device' topic — he wants variety. From now on rotate formats (true story / funny twist / what would you do / creepy ≤1 in 4) and subjects (money, football, gaming, survival, school, famous mysteries). See QUALITY.md 00.
 - 2026-12-13 YouTube Studio, doorbell-double first 3 h: 1,278 views (ABOVE the channel's typical 180-1,200), 53.6% stayed to watch, avg 25 s (67%), 13 likes, 4 new subs, but 0 shares and 1 comment.
   -> The security-camera / night-vision footage format + impossible-personal-fact hook is the current winner: lean into "device/footage shows something impossible" stories.
@@ -129,5 +130,15 @@
   - engine: people.js legs card now uses seat - floor (fixes giant legs on raised rows); new held prop "sparekey"; outfits cinemaMe/capMan; geo/BufferGeometryUtils.js for merged seat rows; story.js shows the screen-in-cinema render-to-texture technique.
   - final file: 33.3 s, -14.9 LUFS, no freezes/black frames, 28 MB.
   - TikTok/IG caption: At 8:26 PM the movie trailer was MY living room… 😨 Did you spot him in the first second? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-14 pickles-cup "A Dog Found the Stolen World Cup… Then It Vanished Again" format: crazy true story | subject: football (run 10:21 UTC)
+- DONE 2026-12-14 pickles-cup "A Dog Found the Stolen World Cup… Then It Vanished Again 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 467513558, scheduled 14:41 Indian/Mayotte) after 3 review rounds (owner rule: always publish). format: crazy true story | subject: football
+  - premise (TRUE STORY, verified: Wikipedia "1966 theft of the Jules Rimet Trophy", "Pickles (dog)", "1983 theft of the Jules Rimet Trophy", FIFA "Pickles and the stolen World Cup"): 20 Mar 1966 the World Cup is stolen from a guarded exhibition in London months before England hosts it; ransom note threatens to melt it; police catch a man at the handover but no trophy; a week later the collie Pickles sniffs out a newspaper bundle — the trophy; England win, Pickles goes to the victory party; 19 Dec 1983 stolen again in Brazil, never found. Ends on a modern dog sniffing a gold-glinting bundle ("walk your dog tonight. You never know.") to loop. Ransom amount (sources disagree £15,000/£150,000) and hedge vs car-wheel location left out on purpose. Real people shown only as anonymous generic characters. 35.6 s, 19 shots, Voice 2.
+  - narrator: none on screen (third-person true story); lead character = dog-walker: olive tweed jacket, brown flat cap, auburn moustache, stout (outfit dogMan). Pickles = black-and-white collie card (drawDog in story.js — reusable dog with sniff/wag/bow/colours).
+  - sets: maroon-wallpaper exhibition hall with glass case + stamp stands, green-wallpaper football office, South-London brick terrace street with hedges + red telephone box, cream banquet hall with CHAMPIONS banner, green/yellow Brazil trophy room.
+  - script gate: hook 9 (stolen World Cup in 1.4 s, then the date), escalation 8, twist 8, clarity 9, visual 9; originality 8.
+  - review (round 1 -> 2 -> 3): originality 8->8->8, hook 7->7->8, first 2 s 6->7->7, story 8->8->8, visuals 6->7->8, readability 7->8->8, polish 5->6->7.
+  - review: final scores above; after round 3 fixed (not re-reviewed): jagged shards, thief nervous not grinning, cut-off guest removed from the party shot. unfixed: frame 0 thief still faces camera (card people can't turn 3/4 or run) — first 2 s 7; "NEWS" sideways on the paper under the reveal trophy; f0175 poster cropped "ORLD CU"; f0120 plaque under caption; party shot lacks the trophy.
+  - lesson: true-story format works with the engine; for frame 0 use a scene whose drama doesn't need a running/turned pose (e.g. a close-up of the impossible object or a reaction face + big on-screen fact). Card-text canvases must fit their text (sign widths) — measure text.
+  - final file: 35.6 s, -14.8 LUFS, no freezes/black frames, 22.9 MB.
+  - title: A Dog Found the Stolen World Cup… Then It Vanished Again 😨 #shorts #viral
+  - TikTok/IG caption: In 1966 someone stole the World Cup… and a dog found it 🐶🏆 Then it vanished again. Would you have opened the bundle? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 unplugged "One Hit From $50,000… and His Controller Is Unplugged" format: 3 what would you do | subject: gaming (run 11:21 UTC)

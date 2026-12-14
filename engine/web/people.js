@@ -62,6 +62,20 @@ export const OUTFITS = {
   gusWifeDay: { jacket: "#3fa39a", pants: "#2f4a5a", dress: "#3fa39a", boots: "#6b4a30", hat: "hair", hair: "#c96a2a", skin: "#f0c8a8" },
   cinemaMe: { jacket: "#e8735a", pants: "#d9c8a8", boots: "#f4f1ea", hat: "hair", hair: "#dfe3e8", skin: "#6a4028" },
   capMan: { jacket: "#2f5a3e", pants: "#2c2c38", boots: "#1d1d24", hat: "cap", cap: "#f6c419", skin: "#e0b48f", moustache: "#4a2e1a" },
+  dogMan: { jacket: "#7a7a3a", pants: "#5a4030", boots: "#3a2a22", hat: "cap", cap: "#6b5a44", skin: "#e8bc96", moustache: "#a0522d", build: "stout", buttons: "#3a2a22" },
+  thief66: { jacket: "#3a3f52", pants: "#2a2a32", boots: "#141418", hat: "cap", cap: "#1d1d24", skin: "#e8c4a0" },
+  guard66: { jacket: "#1f2a44", pants: "#1b2235", boots: "#111116", hat: "cap", cap: "#1f2a44", skin: "#ecd0b6", moustache: "#5a4030", buttons: "#e8c45a", build: "stout" },
+  guard66b: { jacket: "#1f2a44", pants: "#1b2235", boots: "#111116", hat: "cap", cap: "#1f2a44", skin: "#a8704a", buttons: "#e8c45a" },
+  official: { jacket: "#2c3550", pants: "#2c3550", boots: "#141418", hat: "hair", hair: "#b8b2a6", skin: "#f0c8a8", moustache: "#b8b2a6", glasses: "#2a2230", buttons: "#e9e4d8", build: "stout" },
+  suspect: { jacket: "#8a7a5a", pants: "#4a4238", boots: "#2a2018", hat: "cap", cap: "#4a4238", skin: "#e0b48f" },
+  visitorA: { jacket: "#b8564a", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#e0b33a", dress: "#b8564a", skin: "#f0c8a8" },
+  visitorB: { jacket: "#4a8a7a", pants: "#3b3f52", boots: "#2b2b33", hat: "cap", cap: "#5a4a3a", skin: "#8a5a3c" },
+  guestA: { jacket: "#24283a", pants: "#24283a", boots: "#141418", hat: "hair", hair: "#3a2a22", skin: "#f0c8a8", buttons: "#e9e4d8" },
+  guestB: { jacket: "#e8e4da", pants: "#24283a", boots: "#141418", hat: "hair", hair: "#141012", skin: "#7a4a30", moustache: "#141012" },
+  guestC: { jacket: "#c94a6a", pants: "#24283a", boots: "#141418", hat: "hair", hair: "#8a3a2a", dress: "#c94a6a", skin: "#f6d8c0" },
+  guestD: { jacket: "#24283a", pants: "#24283a", boots: "#141418", hat: "hair", hair: "#c9c2b8", skin: "#e0b48f", moustache: "#c9c2b8", build: "stout" },
+  robber: { jacket: "#34405a", pants: "#24242c", boots: "#111116", hat: "cap", cap: "#1d1d24", skin: "#6a6a78" },
+  nowMan: { jacket: "#2f9e6a", pants: "#2c2c38", boots: "#e9e4d8", hat: "hair", hair: "#e6e0d6", skin: "#a8704a" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -177,6 +191,21 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 22 * u, y - 40 * u], [x + 22 * u, y - 40 * u], [x + 22 * u, y - 22 * u], [x - 22 * u, y - 22 * u]], "#06141c", 1.4 * u);
     g.save(); g.fillStyle = "#bff0ff"; g.font = `bold ${13 * u}px 'DejaVu Sans Mono'`; g.textAlign = "center"; g.textBaseline = "middle"; const [tx, ty] = p.P ? p.P(x, y - 31 * u) : [x, y - 31 * u]; g.fillText("0.0", tx, ty); g.restore();
     for (const sd of [-1, 1]) p.poly([[x + sd * 30 * u - 13 * u, y - 6 * u], [x + sd * 30 * u + 13 * u, y - 6 * u], [x + sd * 30 * u + 13 * u, y + 36 * u], [x + sd * 30 * u - 13 * u, y + 36 * u]], "#eef2f5", 1.6 * u);
+  } else if (kind === "cup") {
+    const U = u * 2.1; y += 46 * u;
+    p.poly([[x - 16 * U, y + 6 * U], [x + 16 * U, y + 6 * U], [x + 14 * U, y + 20 * U], [x - 14 * U, y + 20 * U]], "#2a4aa0", 2 * U);
+    p.poly([[x - 5 * U, y + 6 * U], [x + 5 * U, y + 6 * U], [x + 3 * U, y - 14 * U], [x - 3 * U, y - 14 * U]], "#e8b830", 1.8 * U);
+    for (const sd of [-1, 1]) p.poly([[x, y - 12 * U], [x + sd * 16 * U, y - 30 * U], [x + sd * 12 * U, y - 16 * U]], "#f2c84a", 1.6 * U);
+    p.poly([[x - 13 * U, y - 40 * U], [x + 13 * U, y - 40 * U], [x + 6 * U, y - 26 * U], [x - 6 * U, y - 26 * U]], "#ffd84a", 1.8 * U);
+    p.ell(x, y - 18 * U, 5 * U, 7 * U, "#e8b830", 1.4 * U);
+  } else if (kind === "note") {
+    p.poly([[x - 26 * u, y - 34 * u], [x + 26 * u, y - 34 * u], [x + 26 * u, y + 30 * u], [x - 26 * u, y + 30 * u]], "#fbf7ee", 2 * u);
+    const cs = ["#e5322d", "#2b2b33", "#2f7de1", "#2b2b33", "#e0a82a"];
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) p.poly([[x - 20 * u + c * 10 * u, y - 26 * u + r * 13 * u], [x - 12 * u + c * 10 * u, y - 26 * u + r * 13 * u], [x - 12 * u + c * 10 * u, y - 17 * u + r * 13 * u], [x - 20 * u + c * 10 * u, y - 17 * u + r * 13 * u]], cs[(r * 4 + c) % 5], 0);
+  } else if (kind === "case") {
+    p.poly([[x - 34 * u, y - 22 * u], [x + 34 * u, y - 22 * u], [x + 34 * u, y + 22 * u], [x - 34 * u, y + 22 * u]], "#6b4a30", 2.4 * u);
+    p.poly([[x - 34 * u, y - 22 * u], [x + 34 * u, y - 22 * u], [x + 30 * u, y - 44 * u], [x - 30 * u, y - 44 * u]], "#3a2618", 2.2 * u);
+    p.poly([[x - 30 * u, y - 18 * u], [x + 30 * u, y - 18 * u], [x + 30 * u, y + 18 * u], [x - 30 * u, y + 18 * u]], "#1a120c", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
