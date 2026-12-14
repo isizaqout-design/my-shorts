@@ -55,6 +55,11 @@ export const OUTFITS = {
   gamerA: { jacket: "#f2c14e", pants: "#2f5a8a", boots: "#f4f1ea", hat: "cap", cap: "#2f7de1", skin: "#c99067", build: "kid" },
   gamerB: { jacket: "#e88aa8", pants: "#3b3f52", boots: "#e9e4d8", hat: "hair", hair: "#d9b04a", dress: "#e88aa8", skin: "#f0c8a8" },
   gamerC: { jacket: "#3a8ad0", pants: "#2c2c38", boots: "#2b2b33", hat: "hair", hair: "#5a3a22", skin: "#7a4a30" },
+  scaleMe: { jacket: "#e0a82a", pants: "#2f3a5a", boots: "#f4f1ea", hat: "hair", hair: "#6a3aa0", skin: "#c9a07a" },
+  gusRobe: { jacket: "#1f3a6a", pants: "#1f3a6a", dress: "#1f3a6a", boots: "#e9e4d8", hat: "hair", hair: "#2a1e18", skin: "#e0b48f", moustache: "#2a1e18", build: "stout" },
+  gusWork: { jacket: "#6f7f8f", pants: "#2c3e5c", boots: "#3a2a22", hat: "hair", hair: "#2a1e18", skin: "#e0b48f", moustache: "#2a1e18", build: "stout", buttons: "#e9e4d8" },
+  gusWife: { jacket: "#e07ab0", pants: "#b05a8a", dress: "#e07ab0", boots: "#f4f1ea", hat: "hair", hair: "#c96a2a", skin: "#f0c8a8" },
+  gusWifeDay: { jacket: "#3fa39a", pants: "#2f4a5a", dress: "#3fa39a", boots: "#6b4a30", hat: "hair", hair: "#c96a2a", skin: "#f0c8a8" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -150,6 +155,17 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     g.moveTo(a0, b0); g.quadraticCurveTo(a1, b1 + 60 * u, a2, b2); g.stroke(); g.restore();
     p.poly([[x - 56 * u, y - 14 * u], [x + 56 * u, y - 14 * u], [x + 60 * u, y + 14 * u], [x - 60 * u, y + 14 * u]], "#3a3d48", 2.4 * u);
     for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) p.poly([[x - 50 * u + c * 11.2 * u, y - 10 * u + r * 7.5 * u], [x - 42 * u + c * 11.2 * u, y - 10 * u + r * 7.5 * u], [x - 42 * u + c * 11.2 * u, y - 5 * u + r * 7.5 * u], [x - 50 * u + c * 11.2 * u, y - 5 * u + r * 7.5 * u]], "#e9e4d8", 0);
+  } else if (kind === "keyring") {
+    p.ell(x, y, 16 * u, 16 * u, null, 3 * u);
+    const sw = (p.keySwing ?? 0);
+    for (let i = 0; i < 6; i++) { const a = 0.9 + i * 0.32 + sw * 0.4; const kx = x + Math.cos(a) * 16 * u, ky = y + Math.sin(a) * 16 * u, ex = x + Math.cos(a) * 46 * u, ey = y + Math.sin(a) * 46 * u;
+      g.save(); g.strokeStyle = ["#e0b33a", "#c0c6cf", "#e0b33a", "#c0c6cf", "#d98a3a", "#c0c6cf"][i]; g.lineWidth = 7 * u; g.lineCap = "round"; g.beginPath(); const [A, B] = p.P ? p.P(kx, ky) : [kx, ky], [C, D] = p.P ? p.P(ex, ey) : [ex, ey]; g.moveTo(A, B); g.lineTo(C, D); g.stroke(); g.restore();
+      p.ell(kx, ky, 6 * u, 6 * u, ["#e0b33a", "#c0c6cf", "#e0b33a", "#c0c6cf", "#d98a3a", "#c0c6cf"][i], 1.6 * u); }
+  } else if (kind === "scale") {
+    p.poly([[x - 50 * u, y - 50 * u], [x + 50 * u, y - 50 * u], [x + 50 * u, y + 50 * u], [x - 50 * u, y + 50 * u]], "#a9b6c2", 3.4 * u);
+    p.poly([[x - 22 * u, y - 40 * u], [x + 22 * u, y - 40 * u], [x + 22 * u, y - 22 * u], [x - 22 * u, y - 22 * u]], "#06141c", 1.4 * u);
+    g.save(); g.fillStyle = "#bff0ff"; g.font = `bold ${13 * u}px 'DejaVu Sans Mono'`; g.textAlign = "center"; g.textBaseline = "middle"; const [tx, ty] = p.P ? p.P(x, y - 31 * u) : [x, y - 31 * u]; g.fillText("0.0", tx, ty); g.restore();
+    for (const sd of [-1, 1]) p.poly([[x + sd * 30 * u - 13 * u, y - 6 * u], [x + sd * 30 * u + 13 * u, y - 6 * u], [x + sd * 30 * u + 13 * u, y + 36 * u], [x + sd * 30 * u - 13 * u, y + 36 * u]], "#eef2f5", 1.6 * u);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -200,7 +216,7 @@ export const drawPerson = (g, o, s) => {
     p.ell(hx, hy, 34 * u, 6 * u, null, 0);
   }
   STYLE.eyeGlow = false; STYLE.faceShadow = 0;
-  if (s.held && out.hold) { p.rot = out.rot; drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
+  if (s.held && out.hold) { p.rot = out.rot; p.keySwing = Math.sin((s.shake ?? 0) * 5); drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
 };
 
 /** place a person card in the world. s: {id, outfit, x,y,z, h, pose, expr, blink, mode, held, glow, shake, tilt, headTilt, look, flip, tint, lit} */
