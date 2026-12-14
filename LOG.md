@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-14 (cheat-note run): Windsor youtube last 7 d again lists only old videos with 0-2 views — no signal on recent uploads; kept the rotation. The 11:21 UTC 'unplugged' claim never finished (no files) — treated as abandoned.
 - 2026-12-14 (penny-notes run): Windsor youtube per-video data for the last 7 days only listed old videos with 0-2 views (new uploads not reported yet) — no usable signal; kept the rotation (first FUNNY TWIST + MONEY video).
 - 2026-12-14 (pickles-cup run): Metricool "videos published in range" returned no rows for the last 2 weeks — no fresh per-video stats this run; kept the rotation (first CRAZY TRUE STORY + first FOOTBALL video).
 - 2026-12-14 owner: every video so far was the same creepy 'impossible device' topic — he wants variety. From now on rotate formats (true story / funny twist / what would you do / creepy ≤1 in 4) and subjects (money, football, gaming, survival, school, famous mysteries). See QUALITY.md 00.
@@ -153,3 +154,4 @@
   - engine: people.js new outfit flags halfCut + cape, held props umbrella + clippers, second held prop (`held2` + pose.hold2), poses umbPhone + headGrab; props.js cabinet doors now stand proud (no dashed ink artifacts). Lesson: phone-UI overlays need a slow creep or they trip the 0.4 s freeze check; card props wider than the 600-px card get cut — keep held props inside the card.
   - final file: 35.8 s, -14.8 LUFS, no freezes/black frames, 21.8 MB.
   - TikTok/IG caption: At 6:12 PM someone sent me 1 cent… 41 times 😳 Would you have blocked it? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-14 cheat-note "The Teacher Found HIS Cheat Note on MY Desk" format: 3 what would you do | subject: school (run 16:21 UTC)
