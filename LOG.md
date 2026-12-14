@@ -56,5 +56,12 @@
   - lesson: avoid "a double of me" twists for a while (used twice now); reviewers reward a concrete new reveal at the end, not a repeat.
   - final file: 36.2 s, -15.0 LUFS, no freezes/black frames, 21 MB.
   - TikTok/IG caption: At 1:12 AM the subway gate said I was already inside… 😨 Would you open that door? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-13 pager-buzz "The Restaurant Pager Buzzed 5 Hours After I Left"
-  - script gate: hook 9 (impossible device + precise time), escalation 8 (range 100 m -> neighbours' doors -> outside mine), twist 9 (creepy hunt reframed as the waiter tracking an unpaid bill — funny-twist video, channel's ~1 in 4 non-horror), clarity 9, visual 9 (pager screen, peephole fisheye, hallway with neighbours, flashback diner).
+- DONE 2026-12-14 pager-buzz "A Restaurant Pager Buzzed 5 Hours After I Left 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 466892710, scheduled 03:21 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 12:47 AM a restaurant coaster pager I accidentally took home buzzes, 5 h after I left; sticker says range 100 m, so whoever is paging is close; neighbours' doors open down the hall; signal rises; buzz right outside mine; peephole: my waiter in his apron with the base station, paging every door and listening for the buzz — because I left without paying (bill "UNPAID"); he snatches the pager back. Funny-twist (non-horror) video. 35.1 s, 20 shots, Voice 2.
+  - narrator: platinum-blonde hair, glasses, pale skin, teal sweater, tan chinos (new look; outfit blondeSpecs). Sets: sage-green living room with orange striped sofa, burgundy-wallpaper hallway with green carpet + cream doors 5A-5E, ROSA'S diner with red-check tables and checker floor.
+  - script gate: hook 9, escalation 8, twist 9, clarity 9, visual 9.
+  - review (round 1 -> 2 -> 3): originality 7->7->7, hook 7->8->8, first 2 s 7->8->8, story 8->8->8, visuals 7->8->8, readability 8->8->8, polish 7->7->8.
+  - review: final originality 7, first 2 s 8, others 8; unfixed: peephole + neighbours' doors + someone at my door repeats the pizza-note setup (concept-level); frame 0 (pager on sofa) not scroll-stopping enough — open on the strangest frame; apron only partly visible in the peephole; diner sign clipped.
+  - lesson: avoid door/peephole/hallway endings for a while; open on the most striking frame of the story with a big on-screen impossible fact.
+  - final file: 35.1 s, -15.0 LUFS, no freezes/black frames, 17.9 MB.
+  - TikTok/IG caption: At 12:47 AM a restaurant pager buzzed in my pocket… 5 hours after I left 😨 Would you open the door? #viral #fyp #foryou #trending

@@ -166,7 +166,7 @@ export const build = (E) => {
   // ================= DINER (x = DX) =================
   const dn = S.room({ x: DX, z: 0, w: 7, d: 6, h: 3.0, floor: P.tiles("#efe9dc", "#2b2b33", 8, 6, 5), wall: P.subway("#f4e9d0", 4, 2), ceil: P.plaster("#e9e1d3", 3, 3), walls: ["n", "e", "w"], skirt: "#b8322e" });
   E.box(7, 0.25, 0.02, E.mat("#b8322e"), 0, 1.05, -2.99, 0, dn);
-  E.plane(1.3, 0.46, E.mat(sign("rosas", "ROSA'S", "#1f4a3a", "#ffd27a", 600, 210, "bold 130px 'Archivo Black'"), { emissive: "#ffffff", ei: 0.35 }), -0.9, 2.55, -2.97, 0, 0, dn);
+  E.plane(1.3, 0.46, E.mat(sign("rosas", "ROSA'S", "#1f4a3a", "#ffd27a", 600, 210, "bold 130px 'Archivo Black'"), { emissive: "#ffffff", ei: 0.35 }), -1.6, 2.4, -2.97, 0, 0, dn);
   // counter at the back
   S.counter(dn, -3.0, -2.55, 2.4, { top: "#d9d4c8", cab: "#b8322e" });
   E.box(0.5, 0.35, 0.35, E.mat("#c6ccd3"), -2.4, 1.0, -2.55, 0, dn); // espresso machine
@@ -191,6 +191,7 @@ export const build = (E) => {
 const drawMap = (g, f, a) => {
   const t = (f - a) / 30;
   g.fillStyle = "#1a2130"; g.fillRect(0, 0, 1080, 1920);
+  g.save(); const zz = 1 + 0.06 * t; g.translate(540, 900); g.scale(zz, zz); g.translate(-540, -900);
   g.fillStyle = "#33405a"; for (let x = -40; x < 1080; x += 230) for (let y = -60; y < 1920; y += 250) rrect(g, x + 30, y + 30, 170, 190, 14), g.fill();
   g.fillStyle = "#24493a"; rrect(g, 720, 1180, 300, 420, 20); g.fill();
   g.strokeStyle = "#7a86a8"; g.lineWidth = 26; for (let x = 0; x < 1080; x += 230) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 1920); g.stroke(); } for (let y = 0; y < 1920; y += 250) { g.beginPath(); g.moveTo(0, y); g.lineTo(1080, y); g.stroke(); }
@@ -207,7 +208,8 @@ const drawMap = (g, f, a) => {
   g.fillStyle = "#b8322e"; g.font = "bold 58px 'Archivo Black'"; g.fillText("▲ ROSA'S KITCHEN", 540, 205);
   g.fillStyle = "#3a4250"; g.font = "800 56px 'Fira Sans'"; g.fillText("4.2 km away", 540, 280);
   // unknown dot inside the circle, blinking
-  if (t > 0.9) { const k = (f % 12) < 7; g.fillStyle = k ? "#ffd60a" : "rgba(255,214,10,.4)"; g.beginPath(); g.arc(cx - 150, cy + 140, 24, 0, 7); g.fill(); g.fillStyle = "#ffd60a"; g.font = "bold 72px 'Archivo Black'"; g.fillText("?", cx - 150, cy + 60); }
+  if (t > 0.9) { const k = (f % 12) < 7; g.fillStyle = k ? "#ffd60a" : "rgba(255,214,10,.4)"; const dx = cx - 150 + 60 * (t - 0.9), dy = cy + 140 - 50 * (t - 0.9); g.beginPath(); g.arc(dx, dy, 24, 0, 7); g.fill(); g.fillStyle = "#ffd60a"; g.font = "bold 72px 'Archivo Black'"; g.fillText("?", dx, dy - 80); }
+  g.restore();
 };
 const peephole = (g, f) => {
   g.save(); g.fillStyle = "#050405"; g.beginPath(); g.rect(0, 0, 1080, 1920); g.arc(540, 860, 500, 0, Math.PI * 2, true); g.fill("evenodd");
@@ -281,7 +283,7 @@ export const frame = (E, f) => {
     if (id === "meShock") light.points[2] = { color: "#ff3b30", i: (f % 6) < 3 ? 1.6 : 0.4, pos: [1.0, 1.3, -1.4], dist: 1.0 };
   } else if (id === "peep" || id === "bill") {
     const z0 = HX + 1.5, out = id === "peep" && f >= APRON ? smooth((f - APRON) / 14) : 0;
-    cam = { pos: [z0, 1.36, -1.0], look: [z0, lerp(1.22, 1.05, out), 1.0], fov: lerp(50, 66, out) };
+    cam = { pos: [z0, 1.36, -1.0], look: [z0, lerp(1.22, 0.95, out), 1.0], fov: lerp(50, 78, out) };
     if (id === "bill") cam = mv(f, s, { pos: [z0, 1.45, -1.0], look: [z0, 1.45, 1.0], fov: 50 }, { pos: [z0, 1.45, -1.0], look: [z0, 1.47, 1.0], fov: 44 });
     light = HALL; camfx = { fish: 0.45, zoom: 1.0 + 0.002 * (f - s.a) }; grade = { sat: 1.0, gain: [1.05, 1.0, 0.92], lift: [0.02, 0.015, 0.0], vig: 0.2 };
   } else if (id === "paging") {
@@ -385,7 +387,7 @@ export const place = (E, f, st) => {
     person({ outfit: "kidPj", seed: 63, expr: "laugh", pose: "hang", blink: bl(63), x: HX + 2.45, y: 0, z: -0.15, h: 1.25, mode: "stand", look: 1 });
   }
 
-  if (id === "sub" && f >= 1002 && f < 1010) bzz(E.overlay, 620, 820, f, 70, "#ffd60a", -0.3);
+  if (id === "sub" && f >= 1002 && f < 1010) bzz(E.overlay, 560, 560, f, 80, "#ffd60a", -0.2);
   // ---------- overlay ----------
   if (id === "map") drawMap(O, f, 326);
   if (id === "peep" || id === "bill") peephole(O, f);
