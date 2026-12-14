@@ -300,6 +300,14 @@ export const drawPerson = (g, o, s) => {
     p.poly([[cx - 30 * u, top - 6 * u], [cx + 30 * u, top - 6 * u], [cx + 30 * u, top + 10 * u], [cx - 30 * u, top + 10 * u]], "#f4f1ea", 2.4 * u);
     if (out.hold && s.held) { const [hx, hy] = out.hold; for (const sd of [-1, 1]) p.ell(hx + sd * 11 * out.u, hy + 12 * out.u, 9 * out.u, 8 * out.u, o.skin ?? "#e0b48f", 2 * out.u); }
   }
+  if (o.beard && F) {
+    // full beard: a thick crescent along the jaw and chin, open around the mouth (mouth at cy + 20u)
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy, pts = [];
+    for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI; pts.push([cx + Math.cos(a) * 50 * u, cy + 2 * u + Math.sin(a) * 64 * u]); }
+    for (let i = 24; i >= 0; i--) { const a = (i / 24) * Math.PI; pts.push([cx + Math.cos(a) * 34 * u, cy + 8 * u + Math.sin(a) * 36 * u]); }
+    p.poly(pts, o.beard, 3.2 * u);
+    const g2 = p.g; g2.save(); g2.globalAlpha = 0.35; for (let i = 0; i < 18; i++) { const a = 0.25 + (i / 17) * (Math.PI - 0.5), r = 44 + (i % 3) * 4; p.stroke([[cx + Math.cos(a) * r * u, cy + 4 * u + Math.sin(a) * (r + 10) * u], [cx + Math.cos(a) * (r - 6) * u, cy + 4 * u + Math.sin(a) * (r + 2) * u]], 1.6 * u, mix(o.beard, "#000000", 0.4)); } g2.restore();
+  }
   if (o.glasses && F) {
     p.rot = F.rot; const u = F.W / 100, fx = F.cx + 7 * u * (s.facing ?? 0), g2 = p.g;
     for (const sd of [-1, 1]) { g2.save(); g2.globalAlpha = 0.22; p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, "#cfe9ff", 0); g2.restore(); p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, null, 3.2 * u); }
