@@ -106,6 +106,8 @@ const POSES = {
   hi2: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.62, 0.3], [0.98, -0.3]] },
   binoc: { L: [[-0.42, 0.5], [-0.16, 0.02]], R: [[0.42, 0.5], [0.16, 0.02]], hold: [0, -0.02] },
   grab: { L: [[-0.5, 0.6], [-0.95, 0.5]], R: [[0.5, 0.6], [0.95, 0.4]] },
+  umbPhone: { L: [[-0.5, 0.75], [-0.22, 0.36]], R: [[0.6, 0.5], [0.55, 0.02]], hold: [0.55, 0.0], holdSide: 1, hold2: [-0.22, 0.3] },
+  headGrab: { L: [[-0.62, 0.3], [-0.42, -0.42]], R: [[0.45, 0.95], [0.5, 1.3]] },
   cheeks: { L: [[-0.55, 0.5], [-0.35, -0.2]], R: [[0.55, 0.5], [0.35, -0.2]] },
 };
 
@@ -206,6 +208,20 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 34 * u, y - 22 * u], [x + 34 * u, y - 22 * u], [x + 34 * u, y + 22 * u], [x - 34 * u, y + 22 * u]], "#6b4a30", 2.4 * u);
     p.poly([[x - 34 * u, y - 22 * u], [x + 34 * u, y - 22 * u], [x + 30 * u, y - 44 * u], [x - 30 * u, y - 44 * u]], "#3a2618", 2.2 * u);
     p.poly([[x - 30 * u, y - 18 * u], [x + 30 * u, y - 18 * u], [x + 30 * u, y + 18 * u], [x - 30 * u, y + 18 * u]], "#1a120c", 0);
+  } else if (kind === "umbrella") {
+    const ux = x; x = x - 34 * u;
+    p.stroke([[ux, y + 30 * u], [x, y - 150 * u]], 3 * u);
+    p.arc(ux + 8 * u, y + 30 * u, 8 * u, 8 * u, 0, 180, 3 * u);
+    const top = y - 150 * u, R = 88 * u, pts = [];
+    for (let i = 0; i <= 20; i++) { const a = Math.PI + (i / 20) * Math.PI; pts.push([x + Math.cos(a) * R, top + 40 * u + Math.sin(a) * 70 * u]); }
+    for (let i = 4; i >= 0; i--) { const x0 = x - R + (i / 4) * 2 * R; pts.push([x0 + 0.5 * R / 2, top + 48 * u]); pts.push([x0, top + 40 * u]); }
+    p.poly(pts.slice(0, 21).concat([[x + R, top + 40 * u], [x + R / 2, top + 52 * u], [x, top + 40 * u], [x - R / 2, top + 52 * u], [x - R, top + 40 * u]]), "#f2c14e", 3 * u);
+    for (const k of [-0.5, 0.5]) p.stroke([[x, top - 30 * u], [x + k * R * 1.0, top + 50 * u]], 2 * u);
+    p.ell(x, top - 32 * u, 5 * u, 5 * u, "#2b2b33", 1.4 * u);
+  } else if (kind === "clippers") {
+    p.poly([[x - 9 * u, y - 30 * u], [x + 9 * u, y - 30 * u], [x + 11 * u, y + 14 * u], [x - 11 * u, y + 14 * u]], "#2b2b33", 2.2 * u);
+    p.poly([[x - 11 * u, y - 38 * u], [x + 11 * u, y - 38 * u], [x + 9 * u, y - 30 * u], [x - 9 * u, y - 30 * u]], "#c0c6cf", 1.6 * u);
+    p.poly([[x - 4 * u, y - 18 * u], [x + 4 * u, y - 18 * u], [x + 4 * u, y - 8 * u], [x - 4 * u, y - 8 * u]], "#e5322d", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -224,6 +240,7 @@ export const drawPerson = (g, o, s) => {
     const pt = ([dx, dy]) => [tcx + dx * HH + shake[0], chin + dy * HH + shake[1]];
     out.u = u; out.rot = p.rot ? [...p.rot] : null;
     if (pose.hold) out.hold = pt(pose.hold);
+    if (pose.hold2) out.hold2 = pt(pose.hold2);
     return [[-1, pose.L], [1, pose.R]].map(([side, [e, h]]) => ({ pts: [sh(side), pt(e), pt(h)], front: true }));
   };
   STYLE.eyeGlow = !!s.eyeGlow; STYLE.faceShadow = s.faceShadow ?? 0; STYLE.lastFace = null;
@@ -248,6 +265,25 @@ export const drawPerson = (g, o, s) => {
     p.poly([[cx - 34 * u, top], [cx + 34 * u, top], [cx + 40 * u, bot], [cx - 40 * u, bot]], o.apron, 3 * u);
     p.poly([[cx - 16 * u, top + 30 * u], [cx + 16 * u, top + 30 * u], [cx + 16 * u, top + 52 * u], [cx - 16 * u, top + 52 * u]], mix(o.apron, "#000000", 0.25), 2 * u);
   }
+  if (o.halfCut && F) {
+    // fresh fade on the screen-left half of the head: stubble skin over the hair, ragged edge down the middle
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy + (o.halfDY ?? 0) * u, g2 = p.g, sk = o.skin ?? "#e0b48f", R = (o.halfR ?? 40) * u;
+    const pts = []; for (let i = 0; i <= 20; i++) { const a = Math.PI + 0.12 + (i / 20) * (Math.PI / 2 - 0.12); pts.push([cx + Math.cos(a) * R, cy + Math.sin(a) * R * 1.05]); }
+    for (let i = 1; i <= 6; i++) pts.push([cx + (i % 2 ? 6 : 0) * u, cy - R * 1.05 + i * (R * 1.05 - 18 * u) / 6]);
+    pts.push([cx - R * 0.6, cy - 16 * u]);
+    for (const q of pts) q[1] = Math.min(q[1], F.cy - 21 * u);
+    p.poly(pts, mix(sk, "#8a8f98", 0.3), 2.2 * u);
+    g2.save(); g2.globalAlpha = 0.45; for (let i = 0; i < 22; i++) { const a = Math.PI * (1.08 + 0.38 * ((i * 37) % 22) / 22), r = R * (0.35 + 0.55 * ((i * 53) % 22) / 22); p.ell(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.4 * u, 1.4 * u, "#3a3a40", 0); } g2.restore();
+  }
+  if (o.cape && F) {
+    // barber cape: neck band + wide striped gown over the body (hands poke out underneath)
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, top = F.cy + 72 * u, bot = F.cy + (s.mode === "sit" ? 215 : 205) * u, g2 = p.g;
+    const shape = [[cx - 26 * u, top], [cx + 26 * u, top], [cx + 78 * u, top + 50 * u], [cx + 86 * u, bot - 8 * u], [cx + 50 * u, bot + 6 * u], [cx, bot - 4 * u], [cx - 50 * u, bot + 6 * u], [cx - 86 * u, bot - 8 * u], [cx - 78 * u, top + 50 * u]];
+    p.poly(shape, o.cape, 3.4 * u);
+    g2.save(); g2.globalAlpha = 0.9; for (let k = -3; k <= 3; k++) p.poly([[cx + k * 26 * u - 4 * u, top + 30 * u], [cx + k * 26 * u + 4 * u, top + 30 * u], [cx + k * 30 * u + 5 * u, bot - 4 * u], [cx + k * 30 * u - 5 * u, bot - 4 * u]], o.capeStripe ?? "#ffffff", 0); g2.restore();
+    p.poly([[cx - 30 * u, top - 6 * u], [cx + 30 * u, top - 6 * u], [cx + 30 * u, top + 10 * u], [cx - 30 * u, top + 10 * u]], "#f4f1ea", 2.4 * u);
+    if (out.hold && s.held) { const [hx, hy] = out.hold; for (const sd of [-1, 1]) p.ell(hx + sd * 11 * out.u, hy + 12 * out.u, 9 * out.u, 8 * out.u, o.skin ?? "#e0b48f", 2 * out.u); }
+  }
   if (o.glasses && F) {
     p.rot = F.rot; const u = F.W / 100, fx = F.cx + 7 * u * (s.facing ?? 0), g2 = p.g;
     for (const sd of [-1, 1]) { g2.save(); g2.globalAlpha = 0.22; p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, "#cfe9ff", 0); g2.restore(); p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, null, 3.2 * u); }
@@ -261,6 +297,7 @@ export const drawPerson = (g, o, s) => {
     p.ell(hx, hy, 34 * u, 6 * u, null, 0);
   }
   STYLE.eyeGlow = false; STYLE.faceShadow = 0;
+  if (s.held2 && out.hold2) { p.rot = out.rot; drawHeld(p, s.held2, out.hold2[0], out.hold2[1], out.u, s.glow); }
   if (s.held && out.hold) { p.rot = out.rot; p.keySwing = Math.sin((s.shake ?? 0) * 5); drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
 };
 
@@ -290,7 +327,7 @@ export const person = (s) => {
       }
     }
   }
-  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed, s.partyHat ?? ""].join("|");
+  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.held2 ?? "", s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed, s.partyHat ?? ""].join("|");
   return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, rz: s.rz, shadow: s.shadow, opacity: s.opacity });
 };
 

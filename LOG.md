@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-14 (penny-notes run): Windsor youtube per-video data for the last 7 days only listed old videos with 0-2 views (new uploads not reported yet) — no usable signal; kept the rotation (first FUNNY TWIST + MONEY video).
 - 2026-12-14 (pickles-cup run): Metricool "videos published in range" returned no rows for the last 2 weeks — no fresh per-video stats this run; kept the rotation (first CRAZY TRUE STORY + first FOOTBALL video).
 - 2026-12-14 owner: every video so far was the same creepy 'impossible device' topic — he wants variety. From now on rotate formats (true story / funny twist / what would you do / creepy ≤1 in 4) and subjects (money, football, gaming, survival, school, famous mysteries). See QUALITY.md 00.
 - 2026-12-13 YouTube Studio, doorbell-double first 3 h: 1,278 views (ABOVE the channel's typical 180-1,200), 53.6% stayed to watch, avg 25 s (67%), 13 likes, 4 new subs, but 0 shares and 1 comment.
@@ -142,4 +143,13 @@
   - title: A Dog Found the Stolen World Cup… Then It Vanished Again 😨 #shorts #viral
   - TikTok/IG caption: In 1966 someone stole the World Cup… and a dog found it 🐶🏆 Then it vanished again. Would you have opened the bundle? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 unplugged "One Hit From $50,000… and His Controller Is Unplugged" format: 3 what would you do | subject: gaming (run 11:21 UTC)
-- IN PROGRESS 2026-12-14 penny-notes "Someone Sent Me 1 Cent… 41 Times" format: 2 funny twist story | subject: money (run 14:14 UTC)
+- DONE 2026-12-14 penny-notes "Someone Sent Me 1 Cent 41 Times… Then I Read the Notes 😳 #shorts #viral" LINK_PENDING — published Public via Metricool (post 467903981, scheduled 18:34 Indian/Mayotte). Passed the independent review in round 3. format: funny twist story | subject: money
+  - premise: 6:12 PM, mid-haircut, I get 41 one-cent bank payments, one word per note; barber: "Scammer. Block it."; read oldest-first: "Hi, it's Mister Okafor, downstairs. Your bath is running, water is coming through my ceiling." (he only had my bank details from the bike he bought); I run home with half a haircut; his kitchen is raining, he's under a yellow umbrella still typing one cent at a time; last notification: a $2,000 payment request, note "New ceiling. Nice haircut." Cold open = me in the barber chair with word bubbles + "+1¢ × 20→41"; loops back. 35.8 s, 20 shots, Voice 2. No romance/religion/mom.
+  - narrator: chestnut hair with the left half freshly shaved (new `halfCut` outfit flag), light-tan skin, burnt-orange sweater, grey pants, red/white striped barber cape (new `cape` flag) (outfit pennyMe). Okafor: dark-brown skin, brown flat cap, white moustache, glasses, rust cardigan, stout. Barber: teal cap, black apron, moustache.
+  - sets: FADE CITY barbershop (mint-striped walls, gold mirrors, barber pole, red barber chairs, checker floor, waiting bench), my blue-checker bathroom with overflowing tub + rubber duck, Okafor's blue-wallpaper kitchen with terracotta floor, wet ceiling stain, 11 water streams + pots, green bike.
+  - script gate: hook 9, escalation 8, twist 9, clarity 9, visual 9; originality 9.
+  - review (round 1 -> 2 -> 3): originality 9->9->9, hook 8->8->9, first 2 s 7->8->9, story 8->8->8, visuals 7->8->8, readability 8->8->9, polish 7->7->8.
+  - review: after round 3 fixed umbrella canopy clipped by the card edge (now offset/tilted) and upper-cabinet door outlines. unfixed (minor): Okafor's phone still flat against his chest (no thumb); Okafor small in the rain wide shot.
+  - engine: people.js new outfit flags halfCut + cape, held props umbrella + clippers, second held prop (`held2` + pose.hold2), poses umbPhone + headGrab; props.js cabinet doors now stand proud (no dashed ink artifacts). Lesson: phone-UI overlays need a slow creep or they trip the 0.4 s freeze check; card props wider than the 600-px card get cut — keep held props inside the card.
+  - final file: 35.8 s, -14.8 LUFS, no freezes/black frames, 21.8 MB.
+  - TikTok/IG caption: At 6:12 PM someone sent me 1 cent… 41 times 😳 Would you have blocked it? #viral #fyp #foryou #trending

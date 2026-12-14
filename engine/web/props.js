@@ -125,7 +125,7 @@ export const counter = (parent, x0, z, len, { sinkX = null, top = "#d9d4c8", cab
   const cm = M(cab), hm = M("#e9e4d8");
   box(len, 0.86, 0.6, cm, len / 2, 0.08, 0, 0, g); box(len, 0.08, 0.58, M("#2a2a30"), len / 2, 0, -0.02, 0, g);
   const n = Math.round(len / 0.6);
-  for (let i = 0; i < n; i++) { const cx = (i + 0.5) * (len / n); box(len / n - 0.04, 0.62, 0.02, cm, cx, 0.12, 0.3, 0, g); box(0.12, 0.025, 0.03, hm, cx, 0.66, 0.32, 0, g); box(len / n - 0.04, 0.16, 0.02, cm, cx, 0.77, 0.3, 0, g); }
+  for (let i = 0; i < n; i++) { const cx = (i + 0.5) * (len / n); box(len / n - 0.04, 0.62, 0.03, cm, cx, 0.12, 0.315, 0, g); box(0.12, 0.025, 0.03, hm, cx, 0.66, 0.34, 0, g); box(len / n - 0.04, 0.12, 0.03, cm, cx, 0.78, 0.315, 0, g); }
   box(len + 0.04, 0.05, 0.64, M(top), len / 2, 0.94, 0.01, 0, g);
   if (sinkX !== null) {
     box(0.56, 0.02, 0.42, M("#8f99a3"), sinkX, 0.985, 0, 0, g);
@@ -138,7 +138,7 @@ export const upperCabs = (parent, x0, y, z, len, cab = "#9cc3bb", ry = 0) => {
   const g = group(x0, y, z, parent); g.rotation.y = ry; const cm = M(cab);
   box(len, 0.7, 0.34, cm, len / 2, 0, 0, 0, g);
   const n = Math.round(len / 0.5);
-  for (let i = 0; i < n; i++) { const cx = (i + 0.5) * (len / n); box(len / n - 0.04, 0.64, 0.02, cm, cx, 0.03, 0.17, 0, g); box(0.025, 0.12, 0.03, M("#e9e4d8"), cx + (i % 2 ? -1 : 1) * (len / n / 2 - 0.08), 0.06, 0.19, 0, g); }
+  for (let i = 0; i < n; i++) { const cx = (i + 0.5) * (len / n); box(len / n - 0.05, 0.62, 0.03, cm, cx, 0.04, 0.19, 0, g); box(0.025, 0.12, 0.03, M("#e9e4d8"), cx + (i % 2 ? -1 : 1) * (len / n / 2 - 0.08), 0.06, 0.21, 0, g); }
   return g;
 };
 export const fridge = (parent, x, z, ry, col = "#e8eef0") => {
