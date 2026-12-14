@@ -60,6 +60,8 @@ export const OUTFITS = {
   gusWork: { jacket: "#6f7f8f", pants: "#2c3e5c", boots: "#3a2a22", hat: "hair", hair: "#2a1e18", skin: "#e0b48f", moustache: "#2a1e18", build: "stout", buttons: "#e9e4d8" },
   gusWife: { jacket: "#e07ab0", pants: "#b05a8a", dress: "#e07ab0", boots: "#f4f1ea", hat: "hair", hair: "#c96a2a", skin: "#f0c8a8" },
   gusWifeDay: { jacket: "#3fa39a", pants: "#2f4a5a", dress: "#3fa39a", boots: "#6b4a30", hat: "hair", hair: "#c96a2a", skin: "#f0c8a8" },
+  cinemaMe: { jacket: "#e8735a", pants: "#d9c8a8", boots: "#f4f1ea", hat: "hair", hair: "#dfe3e8", skin: "#6a4028" },
+  capMan: { jacket: "#2f5a3e", pants: "#2c2c38", boots: "#1d1d24", hat: "cap", cap: "#f6c419", skin: "#e0b48f", moustache: "#4a2e1a" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -120,6 +122,15 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.ell(x, y - 44 * u, 8 * u, 8 * u, gold, 2 * u);
     if (nk) p.poly([[x + 8 * u, y - 4 * u], [x + 34 * u, y - 4 * u], [x + 34 * u, y + 14 * u], [x + 8 * u, y + 14 * u]], "#e5322d", 1.6 * u);
     else { p.poly([[x - 6 * u, y + 2 * u], [x - 3 * u, y + 30 * u], [x + 3 * u, y + 30 * u], [x + 2 * u, y + 2 * u]], "#c6ccd3", 1.4 * u); p.ell(x + 12 * u, y + 12 * u, 8 * u, 6 * u, "#6a3fc0", 1.6 * u); }
+  } else if (kind === "sparekey") {
+    // big gold key gripped by the bow, red tag "SPARE" hanging below the fist
+    p.poly([[x - 3.5 * u, y - 52 * u], [x + 3.5 * u, y - 52 * u], [x + 3.5 * u, y - 10 * u], [x - 3.5 * u, y - 10 * u]], "#ffd84a", 1.8 * u);
+    p.poly([[x + 3.5 * u, y - 46 * u], [x + 11 * u, y - 46 * u], [x + 11 * u, y - 39 * u], [x + 3.5 * u, y - 39 * u]], "#ffd84a", 1.4 * u);
+    p.poly([[x + 3.5 * u, y - 34 * u], [x + 9 * u, y - 34 * u], [x + 9 * u, y - 28 * u], [x + 3.5 * u, y - 28 * u]], "#ffd84a", 1.4 * u);
+    p.ell(x, y - 4 * u, 10 * u, 10 * u, "#ffd84a", 2 * u);
+    p.stroke([[x, y + 4 * u], [x + 6 * u, y + 18 * u]], 1.6 * u);
+    p.poly([[x - 12 * u, y + 18 * u], [x + 30 * u, y + 18 * u], [x + 30 * u, y + 40 * u], [x - 12 * u, y + 40 * u]], "#e5322d", 1.8 * u);
+    g.save(); g.fillStyle = "#ffffff"; g.font = `bold ${9.5 * u}px 'Archivo Black'`; g.textAlign = "center"; g.textBaseline = "middle"; const [tx, ty] = p.P ? p.P(x + 9 * u, y + 29.5 * u) : [x + 9 * u, y + 29.5 * u]; g.fillText("SPARE", tx, ty); g.restore();
   } else if (kind === "card") {
     p.poly([[x - 14 * u, y - 9 * u], [x + 14 * u, y - 9 * u], [x + 14 * u, y + 9 * u], [x - 14 * u, y + 9 * u]], "#2f7de1", 1.8 * u);
     p.poly([[x - 14 * u, y - 3 * u], [x + 14 * u, y - 3 * u], [x + 14 * u, y + 1 * u], [x - 14 * u, y + 1 * u]], "#ffffff", 0);
@@ -235,9 +246,9 @@ export const person = (s) => {
     if (s.seat === undefined) console.warn("person(): mode 'sit' without seat — pass seat: <seat top y in metres> (see SEAT) so the character sits ON the furniture");
     else {
       s = { ...s, y: s.seat - seatOffset(o, s.h ?? 1.8, s.seed ?? 3) + 0.02 };
-      if (s.seat > 0.15 && s.legs !== false) {
+      if (s.seat - (s.floor ?? 0) > 0.15 && s.legs !== false) {
         // legs hanging from the seat edge to the floor, drawn as their own card just in front of the seat
-        const lh = s.seat + 0.02, pants = o.pants ?? "#3a3f52", boots = o.boots ?? "#2b2b33";
+        const lh = s.seat - (s.floor ?? 0) + 0.02, pants = o.pants ?? "#3a3f52", boots = o.boots ?? "#2b2b33";
         card({ key: "legs|" + pants + boots + Math.round(lh * 100), cw: 300, ch: 600, h: lh, x: s.x, y: (s.floor ?? 0), z: s.z + (s.legsZ ?? 0.24), shadow: false, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw,
           draw: (g) => {
             g.lineJoin = "round"; g.lineCap = "round";

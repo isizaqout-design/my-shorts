@@ -117,5 +117,15 @@
   - lesson: reviewers punish relationship-drama tropes (originality 6 three times) — put the clever mechanism in the hook line, avoid cheating/double/intruder plots. Night-vision makes characters look alike: give each one a silhouette feature (cap, long hair) from the first shot.
   - final file: 37.0 s, -15.0 LUFS, no freezes/black frames, 58.5 MB (CRF 23).
   - TikTok/IG caption: At 10:15 PM the valet brought my car back with 40 extra miles… 😨 Would you check the dashcam? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-14 trailer-home "The Movie Trailer Was Filmed in My Living Room 😨" (run 09:21 UTC)
+- DONE 2026-12-14 trailer-home "The Movie Trailer Was Filmed in My Living Room 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 467473692, scheduled 14:09 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 8:26 PM a cinema trailer shows my own living room (hidden-bookshelf footage stamped YESTERDAY 20:26); a man in a yellow cap walks in with my spare key; title card COMING SOON / TONIGHT; I call the police from the aisle; flat empty, SPARE hook empty; the guy in the seat next to me (yellow cap) was there the whole time (rewind) and holds my key. Cold open on the screen with the man + the yellow cap at the bottom as a replay clue; loops back. 33.3 s, 22 shots, Voice 2.
+  - narrator: silver hair, dark-brown skin, coral jacket, beige pants (outfit cinemaMe). Villain capMan: yellow cap, dark-green jacket, moustache.
+  - sets: plum-striped cinema with red stadium seats + navy/gold carpet (live render-to-texture screen of the living room), sage-green living room with mustard couch, orange floor lamp, blue rug, red socks, key-hook board (CAR/BIKE/SPARE).
+  - script gate: hook 9, escalation 8, twist 8, clarity 9, visual 8; originality 8.
+  - review (round 1 -> 2 -> 3): originality 7->8->8, hook 8->8->9, first 2 s 7->7->8, story 7->8->7, visuals 7->7->7, readability 8->7->8, polish 7->7->7.
+  - review: final scores above; after round 3 fixed: MY LIVING ROOM?! on frame 0, less foreground blur, SPARE tag text fits, brighter rewind. unfixed: the twist lowers the threat (he's beside me, so the flat is safe; "Tonight" never pays off — could end on the screen changing to NOW SHOWING: SEAT 14); the cinema shots are all dark purple and look alike; the silver hair reads as a swim cap; three similar dark aisle shots (540-590); flat key-board insert; third recent "stranger has my key" ending.
+  - lesson: stop using keys as the payoff for a while; make the final line raise the threat (an active next step), not just reveal; vary cinema/night shots with a warm or bright reverse; avoid pale hair colours that read as helmets.
+  - engine: people.js legs card now uses seat - floor (fixes giant legs on raised rows); new held prop "sparekey"; outfits cinemaMe/capMan; geo/BufferGeometryUtils.js for merged seat rows; story.js shows the screen-in-cinema render-to-texture technique.
+  - final file: 33.3 s, -14.9 LUFS, no freezes/black frames, 28 MB.
+  - TikTok/IG caption: At 8:26 PM the movie trailer was MY living room… 😨 Did you spot him in the first second? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 pickles-cup "A Dog Found the Stolen World Cup… Then It Vanished Again" format: crazy true story | subject: football (run 10:21 UTC)
