@@ -48,6 +48,13 @@ export const OUTFITS = {
   party2: { jacket: "#f2c14e", pants: "#5a4a8a", boots: "#e9e4d8", hat: "hair", hair: "#141012", dress: "#f2c14e", skin: "#7a4a30" },
   party3: { jacket: "#3fa3c9", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#c9c2b8", skin: "#f6d8c0" },
   party4: { jacket: "#b05ab0", pants: "#2f3542", boots: "#e9e4d8", hat: "hair", hair: "#d2622a", dress: "#b05ab0", skin: "#f0c8a8" },
+  clawMe: { jacket: "#6a3fc0", pants: "#1d1d24", boots: "#f4f1ea", hat: "hair", hair: "#141012", skin: "#f0c8a8" },
+  clawLady: { jacket: "#2fae7a", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#2a1a14", dress: "#2fae7a", skin: "#a8704a" },
+  clawLadyPale: { jacket: "#2fae7a", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#2a1a14", dress: "#2fae7a", skin: "#d8c4b4" },
+  attendant: { jacket: "#e5322d", pants: "#1d1d24", boots: "#1d1d24", hat: "hair", hair: "#141012", skin: "#e0b48f", moustache: "#141012", apron: "#1d1d24", buttons: "#f2c14e", build: "stout" },
+  gamerA: { jacket: "#f2c14e", pants: "#2f5a8a", boots: "#f4f1ea", hat: "cap", cap: "#2f7de1", skin: "#c99067", build: "kid" },
+  gamerB: { jacket: "#e88aa8", pants: "#3b3f52", boots: "#e9e4d8", hat: "hair", hair: "#d9b04a", dress: "#e88aa8", skin: "#f0c8a8" },
+  gamerC: { jacket: "#3a8ad0", pants: "#2c2c38", boots: "#2b2b33", hat: "hair", hair: "#5a3a22", skin: "#7a4a30" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -100,6 +107,14 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 34 * u], [x + 2.5 * u, y - 6 * u], [x - 2.5 * u, y - 6 * u]], "#e0b33a", 1.6 * u);
     p.poly([[x + 2.5 * u, y - 30 * u], [x + 8 * u, y - 30 * u], [x + 8 * u, y - 25 * u], [x + 2.5 * u, y - 25 * u]], "#e0b33a", 1.4 * u);
     p.ell(x, y, 8 * u, 8 * u, "#e0b33a", 2 * u); p.ell(x, y, 3 * u, 3 * u, "#5a4a2a", 0);
+  } else if (kind === "newkey" || kind === "mykeys") {
+    const nk = kind === "newkey", gold = nk ? "#ffd84a" : "#b89a52";
+    p.ell(x, y, 9 * u, 9 * u, null, 2.6 * u);
+    p.poly([[x - 3 * u, y - 40 * u], [x + 3 * u, y - 40 * u], [x + 3 * u, y - 8 * u], [x - 3 * u, y - 8 * u]], gold, 1.6 * u);
+    p.poly([[x + 3 * u, y - 36 * u], [x + 9 * u, y - 36 * u], [x + 9 * u, y - 30 * u], [x + 3 * u, y - 30 * u]], gold, 1.2 * u);
+    p.ell(x, y - 44 * u, 8 * u, 8 * u, gold, 2 * u);
+    if (nk) p.poly([[x + 8 * u, y - 4 * u], [x + 34 * u, y - 4 * u], [x + 34 * u, y + 14 * u], [x + 8 * u, y + 14 * u]], "#e5322d", 1.6 * u);
+    else { p.poly([[x - 6 * u, y + 2 * u], [x - 3 * u, y + 30 * u], [x + 3 * u, y + 30 * u], [x + 2 * u, y + 2 * u]], "#c6ccd3", 1.4 * u); p.ell(x + 12 * u, y + 12 * u, 8 * u, 6 * u, "#6a3fc0", 1.6 * u); }
   } else if (kind === "card") {
     p.poly([[x - 14 * u, y - 9 * u], [x + 14 * u, y - 9 * u], [x + 14 * u, y + 9 * u], [x - 14 * u, y + 9 * u]], "#2f7de1", 1.8 * u);
     p.poly([[x - 14 * u, y - 3 * u], [x + 14 * u, y - 3 * u], [x + 14 * u, y + 1 * u], [x - 14 * u, y + 1 * u]], "#ffffff", 0);
