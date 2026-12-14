@@ -86,6 +86,15 @@
   - lesson: reviewers keep giving "first 2 s" 7 to UI-card cold opens — next time open on a character/scene image with the impossible thing in it, not a screen. Avoid "Room 4"/"my own name" endings.
   - final file: 36.1 s, -15.0 LUFS, no freezes/black frames, 21.3 MB.
   - TikTok/IG caption: At 9:47 PM our escape room hint screen typed "HELP, we're next door"… 😨 Would you open the bookcase? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-14 claw-keys "I Won a Claw Machine Prize… It Was a Key to My Home 😨" (run 03:30 UTC)
+- DONE 2026-12-14 claw-keys "I Won My Own House Key From a Claw Machine 😨 #shorts #viral" https://youtube.com/shorts/OJiM5O8Izh4 — published Public via Metricool (post 467081467, 07:35 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 10:52 PM, neon arcade: a claw machine drops a freshly cut copy of my house key (tag "14 ELM ST"); under the plush toys the machine is full of keys tagged with every house on my street; the woman next to me finds hers (16); grinning attendant: "That claw doesn't let go... until I say so"; behind his counter a key cutter + street map, every house circled, mine crossed out "DONE: TONIGHT"; smart-lock alert "FRONT DOOR UNLOCKED 10:41 PM"; twist: "He only lets a key go... once he's finished with the house." Loops back to the claw lifting the key. 36.8 s, 20 shots, Voice 2.
+  - narrator: light skin, black hair, purple jacket, black pants (outfit clawMe). NOTE: hint-screen (same morning) also used a purple jacket + black hair (darker skin) — next runs avoid purple jackets and black hair.
+  - sets: STARLITE neon arcade (navy carpet with neon shapes, plum walls, pink/cyan/yellow claw machines, arcade cabinets), pink prize counter with key-cutter, pegboard of keys and ELM ST wall map.
+  - script gate: hook 8, escalation 8, twist 8, clarity 8, visual 9; originality 8.
+  - review (round 1 -> 2 -> 3): originality 8->8->8, hook 7->7->8, first 2 s 7->7->8, story 6->6->7, visuals 7->7->7, readability 7->7->7, polish 6->7->7.
+  - review: final scores above; fixes applied after round 3 (not re-reviewed): map hidden until the reveal, house 16 added, lock alert moved onto the twist line, darker magenta cold open, ink outlines on key/tag inserts, cap removed (eye bar), reframed woman close-up. unfixed: key-cutter still small/simple; attendant's "hurried" walk reads static in the wide; the twist (already burgled) may still need a second listen; "KEYS CUT HERE" sign cropped.
+  - lesson: a twist line must land on a picture that SHOWS it (alert/footage), not on an object shot; hide reveal props in earlier wide shots.
+  - final file: 36.8 s, -15.0 LUFS, no freezes/black frames, 26.9 MB.
+  - TikTok/IG caption: At 10:52 PM a claw machine dropped a copy of MY house key… 😨 Would you have run home? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 scale-guest "My Smart Scale Weighed Someone at 3:02 AM… I Live Alone 😨" (run 04:21 UTC)
   - script gate: hook 9 (time + scale weighed someone + I live alone), escalation 8 (every night -> hidden phone -> door opens -> big man with keys -> it's the super), twist 9 (he brought his wife — comic reframe that loops to the scale screen), clarity 9, visual 9 (IR bathroom footage, scale app, lobby, super's flat). Originality 8 (no doubles/doors-peephole/hallway ending).
