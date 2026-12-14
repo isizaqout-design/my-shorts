@@ -130,3 +130,4 @@
   - final file: 33.3 s, -14.9 LUFS, no freezes/black frames, 28 MB.
   - TikTok/IG caption: At 8:26 PM the movie trailer was MY living room… 😨 Did you spot him in the first second? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 pickles-cup "A Dog Found the Stolen World Cup… Then It Vanished Again" format: crazy true story | subject: football (run 10:21 UTC)
+- IN PROGRESS 2026-12-14 unplugged "One Hit From $50,000… and His Controller Is Unplugged" format: 3 what would you do | subject: gaming (run 11:21 UTC)
