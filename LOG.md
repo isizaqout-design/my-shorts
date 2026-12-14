@@ -98,3 +98,4 @@
   - TikTok/IG caption: At 10:52 PM a claw machine dropped a copy of MY house key… 😨 Would you have run home? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 scale-guest "My Smart Scale Weighed Someone at 3:02 AM… I Live Alone 😨" (run 04:21 UTC)
   - script gate: hook 9 (time + scale weighed someone + I live alone), escalation 8 (every night -> hidden phone -> door opens -> big man with keys -> it's the super), twist 9 (he brought his wife — comic reframe that loops to the scale screen), clarity 9, visual 9 (IR bathroom footage, scale app, lobby, super's flat). Originality 8 (no doubles/doors-peephole/hallway ending).
+- IN PROGRESS 2026-12-14 cat-cam "The Pharmacy Printed a Photo From Under My Bed 😨" (run 05:21 UTC)
