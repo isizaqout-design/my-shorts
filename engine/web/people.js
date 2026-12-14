@@ -40,6 +40,14 @@ export const OUTFITS = {
   cop2: { jacket: "#22345a", pants: "#1b2640", boots: "#111116", hat: "cap", cap: "#1b2640", skin: "#7a4a30", moustache: "#1e1a18", buttons: "#e8d8a0", build: "stout" },
   winA: { jacket: "#e88a3a", pants: "#5a4a8a", boots: "#2b2b33", hat: "hair", hair: "#2a1a14", dress: "#e88a3a", skin: "#a8704a" },
   winB: { jacket: "#4aa0d0", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#d9b04a", skin: "#f0c8a8" },
+  danPurple: { jacket: "#6a4ab0", pants: "#e8dcc0", boots: "#f4f1ea", hat: "hair", hair: "#121014", skin: "#c48a5a" },
+  miaOrange: { jacket: "#e8643a", pants: "#7a3e2a", boots: "#2b2b33", hat: "hair", hair: "#2a1a14", dress: "#e8643a", skin: "#f0c8a8" },
+  tomCap: { jacket: "#4a7bd0", pants: "#2c2c38", boots: "#e9e4d8", hat: "cap", cap: "#f2c14e", skin: "#8a5a3c" },
+  zoeGreen: { jacket: "#4fae5a", pants: "#2f4a3a", boots: "#f4f1ea", hat: "hair", hair: "#e0b33a", dress: "#4fae5a", skin: "#ecd0b6", glasses: "#3a2418" },
+  party1: { jacket: "#d6334a", pants: "#3b3f52", boots: "#2b2b33", hat: "hair", hair: "#5a3a22", skin: "#e0b48f", moustache: "#5a3a22", build: "stout" },
+  party2: { jacket: "#f2c14e", pants: "#5a4a8a", boots: "#e9e4d8", hat: "hair", hair: "#141012", dress: "#f2c14e", skin: "#7a4a30" },
+  party3: { jacket: "#3fa3c9", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#c9c2b8", skin: "#f6d8c0" },
+  party4: { jacket: "#b05ab0", pants: "#2f3542", boots: "#e9e4d8", hat: "hair", hair: "#d2622a", dress: "#b05ab0", skin: "#f0c8a8" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -121,6 +129,12 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     for (let i = 0; i < 5; i++) p.ell(x - 20 * u + i * 10 * u, y - 24 * u - (i % 2) * 6 * u, 9 * u, 8 * u, "#fff3c4", 1.4 * u);
     p.poly([[x - 26 * u, y - 20 * u], [x + 26 * u, y - 20 * u], [x + 20 * u, y + 22 * u], [x - 20 * u, y + 22 * u]], "#e5322d", 2.2 * u);
     for (const dx of [-12, 0, 12]) p.poly([[x + dx * u - 3 * u, y - 20 * u], [x + dx * u + 3 * u, y - 20 * u], [x + dx * u * 0.8 + 3 * u, y + 22 * u], [x + dx * u * 0.8 - 3 * u, y + 22 * u]], "#ffffff", 0);
+  } else if (kind === "keyboard") {
+    g.save(); g.strokeStyle = "#1d1d24"; g.lineWidth = 4 * u; g.lineCap = "round"; g.beginPath();
+    const [a0, b0] = p.P ? p.P(x - 52 * u, y) : [x - 52 * u, y], [a1, b1] = p.P ? p.P(x - 150 * u, y + 40 * u) : [x - 150 * u, y + 40 * u], [a2, b2] = p.P ? p.P(x - 230 * u, y - 20 * u) : [x - 230 * u, y - 20 * u];
+    g.moveTo(a0, b0); g.quadraticCurveTo(a1, b1 + 60 * u, a2, b2); g.stroke(); g.restore();
+    p.poly([[x - 56 * u, y - 14 * u], [x + 56 * u, y - 14 * u], [x + 60 * u, y + 14 * u], [x - 60 * u, y + 14 * u]], "#3a3d48", 2.4 * u);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 9; c++) p.poly([[x - 50 * u + c * 11.2 * u, y - 10 * u + r * 7.5 * u], [x - 42 * u + c * 11.2 * u, y - 10 * u + r * 7.5 * u], [x - 42 * u + c * 11.2 * u, y - 5 * u + r * 7.5 * u], [x - 50 * u + c * 11.2 * u, y - 5 * u + r * 7.5 * u]], "#e9e4d8", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -163,6 +177,13 @@ export const drawPerson = (g, o, s) => {
     for (const sd of [-1, 1]) { g2.save(); g2.globalAlpha = 0.22; p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, "#cfe9ff", 0); g2.restore(); p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, null, 3.2 * u); }
     p.stroke([[fx - 3 * u, F.cy - 2 * u], [fx + 3 * u, F.cy - 2 * u]], 3 * u);
   }
+  if (s.partyHat && F) {
+    p.rot = F.rot; const u = F.W / 100, hx = F.cx + 6 * u, hy = F.cy - 44 * u, g2 = p.g;
+    p.poly([[hx - 30 * u, hy], [hx + 30 * u, hy], [hx + 8 * u, hy - 92 * u]], s.partyHat, 3.2 * u);
+    for (const k of [0.3, 0.62]) p.stroke([[hx - 30 * u * (1 - k) + 8 * u * k * 0.9, hy - 92 * u * k + 2 * u], [hx + 30 * u * (1 - k) + 8 * u * k * 0.9, hy - 92 * u * k - 6 * u]], 7 * u, "#ffffff");
+    p.ell(hx + 8 * u, hy - 96 * u, 10 * u, 10 * u, "#ffe14a", 2.4 * u);
+    p.ell(hx, hy, 34 * u, 6 * u, null, 0);
+  }
   STYLE.eyeGlow = false; STYLE.faceShadow = 0;
   if (s.held && out.hold) { p.rot = out.rot; drawHeld(p, s.held, out.hold[0], out.hold[1], out.u, s.glow); }
 };
@@ -193,7 +214,7 @@ export const person = (s) => {
       }
     }
   }
-  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
+  const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed, s.partyHat ?? ""].join("|");
   return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, rz: s.rz, shadow: s.shadow, opacity: s.opacity });
 };
 
