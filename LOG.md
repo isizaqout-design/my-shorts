@@ -66,3 +66,4 @@
   - final file: 35.1 s, -15.0 LUFS, no freezes/black frames, 17.9 MB.
   - TikTok/IG caption: At 12:47 AM a restaurant pager buzzed in my pocket… 5 hours after I left 😨 Would you open the door? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 wifi-warning "A Wi-Fi Network Called 'I CAN SEE YOU' Showed Up at 1:08 AM"
+- IN PROGRESS 2026-12-14 car-wash-roof "Someone Wrote on My Windshield INSIDE a Car Wash 😨" (run 01:21 UTC)
