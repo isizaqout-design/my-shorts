@@ -56,7 +56,7 @@
   - lesson: avoid "a double of me" twists for a while (used twice now); reviewers reward a concrete new reveal at the end, not a repeat.
   - final file: 36.2 s, -15.0 LUFS, no freezes/black frames, 21 MB.
   - TikTok/IG caption: At 1:12 AM the subway gate said I was already inside… 😨 Would you open that door? #viral #fyp #foryou #trending
-- DONE 2026-12-14 pager-buzz "A Restaurant Pager Buzzed 5 Hours After I Left 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 466892710, scheduled 03:21 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+- DONE 2026-12-14 pager-buzz "A Restaurant Pager Buzzed 5 Hours After I Left 😨 #shorts #viral" https://youtube.com/shorts/CQK6kxjbTTk — published Public via Metricool (post 466892710, scheduled 03:21 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
   - premise: 12:47 AM a restaurant coaster pager I accidentally took home buzzes, 5 h after I left; sticker says range 100 m, so whoever is paging is close; neighbours' doors open down the hall; signal rises; buzz right outside mine; peephole: my waiter in his apron with the base station, paging every door and listening for the buzz — because I left without paying (bill "UNPAID"); he snatches the pager back. Funny-twist (non-horror) video. 35.1 s, 20 shots, Voice 2.
   - narrator: platinum-blonde hair, glasses, pale skin, teal sweater, tan chinos (new look; outfit blondeSpecs). Sets: sage-green living room with orange striped sofa, burgundy-wallpaper hallway with green carpet + cream doors 5A-5E, ROSA'S diner with red-check tables and checker floor.
   - script gate: hook 9, escalation 8, twist 9, clarity 9, visual 9.
