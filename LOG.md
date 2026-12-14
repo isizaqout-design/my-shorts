@@ -78,3 +78,4 @@
 - IN PROGRESS 2026-12-14 store-speaker "The Supermarket Speaker Read Out My License Plate 😨" (run 02:21 UTC)
   - script gate: hook 9 (time + my plate on the PA + "don't go to your car"), escalation 8 (crowd stares -> man with cart -> baker shakes head -> no exit), twist 9 (the helpful voice was herding me; the cart man was the warning — replay to see him), clarity 9, visual 8 (new supermarket + loading dock sets). Originality 8 (no doubles/doors/peepholes).
 - IN PROGRESS 2026-12-14 hint-screen "Our Escape Room Hint Screen Typed: HELP, We're Next Door 😨" (run 03:21 UTC)
+- IN PROGRESS 2026-12-14 claw-keys "I Won a Claw Machine Prize… It Was a Key to My Home 😨" (run 03:30 UTC)
