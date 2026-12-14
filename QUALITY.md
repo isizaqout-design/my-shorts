@@ -3,6 +3,22 @@
 The owner wants EVERY video high quality. A video that fails this bar is never posted Public.
 Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/reference_kitchen-text.jpg`.
 
+## 00. ROTATION (owner's rule 2026-12-14: "why always the same topic?") — decide this FIRST
+Every video rotates FORMAT and SUBJECT. Read the last 6 LOG.md entries (each has `format:` and `subject:`) and pick:
+- a FORMAT not used in the last 3 videos, from:
+  1. CRAZY TRUE STORY — a real, unbelievable, documented event (lucky escape, weird heist, insane record, bizarre accident). Verify every key fact with
+     web searches; say "true story" in the description; if a detail is disputed, say "legend says". Real living people must not be drawn as
+     recognisable characters or mocked: show them as generic anonymous cartoon people, no real names of private people, no club logos/brands.
+  2. FUNNY TWIST STORY — made-up first-person everyday situation that builds and ends with a hilarious/ironic punchline. No horror.
+  3. WHAT WOULD YOU DO? — a gripping dilemma told in ~25 s, then the narrator asks viewers to choose ("Comment A or B"); the subscribe line ties in.
+  4. CREEPY STORY — the current "impossible device / camera footage" style. At most 1 in 4 videos.
+- a SUBJECT not used in the last 4 videos, from the owner's list: MONEY, FOOTBALL, GAMING, SURVIVAL, SCHOOL, FAMOUS MYSTERIES
+  (any subject can go with any format: e.g. a true football miracle, a funny school exam twist, a survival "what would you do", a famous mystery).
+- Hooks: story formats keep a precise-time/date hook ("At exactly 2:13 AM…", "On March 3rd, 1999, …"); dilemma format opens with the choice itself
+  ("You find $10,000 in your school locker…"). Every hook must still land in under 3 seconds.
+- Write `format: <n name> | subject: <subject>` on the LOG.md line.
+- The analytics lesson "camera footage works" means USE footage/phone-UI VISUALS inside any format when they fit — not that every video is creepy.
+
 ## 0. Originality gate (the owner's rule: out-of-the-box, NOT what everyone else does)
 1. Brainstorm 15 premises. Cross out anything that is an overused short-video trope: generic ghost/demon, "don't look behind you",
    creepy mirror reflection, the 3 AM knocking, unknown caller/unknown number, doll that moves, "it was all a dream", haunted house,
@@ -12,7 +28,7 @@ Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/r
    your own address, a receipt printed for tomorrow, an elevator that has one more button every night, a lost-and-found tag with your
    name from 2041, a gym mirror that lags one second… (examples only — invent new ones; never reuse these exact ones twice).
 3. Prefer premises that mix formats (app screens, camera footage, receipts, maps, chat UIs) with an ironic or clever twist, not just a jump scare.
-   Occasionally (about 1 in 4) make a non-horror suspense/funny-twist story so the channel isn't one note.
+   Follow the ROTATION rule above (formats and subjects rotate every video).
 4. Score "originality" 1-10 honestly (would a viewer say "I've never seen that before"?). Must be >= 8 or pick another premise.
 
 ## 0b. New look every video (owner's rule)

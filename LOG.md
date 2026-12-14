@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-14 owner: every video so far was the same creepy 'impossible device' topic — he wants variety. From now on rotate formats (true story / funny twist / what would you do / creepy ≤1 in 4) and subjects (money, football, gaming, survival, school, famous mysteries). See QUALITY.md 00.
 - 2026-12-13 YouTube Studio, doorbell-double first 3 h: 1,278 views (ABOVE the channel's typical 180-1,200), 53.6% stayed to watch, avg 25 s (67%), 13 likes, 4 new subs, but 0 shares and 1 comment.
   -> The security-camera / night-vision footage format + impossible-personal-fact hook is the current winner: lean into "device/footage shows something impossible" stories.
   -> Weak spots: shares and comments; stayed-to-watch should go above 59%.
