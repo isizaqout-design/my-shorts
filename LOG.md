@@ -106,3 +106,4 @@
   - final file: 33.8 s, -14.9 LUFS, no freezes/black frames, 55.8 MB (CRF 20).
   - TikTok/IG caption: At 3:02 AM my smart scale weighed someone… I live alone 😨 Would you confront him? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 cat-cam "The Pharmacy Printed a Photo From Under My Bed 😨" (run 05:21 UTC)
+- IN PROGRESS 2026-12-14 valet-miles "The Valet Brought My Car Back With 40 Extra Miles 😨" (run 08:21 UTC)
