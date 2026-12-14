@@ -164,3 +164,4 @@
   - engine: people.js new held props `cheat` (small paper with readable formulas) and `carton` (cardboard box); seated students use legsZ: -0.24 because they face north (front cameras look south). Lesson: put the person a confronting character stands beside on the OTHER side from her raised hand, or the held prop covers faces; keep two-shot partners <= 1 m apart (desks in pairs) so both fit the 9:16 frame.
   - final file: 35.9 s, -14.9 LUFS, no freezes/black frames, 27.2 MB.
   - TikTok/IG caption: Your best friend hid his cheat note on YOUR desk… 😳 Take the zero or tell on him? Comment A or B #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-14 raid-gym "6 Gamers Showed Up at My Door at 2:26 AM… for My Bedroom 😨" format: 4 creepy story | subject: gaming (run 20:21 UTC)
