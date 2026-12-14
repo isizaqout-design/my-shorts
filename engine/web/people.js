@@ -222,6 +222,22 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 9 * u, y - 30 * u], [x + 9 * u, y - 30 * u], [x + 11 * u, y + 14 * u], [x - 11 * u, y + 14 * u]], "#2b2b33", 2.2 * u);
     p.poly([[x - 11 * u, y - 38 * u], [x + 11 * u, y - 38 * u], [x + 9 * u, y - 30 * u], [x - 9 * u, y - 30 * u]], "#c0c6cf", 1.6 * u);
     p.poly([[x - 4 * u, y - 18 * u], [x + 4 * u, y - 18 * u], [x + 4 * u, y - 8 * u], [x - 4 * u, y - 8 * u]], "#e5322d", 0);
+  } else if (kind === "cheat") {
+    // small creased paper held up by a corner: scribbled formula lines in pencil, red circle
+    x += 40 * u; y -= 14 * u; const R = (a, b) => [x + a * u, y + b * u];
+    p.poly([R(-30, -78), R(34, -74), R(30, 6), R(-34, 2)], "#fbf7ee", 2.4 * u);
+    p.stroke([R(-28, -36), R(32, -33)], 1 * u, "#d8d2c4");
+    g.save(); g.fillStyle = "#2a3266"; g.textAlign = "center"; g.textBaseline = "middle";
+    [["a²+b²=c²", -62, 11], ["x=−b±√…", -46, 10], ["A=πr²", -31, 11], ["Q10: 2, 3", -14, 11]].forEach(([tx, dy, fs], i) => { g.font = `bold ${fs * u}px 'Comic Relief'`; g.fillStyle = i === 3 ? "#c0302a" : "#2a3266"; const [X, Y] = p.P ? p.P(x, y + dy * u) : [x, y + dy * u]; g.fillText(tx, X, Y); });
+    g.restore();
+  } else if (kind === "carton") {
+    y += 30 * u; const R = (a, b) => [x + a * 0.62 * u, y + b * 0.62 * u];
+    p.poly([R(-62, -40), R(62, -40), R(58, 46), R(-58, 46)], "#c9925a", 3 * u);
+    p.poly([R(-62, -40), R(-30, -64), R(-8, -40)], "#b07a44", 2.4 * u);
+    p.poly([R(62, -40), R(34, -62), R(10, -40)], "#b07a44", 2.4 * u);
+    p.ell(x - 16 * u, y - 32 * u, 7 * u, 6 * u, "#e5322d", 1.4 * u); // red apple poking out
+    p.poly([R(4, -58), R(20, -58), R(20, -40), R(4, -40)], "#2f7de1", 1.6 * u); // book
+    p.stroke([R(-20, 6), R(20, 6)], 2 * u, "#8a5a2a");
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
