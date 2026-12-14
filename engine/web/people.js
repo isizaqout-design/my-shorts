@@ -33,6 +33,13 @@ export const OUTFITS = {
   robeMan: { jacket: "#7a6ab0", pants: "#5a4a8a", boots: "#e9e4d8", hat: "hair", hair: "#c9c2b8", skin: "#e0b48f", moustache: "#c9c2b8", build: "stout" },
   curlers: { jacket: "#e88aa8", pants: "#b05a7a", boots: "#f4f1ea", hat: "hair", hair: "#8a3a2a", dress: "#e88aa8", skin: "#f0c8a8" },
   kidPj: { jacket: "#f2c14e", pants: "#4a7bd0", boots: "#f4f1ea", hat: "hair", hair: "#2a1a14", skin: "#8a5a3c" },
+  wifiMe: { jacket: "#8a2a4a", pants: "#5a6a3a", boots: "#e9e4d8", hat: "hair", hair: "#5a3418", skin: "#b07850", moustache: "#3a2010" },
+  watcher: { jacket: "#c9a66a", pants: "#5a4a3a", boots: "#3a2a22", hat: "hair", hair: "#eeeae0", skin: "#ecd0b6", moustache: "#eeeae0", glasses: "#3a2418", build: "stout" },
+  masked: { jacket: "#1d1d24", pants: "#24242c", boots: "#111116", hat: "cap", cap: "#1d1d24", skin: "#2a2a30" },
+  cop: { jacket: "#22345a", pants: "#1b2640", boots: "#111116", hat: "cap", cap: "#1b2640", skin: "#e0b48f", buttons: "#e8d8a0" },
+  cop2: { jacket: "#22345a", pants: "#1b2640", boots: "#111116", hat: "cap", cap: "#1b2640", skin: "#7a4a30", moustache: "#1e1a18", buttons: "#e8d8a0", build: "stout" },
+  winA: { jacket: "#e88a3a", pants: "#5a4a8a", boots: "#2b2b33", hat: "hair", hair: "#2a1a14", dress: "#e88a3a", skin: "#a8704a" },
+  winB: { jacket: "#4aa0d0", pants: "#2c3e5c", boots: "#2b2b33", hat: "hair", hair: "#d9b04a", skin: "#f0c8a8" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -55,6 +62,13 @@ const POSES = {
   boxOut: { L: [[-0.42, 0.9], [-0.2, 0.78]], R: [[0.42, 0.9], [0.2, 0.78]], hold: [0, 0.74] },
   pocket: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.55, 0.9], [0.38, 1.42]], hold: [0.38, 1.4], holdSide: 1 },
   armOut: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.62, 0.6], [0.95, 0.42]], hold: [0.98, 0.38], holdSide: 1 },
+  wave: { L: [[-0.62, 0.3], [-0.8, -0.38]], R: [[0.62, 0.3], [0.8, -0.38]] },
+  wave2: { L: [[-0.55, 0.2], [-0.48, -0.5]], R: [[0.55, 0.2], [0.48, -0.5]] },
+  ear: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.58, 0.42], [0.44, -0.02]], hold: [0.44, -0.04], holdSide: 1 },
+  hi: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.6, 0.3], [0.72, -0.42]] },
+  hi2: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.62, 0.3], [0.98, -0.3]] },
+  binoc: { L: [[-0.42, 0.5], [-0.16, 0.02]], R: [[0.42, 0.5], [0.16, 0.02]], hold: [0, -0.02] },
+  grab: { L: [[-0.5, 0.6], [-0.95, 0.5]], R: [[0.5, 0.6], [0.95, 0.4]] },
   cheeks: { L: [[-0.55, 0.5], [-0.35, -0.2]], R: [[0.55, 0.5], [0.35, -0.2]] },
 };
 
@@ -92,6 +106,20 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.poly([[x - 22 * u, y - 34 * u], [x + 22 * u, y - 34 * u], [x + 22 * u, y + 30 * u], [x - 22 * u, y + 30 * u]], "#fbf7ee", 2 * u);
     for (let i = 0; i < 6; i++) p.poly([[x - 16 * u, y - 24 * u + i * 8 * u], [x + (i % 2 ? 8 : 14) * u, y - 24 * u + i * 8 * u], [x + (i % 2 ? 8 : 14) * u, y - 22 * u + i * 8 * u], [x - 16 * u, y - 22 * u + i * 8 * u]], "#8a8478", 0);
     p.poly([[x - 16 * u, y + 20 * u], [x + 16 * u, y + 20 * u], [x + 16 * u, y + 24 * u], [x - 16 * u, y + 24 * u]], "#e5322d", 0);
+  } else if (kind === "binoc") {
+    for (const sd of [-1, 1]) { p.ell(x + sd * 15 * u, y, 13 * u, 13 * u, "#2b2b33", 2.4 * u); p.ell(x + sd * 15 * u, y, 8 * u, 8 * u, "#6a8ab0", 1.2 * u); }
+    p.poly([[x - 4 * u, y - 5 * u], [x + 4 * u, y - 5 * u], [x + 4 * u, y + 5 * u], [x - 4 * u, y + 5 * u]], "#2b2b33", 1.2 * u);
+  } else if (kind === "crowbar") {
+    p.poly([[x - 3 * u, y + 30 * u], [x + 3 * u, y + 30 * u], [x + 9 * u, y - 70 * u], [x + 3 * u, y - 70 * u]], "#c0c6cf", 2 * u);
+    p.poly([[x + 3 * u, y - 70 * u], [x + 9 * u, y - 70 * u], [x - 6 * u, y - 86 * u], [x - 10 * u, y - 80 * u]], "#c0c6cf", 2 * u);
+  } else if (kind === "cake") {
+    p.poly([[x - 38 * u, y - 30 * u], [x + 38 * u, y - 30 * u], [x + 38 * u, y + 10 * u], [x - 38 * u, y + 10 * u]], "#f6b8c8", 2.4 * u);
+    p.poly([[x - 5 * u, y - 30 * u], [x + 5 * u, y - 30 * u], [x + 5 * u, y + 10 * u], [x - 5 * u, y + 10 * u]], "#d6334a", 0);
+    p.ell(x - 10 * u, y - 36 * u, 10 * u, 7 * u, "#d6334a", 1.6 * u); p.ell(x + 10 * u, y - 36 * u, 10 * u, 7 * u, "#d6334a", 1.6 * u);
+  } else if (kind === "popcorn") {
+    for (let i = 0; i < 5; i++) p.ell(x - 20 * u + i * 10 * u, y - 24 * u - (i % 2) * 6 * u, 9 * u, 8 * u, "#fff3c4", 1.4 * u);
+    p.poly([[x - 26 * u, y - 20 * u], [x + 26 * u, y - 20 * u], [x + 20 * u, y + 22 * u], [x - 20 * u, y + 22 * u]], "#e5322d", 2.2 * u);
+    for (const dx of [-12, 0, 12]) p.poly([[x + dx * u - 3 * u, y - 20 * u], [x + dx * u + 3 * u, y - 20 * u], [x + dx * u * 0.8 + 3 * u, y + 22 * u], [x + dx * u * 0.8 - 3 * u, y + 22 * u]], "#ffffff", 0);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
