@@ -198,6 +198,11 @@ export const drawPerson = (g, o, s) => {
     g.fillStyle = col; g.fill("evenodd"); g.lineWidth = 4 * u; g.strokeStyle = INK; g.stroke();
     g.save(); g.globalAlpha = 0.35; g.beginPath(); inner.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.lineWidth = 9 * u; g.strokeStyle = "#000"; g.stroke(); g.restore();
   }
+  if (o.longHair && F) {
+    // shoulder-length hair: two locks hanging beside the face (drawn over the shoulders, never over the face)
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy;
+    for (const sd of [-1, 1]) p.poly([[cx + sd * 40 * u, cy - 44 * u], [cx + sd * 60 * u, cy - 20 * u], [cx + sd * 66 * u, cy + 40 * u], [cx + sd * 62 * u, cy + 108 * u], [cx + sd * 36 * u, cy + 104 * u], [cx + sd * 42 * u, cy + 40 * u], [cx + sd * 44 * u, cy - 10 * u]], o.hair, 3.4 * u);
+  }
   if (o.apron && F) {
     p.rot = F.rot; const u = F.W / 100, cx = F.cx, top = F.cy + 118 * u, bot = F.cy + (s.mode === "sit" ? 200 : 290) * u;
     p.poly([[cx - 34 * u, top], [cx + 34 * u, top], [cx + 40 * u, bot], [cx - 40 * u, bot]], o.apron, 3 * u);

@@ -107,5 +107,14 @@
   - final file: 33.8 s, -14.9 LUFS, no freezes/black frames, 55.8 MB (CRF 20).
   - TikTok/IG caption: At 3:02 AM my smart scale weighed someone… I live alone 😨 Would you confront him? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 cat-cam "The Pharmacy Printed a Photo From Under My Bed 😨" (run 05:21 UTC)
-- IN PROGRESS 2026-12-14 valet-miles "The Valet Brought My Car Back With 40 Extra Miles 😨" (run 08:21 UTC)
+- DONE 2026-12-14 valet-miles "The Valet Brought My Car Back With 40 Extra Miles 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 467373994, scheduled 12:56 Indian/Mayotte) after 3 review rounds below the bar (owner rule: always publish).
+  - premise: 10:15 PM the valet returns my car with +40 mi; the cabin dashcam recorded an unknown passenger; my girlfriend Jess booked the dinner then cancelled ("stuck at work"); clips: valet drives off singing 8:30, parks at her office 8:50, Jess gets in, they kiss; the reservation (8:15–10:15, valet included, booked by Jess) = she booked the dinner to borrow my car; she smiles at the lens: "He never checks it." Non-horror drama twist. Cold open: IR cabin cam, valet grinning + glowing-eyed UNKNOWN PASSENGER; loops back to it. 37.0 s, 20 shots, Voice 2.
+  - narrator: salt-and-pepper hair + moustache, medium-brown skin, navy blazer with cream buttons, charcoal pants, stout (outfit ME in story.js). Valet: red vest + red cap. Jess: teal, blonde long hair (new `longHair` outfit flag in people.js).
+  - sets: LUCA'S restaurant front (brick-red facade, striped awning, string lights, valet podium), teal-wallpaper dining room with white tablecloths, roomy car cabin (IR dashcam), HARLOW & CO. office street (front cam), dusty-pink living room with green couch.
+  - script gate: hook 8, escalation 9, twist 9, clarity 9, visual 8; originality 8 (own score).
+  - review (round 1 -> 2 -> 3): originality 6->6->6, hook 7->7->7, first 2 s 6->6->7, story 7->7->7, visuals 6->6->7, readability 7->8->8, polish 6->6->7.
+  - review: final scores above; after round 3 fixed: frame-0 clock now 22:09 (matches the 10:15 hook), "8:30 → 10:15" badge replaced by "THE WHOLE DINNER". unfixed: premise reads as the common "cheating caught on camera" trope (concept-level); the fresh mechanism (she booked the dinner to free the car) lands late (~30 s); kiss only implied (heads overlap + heart); Jess not clearly looking into the lens at f0975; LUCA'S sign / valet podium cropped at edges; restaurant shot has a dark foreground block.
+  - lesson: reviewers punish relationship-drama tropes (originality 6 three times) — put the clever mechanism in the hook line, avoid cheating/double/intruder plots. Night-vision makes characters look alike: give each one a silhouette feature (cap, long hair) from the first shot.
+  - final file: 37.0 s, -15.0 LUFS, no freezes/black frames, 58.5 MB (CRF 23).
+  - TikTok/IG caption: At 10:15 PM the valet brought my car back with 40 extra miles… 😨 Would you check the dashcam? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 trailer-home "The Movie Trailer Was Filmed in My Living Room 😨" (run 09:21 UTC)
