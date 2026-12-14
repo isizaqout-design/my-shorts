@@ -118,3 +118,4 @@
   - final file: 37.0 s, -15.0 LUFS, no freezes/black frames, 58.5 MB (CRF 23).
   - TikTok/IG caption: At 10:15 PM the valet brought my car back with 40 extra miles… 😨 Would you check the dashcam? #viral #fyp #foryou #trending
 - IN PROGRESS 2026-12-14 trailer-home "The Movie Trailer Was Filmed in My Living Room 😨" (run 09:21 UTC)
+- IN PROGRESS 2026-12-14 pickles-cup "A Dog Found the Stolen World Cup… Then It Vanished Again" format: crazy true story | subject: football (run 10:21 UTC)
