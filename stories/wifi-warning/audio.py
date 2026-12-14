@@ -42,7 +42,7 @@ def dtmf(seed):
 def bird(f0):
     x = t(0.12); f = f0 + 1800 * x; return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(x), 0.01, 0.05) * 0.18
 place(sfx, notif(), 0.0, 0.9); place(sfx, boom(1.0), 0.0, 0.55); place(sfx, static(0.25, 61) * 3 * env(int(0.25 * SR), 0.002, 0.15), 0.0, 0.9)
-place(sfx, swoosh(0.3, 500, 3000), F(60), 0.5); place(sfx, swoosh(0.3, 400, 2500, 7), F(102), 0.5)
+place(sfx, swoosh(0.3, 500, 3000), F(42), 0.5); place(sfx, swoosh(0.3, 300, 2000, 23), F(300), 0.45); place(sfx, swoosh(0.3, 400, 2500, 7), F(102), 0.5)
 place(sfx, swoosh(0.35, 300, 2500, 9), F(154), 0.5); place(sfx, swoosh(0.3, 600, 3500, 11), F(194), 0.5)
 place(sfx, notif(), F(252), 0.9); place(sfx, boom(1.0), F(250), 0.45); place(sfx, thud(), F(301), 0.9)
 place(sfx, swoosh(0.3, 400, 2500, 13), F(334), 0.5)
