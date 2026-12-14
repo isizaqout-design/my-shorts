@@ -9,13 +9,15 @@ import PH from "./phrases.js";
 
 export const TOTAL = Math.ceil(PH.duration * 30);
 const SH = [
-  { id: "cold", a: 0, b: 62 },
-  { id: "meSofa", a: 62, b: 104 },
+  { id: "cold", a: 0, b: 44 },
+  { id: "meSofa", a: 44, b: 104 },
   { id: "wifiZoom", a: 104, b: 156 },
   { id: "oldman", a: 156, b: 250 },
-  { id: "wifi2", a: 250, b: 336 },
+  { id: "wifi2", a: 250, b: 302 },
+  { id: "glass", a: 302, b: 336 },
   { id: "tvPov", a: 336, b: 428 },
-  { id: "wifi3", a: 428, b: 497 },
+  { id: "wifi3", a: 428, b: 462 },
+  { id: "dial", a: 462, b: 497 },
   { id: "eyes", a: 497, b: 536 },
   { id: "fake", a: 536, b: 603 },
   { id: "cops", a: 603, b: 662 },
@@ -70,7 +72,7 @@ export const build = (E) => {
     E.box(0.06, y1 - y0, 0.3, frM, cx - w / 2 - 0.03, y0, -2.3, 0, lr); E.box(0.06, y1 - y0, 0.3, frM, cx + w / 2 + 0.03, y0, -2.3, 0, lr);
     const gl = E.plane(w, y1 - y0, glassM, cx, (y0 + y1) / 2, -2.36, 0, 0, lr); gl.userData.noink = true;
   };
-  win(-1.45, 1.1, 0.9, 2.2); E.box(0.04, 1.3, 0.08, frM, -1.45, 0.9, -2.32, 0, lr);
+  win(-1.45, 1.1, 0.9, 2.2);
   win(0.7, 1.4, 0.0, 2.2); E.box(0.05, 2.2, 0.1, frM, 0.3, 0.0, -2.33, 0, lr); E.box(0.03, 0.18, 0.04, E.mat("#9aa3a8"), 0.36, 1.0, -2.27, 0, lr);
   S.curtains(lr, -1.45, 0.75, -2.3, 0, 1.55, 1.7, "#f0e2c0"); S.curtains(lr, 0.7, 0.05, -2.3, 0, 2.05, 2.1, "#f0e2c0");
   // sofa facing the TV (south)
@@ -154,7 +156,7 @@ const drawPhone = (g, f, stage, t0, zoom = 1, zy = 700) => {
   const st = STAGES[stage], k = clamp((f - t0) / 8), pop = ease(k);
   g.save(); g.fillStyle = "rgba(5,6,12,.38)"; g.fillRect(0, 0, 1080, 1920);
   g.translate(540, zy); g.scale(zoom, zoom); g.rotate(0.012 * Math.sin(f * 0.13)); g.translate(-540, -zy);
-  const x0 = 110, y0 = 110, w = 860, h = 1420;
+  const x0 = 130, y0 = 110, w = 820, h = 1300;
   g.shadowColor = "rgba(0,0,0,.55)"; g.shadowBlur = 50; g.fillStyle = "#0b0b0e"; rrect(g, x0, y0, w, h, 100); g.fill(); g.shadowColor = "transparent";
   g.fillStyle = "#16161a"; rrect(g, x0 + 22, y0 + 22, w - 44, h - 44, 80); g.fill(); rrect(g, x0 + 22, y0 + 22, w - 44, h - 44, 80); g.clip();
   g.fillStyle = "#000"; rrect(g, 440, y0 + 42, 200, 52, 26); g.fill();
@@ -183,7 +185,7 @@ const drawPhone = (g, f, stage, t0, zoom = 1, zy = 700) => {
 const binocMask = (g) => {
   g.save(); g.fillStyle = "#020203"; g.fillRect(0, 0, 1080, 1920);
   g.globalCompositeOperation = "destination-out";
-  for (const cx of [330, 750]) { const rg = g.createRadialGradient(cx, 880, 380, cx, 880, 470); rg.addColorStop(0, "rgba(0,0,0,1)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.beginPath(); g.arc(cx, 880, 470, 0, 7); g.fill(); }
+  for (const cx of [330, 750]) { const rg = g.createRadialGradient(cx, 860, 470, cx, 860, 600); rg.addColorStop(0, "rgba(0,0,0,1)"); rg.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = rg; g.beginPath(); g.arc(cx, 860, 600, 0, 7); g.fill(); }
   g.restore();
 };
 const label = (g, text, x, y, bg = "#ffd60a", fg = "#111", size = 60) => {
@@ -229,26 +231,32 @@ export const frame = (E, fr) => {
     dof = { cInf: 3, focus: 2.6 };
     if (id === "tvPov" && f >= 406) light.points[3].i = 0.9;
     if (id === "sub") light = APT(0.9 * Math.sin(f * 0.8));
+  } else if (id === "glass") {
+    cam = mv(f, s, { pos: [0.75, 1.35, -0.2], look: [0.8, 1.1, -3.2], fov: 50 }, { pos: [0.78, 1.3, -0.75], look: [0.8, 1.1, -3.2], fov: 44 });
+    dof = { cInf: 3, focus: 2.2 }; light.points[3].i = 0.3;
+  } else if (id === "dial") {
+    cam = mv(f, s, { pos: [0.72, 1.12, 0.6], look: [0.7, 0.93, -1.4], fov: 40 }, { pos: [0.72, 1.1, 0.3], look: [0.7, 0.93, -1.4], fov: 38 });
+    dof = { cInf: 5, focus: 1.8 };
   } else if (id === "eyes") {
     cam = mv(f, s, { pos: [0.3, 1.12, 0.05], look: [0.95, 1.02, -2.0], fov: 46 }, { pos: [0.35, 1.1, -0.15], look: [0.95, 1.02, -2.0], fov: 44 });
     dof = { cInf: 6, focus: 1.3 };
   } else if (id === "cops" || id === "cops2") {
     light = COPS(f);
     cam = id === "cops" ? mv(f, s, { pos: [0.6, 1.25, -7.6], look: [0.7, 0.95, -2.8], fov: 44 }, { pos: [0.65, 1.2, -6.8], look: [0.7, 0.95, -2.8], fov: 42 })
-      : mv(f, s, { pos: [1.6, 1.2, -5.6], look: [0.55, 0.95, -2.9], fov: 44 }, { pos: [1.5, 1.18, -5.2], look: [0.55, 0.95, -2.9], fov: 42 });
+      : mv(f, s, { pos: [1.4, 1.2, -6.0], look: [0.35, 0.95, -2.9], fov: 50 }, { pos: [1.3, 1.18, -5.7], look: [0.3, 0.95, -2.9], fov: 48 });
     dof = { cInf: 3, focus: id === "cops" ? 4.2 : 2.7 };
-    if (f < 609 && id === "cops") flash = 1 - (f - 603) / 6;
+    if (f < 606 && id === "cops") flash = 1 - (f - 603) / 3;
   } else if (id === "morning" || id === "annoyed") {
     light = DAY; grade = DG;
     cam = id === "morning" ? mv(f, s, { pos: [MX - 0.15, 1.35, 2.3], look: [MX + 0.1, 0.95, -1.2], fov: 52 }, { pos: [MX + 0.05, 1.32, 2.05], look: [MX + 0.1, 0.95, -1.2], fov: 50 })
-      : mv(f, s, { pos: [MX - 0.05, 1.2, 1.7], look: [MX - 0.1, 0.92, -1.1], fov: 46 }, { pos: [MX - 0.05, 1.18, 1.5], look: [MX - 0.1, 0.92, -1.1], fov: 44 });
+      : mv(f, s, { pos: [MX - 0.05, 1.2, 1.7], look: [MX - 0.05, 0.92, -1.1], fov: 52 }, { pos: [MX - 0.05, 1.18, 1.5], look: [MX - 0.05, 0.92, -1.1], fov: 50 });
     dof = { cInf: 4, focus: id === "morning" ? 2.9 : 1.5 };
-    if (id === "morning" && f < 729) flash = 1 - (f - 723) / 6;
+    if (id === "morning" && f < 726) flash = 1 - (f - 723) / 3;
   } else if (id === "binoc" || id === "blockPov") {
     light = APT(0.6 * Math.sin(f * 0.8)); light.bg = "#05070f";
     const t = id === "binoc" ? (f - s.a) / (s.b - s.a) : 1;
-    cam = { pos: [0.75, 1.4, ZF + 0.3], look: [0.7, 1.0, 2.1], fov: lerp(9.5, 8.0, smooth(t)) };
-    if (id === "blockPov") cam.fov = 8.5;
+    cam = { pos: [0.75, 1.4, ZF + 0.3], look: [0.7, 0.95, 2.1], fov: lerp(11.5, 9.5, smooth(t)) };
+    if (id === "blockPov") cam.fov = 10;
     grade = { sat: 1.15, gain: [1.05, 1.05, 1.1], lift: [0.01, 0.012, 0.03], vig: 0.15 };
   }
   const kk = kick(f, KICKS);
@@ -266,7 +274,7 @@ export const place = (E, fr, st) => {
   W.tv.set("s" + Math.floor(f / 12), (g, w, h) => drawShow(g, w, h, Math.floor(f / 12)));
   const sofa = { x: 0.7, y: 0.06, z: -1.32, h: 1.78, mode: "sit" };
   // ---------- across-street windows (always populated) ----------
-  const across = ["lookOut", "oldman", "tvPov", "eyes", "fake", "sub", "wifi2", "wifi3", "cold", "meSofa", "wifiZoom", "loop", "wifi4"].includes(id);
+  const across = ["glass", "dial", "oldman", "tvPov", "eyes", "fake", "sub", "wifi2", "wifi3", "cold", "meSofa", "wifiZoom", "loop", "wifi4"].includes(id);
   if (across) {
     const wave = id === "oldman" ? (Math.floor(f / 5) % 2 ? "wave" : "wave2") : id === "sub" || id === "wifi4" ? "hang" : "wave";
     const omPose = id === "sub" || id === "wifi4" ? { pose: "phone", held: "popcorn", expr: "grin" } : id === "oldman" ? { pose: Math.floor(f / 6) % 2 ? "hi" : "hi2", expr: "grin" } : { pose: wave, expr: "smile" };
@@ -278,8 +286,8 @@ export const place = (E, fr, st) => {
   // ---------- masked man on my balcony ----------
   const mk = { outfit: "masked", seed: 51, blink: 0, held: "crowbar" };
   if (id === "tvPov") { const rise = smooth((f - 352) / 30); if (f >= 352) person({ ...mk, eyeGlow: f >= 380, expr: "stern", pose: "pocket", x: 1.2, y: lerp(-0.7, 0, rise), z: -2.75, h: 1.82, mode: "stand", lit: 1.0 }); }
-  if (id === "eyes") person({ ...mk, eyeGlow: true, expr: "stern", pose: "pocket", x: 1.2, y: -0.3, z: -2.8, h: 1.8, mode: "stand", lit: 0.7 });
-  if (id === "fake") person({ ...mk, eyeGlow: true, expr: "stern", pose: f > 566 ? "armOut" : "pocket", x: lerp(1.2, 0.95, smooth((f - 540) / 50)), y: -0.1, z: -2.7, h: 1.85, mode: "stand", lit: 0.85 });
+  if (id === "eyes") person({ ...mk, eyeGlow: true, expr: "stern", pose: "raise", x: 1.2, y: -0.3, z: -2.8, h: 1.8, mode: "stand", lit: 0.7 });
+  if (id === "fake") person({ ...mk, eyeGlow: true, expr: "stern", pose: f > 566 ? "armOut" : "raise", x: lerp(1.2, 0.95, smooth((f - 540) / 50)), y: -0.1, z: -2.7, h: 1.85, mode: "stand", lit: 0.85 });
   if (id === "cops" || id === "cops2") {
     const tug = Math.sin(f * 0.9) * 0.03, dx = id === "cops2" ? -1.1 * smooth((f - 668) / 50) : 0;
     person({ ...mk, held: undefined, eyeGlow: true, expr: "pained", pose: "shrug", x: 0.75 + tug + dx, y: 0, z: -3.05, h: 1.82, mode: "stand", shake: f, lit: 1.0, rz: tug * 2 + (id === "cops2" ? 0.12 : 0) });
@@ -299,10 +307,11 @@ export const place = (E, fr, st) => {
   if (id === "eyes") person({ ...me, ...sofa, expr: "nervous", pose: "phone", held: "phone", glow: true, blink: 0, look: (Math.floor(f / 10) % 2) ? 1 : 0, shake: f * 0.4 });
   if (id === "fake") person({ ...me, ...sofa, expr: f < 560 ? "nervous" : "smile", pose: "ear", held: "phone", glow: true, blink: bl(21), shake: f * 0.25 });
   if (id === "sub") person({ ...me, ...sofa, expr: "laugh", pose: "cheeks", blink: bl(21) });
+  if (id === "dial") person({ ...me, ...sofa, expr: "shock", pose: f < 470 ? "phone" : "ear", held: "phone", glow: true, blink: 0, shake: f * 0.6 });
   if (id === "morning") {
     const give = f >= 752;
     person({ ...om, expr: give ? "grin" : "smile", pose: give ? "boxOut" : "hang", held: give ? "cake" : undefined, blink: bl(31), x: MX - 0.35, y: 0.05, z: -0.95, h: 1.72, mode: "sit" });
-    person({ ...me, expr: "smile", pose: give ? "hang" : "boxOut", held: give ? undefined : "cake", blink: bl(21), x: MX + 0.4, y: 0, z: -0.45, h: 1.78, mode: "stand", look: -1 });
+    person({ ...me, expr: give ? "grin" : "smile", pose: give ? "hang" : "boxOut", held: give ? undefined : "cake", blink: bl(21), x: MX + 0.4, y: 0, z: -0.45, h: 1.78, mode: "stand", look: -1 });
   }
   if (id === "annoyed") {
     person({ ...om, expr: f < 920 ? "stern" : "grin", pose: f >= 920 ? "point" : (Math.floor(f / 8) % 2) ? "shrug" : "point", blink: bl(31), x: MX - 0.35, y: 0.05, z: -0.95, h: 1.72, mode: "sit", shake: f * 0.2 });
@@ -314,7 +323,7 @@ export const place = (E, fr, st) => {
   if (id === "wifiZoom") drawPhone(O, f, 1, -20, lerp(1.0, 1.28, smooth((f - 104) / 40)), 700);
   if (id === "wifi2") drawPhone(O, f, 2, 254, lerp(1.0, 1.08, smooth((f - 250) / 80)), 700);
   if (id === "wifi3") drawPhone(O, f, 3, 430, lerp(1.04, 1.12, smooth((f - 428) / 60)), 700);
-  if (id === "wifi4") drawPhone(O, f, 4, 940, lerp(1.0, 1.06, smooth((f - 936) / 60)), 700);
+  if (id === "wifi4") drawPhone(O, f, 4, 930, lerp(1.0, 1.06, smooth((f - 936) / 60)), 700);
   if (id === "binoc" || id === "blockPov") binocMask(O);
   if (id === "blockPov") scratch(O, f, 540, 560);
   if (id === "oldman") label(O, "ACROSS THE STREET", 540, 230, "rgba(10,12,20,.85)", "#ffd60a", 54);
