@@ -1,5 +1,11 @@
 # Quality bar — aim for this on every video
 
+## OWNER'S CONTENT RULE (2026-12-14, top priority — overrides everything below)
+Nothing haram on this channel. NEVER make stories with: girlfriends/boyfriends, dating, romance, kissing, flirting, cheating/affairs,
+couples hugging or cuddling, "couple" photos, alcohol, bars/clubs, gambling, or anything sexual. Keep relationships to family (not the mom),
+friends, neighbours, coworkers, classmates, strangers. If a premise needs any of the above, pick another premise.
+(The valet-miles video broke this rule — cheating girlfriend + kiss — and the owner had it set to private.)
+
 The owner wants EVERY video high quality. A video that fails this bar is never posted Public.
 Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/reference_kitchen-text.jpg`.
 
