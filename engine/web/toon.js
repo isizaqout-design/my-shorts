@@ -1086,7 +1086,7 @@ const hatOn = (p, o, hp, H, cx, hc, light, seed, facing, side)=>{
         ], 2 * u, BONNET_BRIM);
     }
 };
-const BUILD = {
+export const BUILD = {
     adult: {
         a: 118,
         torso: 1.1,

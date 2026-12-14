@@ -1,5 +1,5 @@
 // People cards: wraps toon.js bodyFront with arm poses and held props (phone, glass, mug).
-import { Pen, bodyFront, INK, STYLE, mix } from "./toon.js";
+import { Pen, bodyFront, INK, STYLE, mix, headBlob, BUILD } from "./toon.js";
 import { card } from "./engine.js";
 
 export const OUTFITS = {
@@ -168,8 +168,31 @@ export const drawPerson = (g, o, s) => {
 };
 
 /** place a person card in the world. s: {id, outfit, x,y,z, h, pose, expr, blink, mode, held, glow, shake, tilt, headTilt, look, flip, tint, lit} */
+/** height (metres) from the card's bottom edge to the seat contact (bottom of the torso) for mode "sit" */
+export const seatOffset = (o, h = 1.8, seed = 3) => { const B = BUILD[o.build ?? "adult"]; const HH = 2 * headBlob(seed, B.a, 0).b; return ((25 + 0.2 * HH) / 1000) * h; };
+/** Standard seat heights (top surface, metres) of the props in props.js */
+export const SEAT = { chair: 0.46, bed: 0.58, couch: 0.54, bench: 0.45, floor: 0.0 };
 export const person = (s) => {
   const o = typeof s.outfit === "string" ? OUTFITS[s.outfit] : s.outfit;
+  if (s.mode === "sit") {
+    if (s.seat === undefined) console.warn("person(): mode 'sit' without seat — pass seat: <seat top y in metres> (see SEAT) so the character sits ON the furniture");
+    else {
+      s = { ...s, y: s.seat - seatOffset(o, s.h ?? 1.8, s.seed ?? 3) + 0.02 };
+      if (s.seat > 0.15 && s.legs !== false) {
+        // legs hanging from the seat edge to the floor, drawn as their own card just in front of the seat
+        const lh = s.seat + 0.02, pants = o.pants ?? "#3a3f52", boots = o.boots ?? "#2b2b33";
+        card({ key: "legs|" + pants + boots + Math.round(lh * 100), cw: 300, ch: 600, h: lh, x: s.x, y: (s.floor ?? 0), z: s.z + (s.legsZ ?? 0.24), shadow: false, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw,
+          draw: (g) => {
+            g.lineJoin = "round"; g.lineCap = "round";
+            for (const x of [100, 200]) {
+              g.strokeStyle = INK; g.lineWidth = 62; g.beginPath(); g.moveTo(x, 10); g.lineTo(x, 545); g.stroke();
+              g.strokeStyle = pants; g.lineWidth = 48; g.beginPath(); g.moveTo(x, 10); g.lineTo(x, 545); g.stroke();
+              g.fillStyle = boots; g.strokeStyle = INK; g.lineWidth = 7; g.beginPath(); g.ellipse(x + (x < 150 ? -10 : 10), 560, 42, 24, 0, 0, 7); g.fill(); g.stroke();
+            }
+          } });
+      }
+    }
+  }
   const k = ["P", s.outfit, s.pose, s.expr, q(s.blink ?? 0, 4), s.mode, s.held, s.glow ? 1 : 0, s.eyeGlow ? 1 : 0, s.hood ? 1 : 0, q(s.faceShadow ?? 0, 10), q(s.shake ?? 0, 3), q(s.tilt ?? 0, 100), q(s.headTilt ?? 0, 100), q(s.look ?? 0, 10), q(s.phase ?? 0, 20), s.seed].join("|");
   return card({ key: k, draw: (g) => drawPerson(g, o, s), h: s.h ?? 1.8, x: s.x, y: s.y ?? 0, z: s.z, flip: s.flip, tint: s.tint, lit: s.lit, yaw: s.yaw, rx: s.rx, rz: s.rz, shadow: s.shadow, opacity: s.opacity });
 };

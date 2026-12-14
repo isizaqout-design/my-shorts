@@ -52,6 +52,9 @@ Every still must pass ALL of these, or fix and re-render the stills:
 - The subject is obvious in under 1 second; faces/eyes/phone text are fully in frame and readable.
 - No camera inside walls/furniture, no giant cut-off blobs in the foreground, nobody cut in half by the frame edge unless it is a deliberate close-up.
 - Nothing floating or clipping (feet on floors, phones in hands or on surfaces, cards not inside furniture).
+- SITTING (owner complaint: "the cartoon was sitting under the chair"): every seated person MUST use `person({ mode: "sit", seat: SEAT.chair | SEAT.couch | SEAT.bed | <seat top y>, ... })`.
+  `seat` puts the hips exactly on the seat and adds legs hanging to the floor automatically. Never position a sitting card with a hand-guessed `y`.
+  For a new seat prop, measure its top surface height and pass that. Check every still with a seated person: hips ON the seat, legs in front of it, feet on the floor.
 - Lighting readable: night is blue but faces are visible; no all-black or blown-out frames.
 - Text on screens/UI is sharp, large (>= 40 px at 1080 wide) and never overlaps captions.
 - NO MIRRORED TEXT anywhere (doormats, signs, notes, screens, house numbers): planes seen from behind or flipped cards show text backwards — zoom into every still with text and read it. Fix by rotating the plane or flipping the texture.
