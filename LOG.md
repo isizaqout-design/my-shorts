@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-15 (two-bigfoots run): Windsor last 7 d again only old videos with 0-2 views, Metricool no rows — no signal; kept the rotation (funny twist is the only format not used in the last 3; first FAMOUS MYSTERIES video).
 - 2026-12-15 (air-pocket run): Metricool "videos published in range" (1-15 Dec) returned no rows again — no per-video stats; kept the rotation (crazy true story + survival, the only allowed combo).
 - 2026-12-14 (raid-gym run): Windsor youtube last 3 d listed only 2 old history videos with 1 view each — no signal on recent uploads; kept the rotation (creepy + gaming, the only format not used in the last 3).
 - 2026-12-14 (cheat-note run): Windsor youtube last 7 d again lists only old videos with 0-2 views — no signal on recent uploads; kept the rotation. The 11:21 UTC 'unplugged' claim never finished (no files) — treated as abandoned.
@@ -187,3 +188,5 @@
   - engine: people.js new `helmet` flag (diving helmet ring + face window + lamp), held prop `torch`, outfits cookVest/diverY/diverR/cookDiver/crewA-C; toon.js `noButtons` outfit flag; story.js has a piecewise remap from re-voiced phrase times onto the blocked shot frames.
   - final file: 38.0 s, -15.1 LUFS, no freezes/black frames, 19.5 MB.
   - TikTok/IG caption: A diver searching a sunken ship for bodies felt a hand grab his… 😨 True story. Could you last 60 hours? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 two-bigfoots "Our Trail Camera Caught Two Bigfoots… I'm the Only One They Pay" format: funny twist story | subject: famous mysteries (run 04:21 UTC)
+  - script gate: hook 9 (time + two Bigfoots + "I'm the only one they pay"), escalation 8 (fake #2 -> a third one behind us -> he is on the payroll), twist 9 (signed with his foot), clarity 9, visual 9; originality 9 (own score).
