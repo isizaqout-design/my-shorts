@@ -175,3 +175,4 @@
   - engine: people.js new `beard` outfit flag (crescent along the jaw, open around the mouth); hat "none" gives a bald head.
   - final file: 35.4 s, -14.9 LUFS, no freezes/black frames, 22.5 MB.
   - TikTok/IG caption: My game said 6 players were in my bedroom at 2:26 AM… then I saw the gym photo 😨 #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 air-pocket "A Diver Searching for Bodies Felt a Hand Grab Him 😨" format: crazy true story | subject: survival (run 00:21 UTC)
