@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-15 (cash-hand run): Windsor last 14 d again only old videos with 0-7 views — no signal on recent uploads; kept the rotation (creepy is the only format not used in the last 3; money last used 6 videos ago).
 - 2026-12-15 (chicken-goal run): Windsor last 7 d still only old videos with 0-2 views — no signal; kept the rotation (what would you do? was the only format not used in the last 3; football last used 7 videos ago).
 - 2026-12-15 NOTE: pickles-cup was NOT published by Metricool — post 467513558 is in status ERROR ("You have reached your Metricool account limit"). Ready to upload manually: https://static.metricool.com/planner/202612/8837559-file-4205344903819106994.mp4 (title, description and caption are in its entry / the Metricool post). scale-guest IS live: https://youtube.com/shorts/bnUkPhpQoV0
 - 2026-12-15 (two-bigfoots run): Windsor last 7 d again only old videos with 0-2 views, Metricool no rows — no signal; kept the rotation (funny twist is the only format not used in the last 3; first FAMOUS MYSTERIES video).
@@ -212,3 +213,4 @@
   - engine: NEW web/mascots.js — mascot({who: "hen"|"fox", expr, pose (or [left, right]), legs: stand|run|kick|walk, held: "carton", noTail, rz...}), keeperDown(), mkPen() round-tube limbs; people.js held prop `redcard`; story.js has a reusable stadium (crowdTex strips, dynTex big screen, pitch, net), trail()/burst()/tag() overlays and per-phrase captions (ONE) so an old caption never hangs over a cut.
   - final file: 35.3 s, -14.7 LUFS, no freezes/black frames, 47 MB (CRF 18).
   - TikTok/IG caption: You're the team chicken and the ball is rolling into an empty net… 😳 Kick it or trust the fox? Comment A or B #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 cash-hand "A Hand Came Out of the Cash Machine… With a Note 😨" format: creepy story | subject: money (run 12:21 UTC)
