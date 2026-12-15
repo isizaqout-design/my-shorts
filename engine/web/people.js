@@ -105,6 +105,7 @@ const POSES = {
   boxOut: { L: [[-0.42, 0.9], [-0.2, 0.78]], R: [[0.42, 0.9], [0.2, 0.78]], hold: [0, 0.74] },
   pocket: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.55, 0.9], [0.38, 1.42]], hold: [0.38, 1.4], holdSide: 1 },
   armOut: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.62, 0.6], [0.95, 0.42]], hold: [0.98, 0.38], holdSide: 1 },
+  carry: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.62, 0.55], [0.5, 0.5]], hold: [0.5, 0.78], holdSide: 1 },
   wave: { L: [[-0.62, 0.3], [-0.8, -0.38]], R: [[0.62, 0.3], [0.8, -0.38]] },
   wave2: { L: [[-0.55, 0.2], [-0.48, -0.5]], R: [[0.55, 0.2], [0.48, -0.5]] },
   ear: { L: [[-0.45, 0.95], [-0.5, 1.3]], R: [[0.58, 0.42], [0.44, -0.02]], hold: [0.44, -0.04], holdSide: 1 },
@@ -247,6 +248,23 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.ell(x - 16 * u, y - 32 * u, 7 * u, 6 * u, "#e5322d", 1.4 * u); // red apple poking out
     p.poly([R(4, -58), R(20, -58), R(20, -40), R(4, -40)], "#2f7de1", 1.6 * u); // book
     p.stroke([R(-20, 6), R(20, 6)], 2 * u, "#8a5a2a");
+  } else if (kind === "duffel" || kind === "duffelOpen") {
+    // bulging money bag hugged under one arm, a banknote corner sticking out of the zip
+    const R = (a, b) => [x + a * u, y + b * u];
+    if (kind === "duffelOpen") for (const [a, b] of [[-14, 0], [8, -6]]) { p.poly([R(a - 8, -28 + b), R(a + 14, -34 + b), R(a + 18, -8), R(a - 4, -6)], "#7fce8a", 1.8 * u); p.ell(x + (a + 5) * u, y + (b - 20) * u, 4 * u, 4 * u, "#3f8f52", 0); }
+    if (kind === "duffelOpen") { // a green cap stuffed in beside the cash (he is the green cap's partner)
+      const c = []; for (let i = 0; i <= 12; i++) { const a = Math.PI + (i / 12) * Math.PI; c.push([x + 27 * u + Math.cos(a) * 17 * u, y - 9 * u + Math.sin(a) * 17 * u]); }
+      p.poly(c, "#22b04a", 2.2 * u); p.poly([R(24, -13), R(50, -16), R(52, -10), R(24, -7)], "#1a1420", 1.4 * u);
+    }
+    p.ell(x, y + 10 * u, 44 * u, 26 * u, "#3a4a6a", 3 * u);
+    p.stroke([R(-30, -8), R(30, -8)], 2 * u, "#c0c6cf");
+    p.arc(x, y - 6 * u, 18 * u, 16 * u, 180, 360, 3 * u);
+    p.ell(x, y - 22 * u, 6 * u, 6 * u, INK, 0);
+  } else if (kind === "toolbox") {
+    const R = (a, b) => [x + a * u, y + b * u];
+    p.arc(x, y + 4 * u, 14 * u, 10 * u, 180, 360, 3.4 * u);
+    p.poly([R(-34, 6), R(34, 6), R(34, 36), R(-34, 36)], "#e5322d", 2.8 * u); p.stroke([R(-34, 17), R(34, 17)], 2 * u);
+    p.poly([R(-6, 12), R(6, 12), R(6, 22), R(-6, 22)], "#f2c14e", 1.6 * u);
   } else if (kind === "torch") {
     p.poly([[x - 7 * u, y - 4 * u], [x + 7 * u, y - 4 * u], [x + 7 * u, y + 30 * u], [x - 7 * u, y + 30 * u]], "#f2c14e", 2 * u);
     p.poly([[x - 11 * u, y - 16 * u], [x + 11 * u, y - 16 * u], [x + 7 * u, y - 4 * u], [x - 7 * u, y - 4 * u]], "#2b2b33", 2 * u);
@@ -293,6 +311,24 @@ export const drawPerson = (g, o, s) => {
     p.rot = F.rot; const u = F.W / 100, cx = F.cx, top = F.cy + 118 * u, bot = F.cy + (s.mode === "sit" ? 200 : 290) * u;
     p.poly([[cx - 34 * u, top], [cx + 34 * u, top], [cx + 40 * u, bot], [cx - 40 * u, bot]], o.apron, 3 * u);
     p.poly([[cx - 16 * u, top + 30 * u], [cx + 16 * u, top + 30 * u], [cx + 16 * u, top + 52 * u], [cx - 16 * u, top + 52 * u]], mix(o.apron, "#000000", 0.25), 2 * u);
+  }
+  if (o.hivis && F) {
+    // reflective work-vest stripes: two verticals + one belt stripe over the torso
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy;
+    for (const sd of [-1, 1]) p.poly([[cx + sd * 15 * u, cy + 60 * u], [cx + sd * 24 * u, cy + 62 * u], [cx + sd * 26 * u, cy + 122 * u], [cx + sd * 16 * u, cy + 122 * u]], o.hivis, 1.6 * u);
+    p.poly([[cx - 35 * u, cy + 100 * u], [cx + 35 * u, cy + 100 * u], [cx + 36 * u, cy + 111 * u], [cx - 36 * u, cy + 111 * u]], o.hivis, 1.6 * u);
+  }
+  if (o.kerchief && F) {
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, ny = F.cy + 56 * u;
+    p.poly([[cx - 24 * u, ny - 5 * u], [cx, ny + 4 * u], [cx + 24 * u, ny - 5 * u], [cx + 20 * u, ny + 9 * u], [cx + 3 * u, ny + 16 * u], [cx + 12 * u, ny + 30 * u], [cx, ny + 24 * u], [cx - 12 * u, ny + 30 * u], [cx - 3 * u, ny + 16 * u], [cx - 20 * u, ny + 9 * u]], o.kerchief, 2.4 * u);
+  }
+  if (o.toque && F) {
+    // tall puffy chef hat sitting on the hair line
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy, w = "#fffdf6";
+    const pf = []; for (let i = 0; i <= 40; i++) { const a = Math.PI + (i / 40) * Math.PI; const r = 1 + 0.07 * Math.abs(Math.sin(a * 3.5)); pf.push([cx + Math.cos(a) * 52 * u * r, cy - 66 * u + Math.sin(a) * 42 * u * r]); }
+    p.poly([...pf, [cx + 42 * u, cy - 50 * u], [cx - 42 * u, cy - 50 * u]], w, 3.4 * u);
+    for (const k of [-0.5, 0, 0.5]) p.stroke([[cx + k * 46 * u, cy - 54 * u], [cx + k * 56 * u, cy - 80 * u]], 1.8 * u, "#cfc6bb");
+    p.poly([[cx - 42 * u, cy - 54 * u], [cx + 42 * u, cy - 54 * u], [cx + 44 * u, cy - 30 * u], [cx, cy - 25 * u], [cx - 44 * u, cy - 30 * u]], w, 3 * u);
   }
   if (o.halfCut && F) {
     // fresh fade on the screen-left half of the head: stubble skin over the hair, ragged edge down the middle

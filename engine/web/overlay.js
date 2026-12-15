@@ -25,7 +25,7 @@ const chunks = (PH) => {
   }
   chunkCache.set(PH, out); return out;
 };
-export const captionsAt = (PH, t) => { const c = chunks(PH).find((c) => t >= c.a - 0.03 && t < c.b); return c ? { ...c, t } : null; };
+export const captionsAt = (PH, t) => { const c = chunks(PH).filter((c) => t >= c.a - 0.03 && t < c.b).pop(); /* newest chunk wins, so an old caption never covers the next line */ return c ? { ...c, t } : null; };
 export const drawCaption = (g, c, y) => {
   const text = c.words.map((w) => w.w.replace(/"/g, "").toUpperCase());
   const age = c.t - c.a, pop = age < 0.12 ? 0.85 + 0.15 * (age / 0.12) : 1;
