@@ -1128,7 +1128,8 @@ export const bodyFront = (p, o, opts)=>{
     const legCol = mix(o.pants, INK, 0.55), armCol = mix(o.jacket, INK, 0.5), footCol = o.boots;
     const legW = 5.8 * u, footW = 7.5 * u;
     p.rot = null;
-    if (mode === "sit") {
+    if (mode === "sit" && opts.noLegs) { /* legs are drawn by people.js as their own card */
+    } else if (mode === "sit") {
         for (const side of [
             -1,
             1

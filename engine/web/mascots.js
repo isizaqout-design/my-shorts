@@ -8,10 +8,10 @@ const FACE = {
   hen: { jacket: "#fbf7ee", pants: "#fbf7ee", boots: "#f2a03a", hat: "none", skin: "#d99a66", noButtons: true },
   fox: { jacket: "#e8742a", pants: "#e8742a", boots: "#3a2a22", hat: "none", skin: "#f3cdb0", noButtons: true, moustache: "#2a1a14" },
 };
-const bez = (a, b, c, n = 14) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]]); } return o; };
-const limb = (a, b, c, w0, w1) => { const m = bez(a, b, c), L = [], R = []; m.forEach((p, i) => { const q0 = m[Math.max(0, i - 1)], q1 = m[Math.min(m.length - 1, i + 1)], dx = q1[0] - q0[0], dy = q1[1] - q0[1], d = Math.hypot(dx, dy) || 1, w = (w0 + (w1 - w0) * (i / (m.length - 1))) / 2; L.push([p[0] - (dy / d) * w, p[1] + (dx / d) * w]); R.push([p[0] + (dy / d) * w, p[1] - (dx / d) * w]); }); const out = [...L, ...R.reverse()]; out.spec = { m, w0, w1 }; return out; };
+export const bez = (a, b, c, n = 14) => { const o = []; for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; o.push([u * u * a[0] + 2 * u * t * b[0] + t * t * c[0], u * u * a[1] + 2 * u * t * b[1] + t * t * c[1]]); } return o; };
+export const limb = (a, b, c, w0, w1) => { const m = bez(a, b, c), L = [], R = []; m.forEach((p, i) => { const q0 = m[Math.max(0, i - 1)], q1 = m[Math.min(m.length - 1, i + 1)], dx = q1[0] - q0[0], dy = q1[1] - q0[1], d = Math.hypot(dx, dy) || 1, w = (w0 + (w1 - w0) * (i / (m.length - 1))) / 2; L.push([p[0] - (dy / d) * w, p[1] + (dx / d) * w]); R.push([p[0] + (dy / d) * w, p[1] - (dx / d) * w]); }); const out = [...L, ...R.reverse()]; out.spec = { m, w0, w1 }; return out; };
 /** pen whose limbs are drawn as round tubes (no spurs at tight elbows) */
-const mkPen = (g) => { const p = new Pen(g), poly = p.poly.bind(p); p.poly = (pts, col, ol) => { if (!pts.spec || !col) return poly(pts, col, ol); const { m, w0, w1 } = pts.spec, o = ol ?? 11; for (const [add, c] of [[o / 2, INK], [-o / 2, col]]) { g.fillStyle = c; for (let i = 0; i < m.length - 1; i++) for (let k = 0; k <= 6; k++) { const u = k / 6, x = m[i][0] + (m[i + 1][0] - m[i][0]) * u, y = m[i][1] + (m[i + 1][1] - m[i][1]) * u, w = (w0 + (w1 - w0) * ((i + u) / (m.length - 1))) / 2 + add; g.beginPath(); g.arc(x, y, w, 0, TAU); g.fill(); } } }; return p; };
+export const mkPen = (g) => { const p = new Pen(g), poly = p.poly.bind(p); p.poly = (pts, col, ol) => { if (!pts.spec || !col) return poly(pts, col, ol); const { m, w0, w1 } = pts.spec, o = ol ?? 11; for (const [add, c] of [[o / 2, INK], [-o / 2, col]]) { g.fillStyle = c; for (let i = 0; i < m.length - 1; i++) for (let k = 0; k <= 6; k++) { const u = k / 6, x = m[i][0] + (m[i + 1][0] - m[i][0]) * u, y = m[i][1] + (m[i + 1][1] - m[i][1]) * u, w = (w0 + (w1 - w0) * ((i + u) / (m.length - 1))) / 2 + add; g.beginPath(); g.arc(x, y, w, 0, TAU); g.fill(); } } }; return p; };
 /** pear outline from [y, halfWidth] rows, smoothed, with optional scallops (feathers) */
 const pear = (rows, sc = 0, n = 46) => {
   const at = (y) => { for (let i = 0; i < rows.length - 1; i++) { const [y0, w0] = rows[i], [y1, w1] = rows[i + 1]; if (y <= y1) { const t = (y - y0) / (y1 - y0), s = t * t * (3 - 2 * t); return w0 + (w1 - w0) * s; } } return rows[rows.length - 1][1]; };
@@ -19,7 +19,7 @@ const pear = (rows, sc = 0, n = 46) => {
   for (let i = 0; i <= n; i++) { const a = (i / n) * Math.PI, y = (y0 + y1) / 2 - Math.cos(a) * (y1 - y0) / 2, w = at(y) * Math.min(1, Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(Math.cos(a)), 9)))) + (sc && i > n * 0.42 && i < n - 1 ? Math.abs(Math.sin(i * 1.05)) * sc : 0); R.push([400 + w, y]); L.push([400 - w, y]); }
   return [...R, ...L.reverse()];
 };
-const shade = (p, pts, dark = 0.2) => { const g = p.g; g.save(); p.path(pts, true); g.clip(); const gr = g.createLinearGradient(170, 100, 640, 860); gr.addColorStop(0, "rgba(255,255,255,.22)"); gr.addColorStop(0.5, "rgba(0,0,0,0)"); gr.addColorStop(1, `rgba(40,10,60,${dark})`); g.fillStyle = gr; g.fillRect(0, 0, 800, 1000); g.restore(); };
+export const shade = (p, pts, dark = 0.2) => { const g = p.g; g.save(); p.path(pts, true); g.clip(); const gr = g.createLinearGradient(170, 100, 640, 860); gr.addColorStop(0, "rgba(255,255,255,.22)"); gr.addColorStop(0.5, "rgba(0,0,0,0)"); gr.addColorStop(1, `rgba(40,10,60,${dark})`); g.fillStyle = gr; g.fillRect(0, 0, 800, 1000); g.restore(); };
 const faceCv = new Map();
 const faceImg = (who, s) => {
   const k = [who, s.expr, Math.round((s.blink ?? 0) * 4), Math.round((s.look ?? 0) * 4)].join("|");
