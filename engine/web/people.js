@@ -157,6 +157,8 @@ const drawHeld = (p, kind, x, y, u, glow) => {
   } else if (kind === "card") {
     p.poly([[x - 14 * u, y - 9 * u], [x + 14 * u, y - 9 * u], [x + 14 * u, y + 9 * u], [x - 14 * u, y + 9 * u]], "#2f7de1", 1.8 * u);
     p.poly([[x - 14 * u, y - 3 * u], [x + 14 * u, y - 3 * u], [x + 14 * u, y + 1 * u], [x - 14 * u, y + 1 * u]], "#ffffff", 0);
+  } else if (kind === "redcard") {
+    p.poly([[x - 17 * u, y - 46 * u], [x + 17 * u, y - 46 * u], [x + 17 * u, y + 2 * u], [x - 17 * u, y + 2 * u]], "#ff2a1f", 2.6 * u);
   } else if (kind === "pager") {
     p.poly([[x - 16 * u, y - 16 * u], [x + 16 * u, y - 16 * u], [x + 16 * u, y + 16 * u], [x - 16 * u, y + 16 * u]], "#1d1d24", 2.2 * u);
     for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4; p.ell(x + Math.cos(a) * 11 * u, y + Math.sin(a) * 11 * u, 2.6 * u, 2.6 * u, glow ? "#ff3b30" : "#6a2a2a", 0); }

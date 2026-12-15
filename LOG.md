@@ -1,6 +1,8 @@
 # Shorts log
 
 ## Findings
+- 2026-12-15 (chicken-goal run): Windsor last 7 d still only old videos with 0-2 views — no signal; kept the rotation (what would you do? was the only format not used in the last 3; football last used 7 videos ago).
+- 2026-12-15 NOTE: pickles-cup was NOT published by Metricool — post 467513558 is in status ERROR ("You have reached your Metricool account limit"). Ready to upload manually: https://static.metricool.com/planner/202612/8837559-file-4205344903819106994.mp4 (title, description and caption are in its entry / the Metricool post). scale-guest IS live: https://youtube.com/shorts/bnUkPhpQoV0
 - 2026-12-15 (two-bigfoots run): Windsor last 7 d again only old videos with 0-2 views, Metricool no rows — no signal; kept the rotation (funny twist is the only format not used in the last 3; first FAMOUS MYSTERIES video).
 - 2026-12-15 (air-pocket run): Metricool "videos published in range" (1-15 Dec) returned no rows again — no per-video stats; kept the rotation (crazy true story + survival, the only allowed combo).
 - 2026-12-14 (raid-gym run): Windsor youtube last 3 d listed only 2 old history videos with 1 view each — no signal on recent uploads; kept the rotation (creepy + gaming, the only format not used in the last 3).
@@ -199,4 +201,14 @@
   - engine: NEW web/creatures.js — squatch({who: "me"|"gary"|"real", head: "mask"|"human", mode: stand|stride|run|sit, pose, expr, held, badge, glow...}), maskCard(); voiceover.py takes optional line/sentence gaps (args 5 and 6; used .2 .13); story.js has a reusable forest() builder, trail-cam UI, projected detection boxes (box/proj), glowing eyes.
   - final file: 37.3 s, -14.8 LUFS, no freezes/black frames, 46.8 MB (CRF 20).
   - TikTok/IG caption: Our trail cam caught 2 Bigfoots… but my town only pays ONE 😳 Did you spot him in the first second? #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-15 chicken-goal "You're the Team Chicken… Only You Can Stop This Goal" format: 3 what would you do? | subject: football (run 08:21 UTC)
+- DONE 2026-12-15 chicken-goal "You're the Team Chicken… Only YOU Can Stop This Goal 😳 #shorts #viral" https://youtube.com/shorts/bO9c2mOWbGE — published Public via Metricool (post 469139238, scheduled 12:45 Indian/Mayotte). PASSED the independent review in round 3. format: what would you do? | subject: football
+  - premise: last minute of the cup final, 0-0, your keeper is face down in the mud and the ball rolls towards the empty net; you are the team's chicken mascot, one step away, and mascots can't touch the ball. Let it in = club shuts down, 40 jobs gone (yours too); kick it = club saved but you're a cheat, banned for life; then the rival mascot, a giant fox, sprints in to push it over the line — if he touches it the goal doesn't count (real rule: IFAB/FA Law 3, interference by the attacking team), but if he trips you lose everything. A: kick it yourself, B: trust the fox. Loops on the rolling ball. 35.3 s, 25 shots, Voice 2.
+  - narrator ("you"): big white chicken suit, red comb, red/white striped scarf, tan face in the beak opening. Fox: orange suit, navy shirt with orange stripe, moustached face. Keeper: lime jersey no. 1.
+  - sets: floodlit rainy stadium (goal + net, mud patches, bobbing painted crowd, big screen, invented ad boards), grey-morning brick club gate "HENS F.C." with a CLOSED FOREVER sign.
+  - script gate: hook 9, escalation 9, twist 9, clarity 8, visual 9; originality 9.
+  - review (round 1 -> 2 -> 3): originality 9->9->9, hook 8->8->9, first 2 s 8->8->9, story 8->8->9, visuals 8->8->8.5, readability 8->8->8.5, polish 7->7->8.
+  - review: after round 3 fixed: fox lies in a mud lip, captions all at y 1645 (clear of the Shorts title), no elbow spurs, loop ball position matches. unfixed (minor): wing tip near the frame edge at f40-47; "A:" / "B:" are one-letter caption chunks; per-shot ad-board text is cropped.
+  - lesson: "what would you do?" scores best when a THIRD option / hidden rule lands mid-way and flips the choice; mascot suits with a face in the opening give big silhouettes + readable emotion; keep teammates away from the ball (reviewer: "why doesn't HE clear it?"); the ball must travel fast with streaks + grass spray in the first 1.5 s; no captions below y 1650.
+  - engine: NEW web/mascots.js — mascot({who: "hen"|"fox", expr, pose (or [left, right]), legs: stand|run|kick|walk, held: "carton", noTail, rz...}), keeperDown(), mkPen() round-tube limbs; people.js held prop `redcard`; story.js has a reusable stadium (crowdTex strips, dynTex big screen, pitch, net), trail()/burst()/tag() overlays and per-phrase captions (ONE) so an old caption never hangs over a cut.
+  - final file: 35.3 s, -14.7 LUFS, no freezes/black frames, 47 MB (CRF 18).
+  - TikTok/IG caption: You're the team chicken and the ball is rolling into an empty net… 😳 Kick it or trust the fox? Comment A or B #viral #fyp #foryou #trending
