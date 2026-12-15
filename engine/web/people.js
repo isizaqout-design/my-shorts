@@ -318,6 +318,13 @@ export const drawPerson = (g, o, s) => {
     for (const sd of [-1, 1]) p.poly([[cx + sd * 15 * u, cy + 60 * u], [cx + sd * 24 * u, cy + 62 * u], [cx + sd * 26 * u, cy + 122 * u], [cx + sd * 16 * u, cy + 122 * u]], o.hivis, 1.6 * u);
     p.poly([[cx - 35 * u, cy + 100 * u], [cx + 35 * u, cy + 100 * u], [cx + 36 * u, cy + 111 * u], [cx - 36 * u, cy + 111 * u]], o.hivis, 1.6 * u);
   }
+  if (o.headset && F) {
+    // headphones: band over the hair, ear cups, optional mic arm (o.mic)
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy, band = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (1 + i / 24); band.push([cx + Math.cos(a) * 55 * u, cy - 4 * u + Math.sin(a) * 58 * u]); }
+    p.stroke(band, 13 * u); p.stroke(band, 7 * u, o.headset);
+    for (const sd of [-1, 1]) p.ell(cx + sd * 53 * u, cy + 3 * u, 9 * u, 15 * u, o.headset, 3.2 * u);
+    if (o.mic) { p.stroke([[cx - 53 * u, cy + 14 * u], [cx - 44 * u, cy + 36 * u], [cx - 24 * u, cy + 38 * u]], 4 * u); p.ell(cx - 22 * u, cy + 38 * u, 6 * u, 5 * u, INK, 0); }
+  }
   if (o.kerchief && F) {
     p.rot = F.rot; const u = F.W / 100, cx = F.cx, ny = F.cy + 56 * u;
     p.poly([[cx - 24 * u, ny - 5 * u], [cx, ny + 4 * u], [cx + 24 * u, ny - 5 * u], [cx + 20 * u, ny + 9 * u], [cx + 3 * u, ny + 16 * u], [cx + 12 * u, ny + 30 * u], [cx, ny + 24 * u], [cx - 12 * u, ny + 30 * u], [cx - 3 * u, ny + 16 * u], [cx - 20 * u, ny + 9 * u]], o.kerchief, 2.4 * u);

@@ -45,7 +45,7 @@ export const drawCaption = (g, c, y) => {
 };
 const rr = (g, x, y, w, h, r) => { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); };
 /** white pill: blue thumbs-up, red SUBSCRIBE -> grey SUBSCRIBED (click at tc), bell; t = frames since start */
-export const subscribeBar = (g, t, tc, y) => {
+export const subscribeBar = (g, t, tc, y, cursor = true) => {
   const inK = ease(t / 9), s = 0.6 + 0.4 * inK;
   g.save(); g.globalAlpha = Math.min(1, t / 5); g.translate(540, y); g.scale(s, s);
   g.shadowColor = "rgba(0,0,0,.35)"; g.shadowBlur = 24; g.shadowOffsetY = 8;
@@ -73,7 +73,7 @@ export const subscribeBar = (g, t, tc, y) => {
   g.restore();
   // cursor hand
   const cx0 = 520, cy0 = 260, cx1 = 60, cy1 = 30, m = ease((t - (tc - 18)) / 14);
-  if (t >= tc - 18 && t < tc + 16) {
+  if (cursor && t >= tc - 18 && t < tc + 16) {
     const x = cx0 + (cx1 - cx0) * m, yy = cy0 + (cy1 - cy0) * m, pr = t >= tc - 2 && t < tc + 3 ? 0.9 : 1;
     g.save(); g.translate(x, yy); g.scale(pr, pr); g.fillStyle = "#ffffff"; g.strokeStyle = "#111"; g.lineWidth = 6;
     g.beginPath(); g.moveTo(0, 0); g.lineTo(0, 70); g.lineTo(16, 56); g.lineTo(28, 84); g.lineTo(40, 78); g.lineTo(28, 52); g.lineTo(48, 50); g.closePath(); g.fill(); g.stroke();
