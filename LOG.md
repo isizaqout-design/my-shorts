@@ -199,3 +199,4 @@
   - engine: NEW web/creatures.js — squatch({who: "me"|"gary"|"real", head: "mask"|"human", mode: stand|stride|run|sit, pose, expr, held, badge, glow...}), maskCard(); voiceover.py takes optional line/sentence gaps (args 5 and 6; used .2 .13); story.js has a reusable forest() builder, trail-cam UI, projected detection boxes (box/proj), glowing eyes.
   - final file: 37.3 s, -14.8 LUFS, no freezes/black frames, 46.8 MB (CRF 20).
   - TikTok/IG caption: Our trail cam caught 2 Bigfoots… but my town only pays ONE 😳 Did you spot him in the first second? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 chicken-goal "You're the Team Chicken… Only You Can Stop This Goal" format: 3 what would you do? | subject: football (run 08:21 UTC)
