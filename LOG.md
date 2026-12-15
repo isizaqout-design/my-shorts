@@ -224,3 +224,4 @@
   - engine: overlay.js captions now always show the newest chunk (old captions no longer hang over the next line); people.js flags toque / kerchief / hivis, held duffel / duffelOpen / toolbox, pose carry; story.js has a reusable drawHand() (open / fist / note / point), noteUI(), shakeArt(), and panel() = flat ink-framed panels. Thin boxes (< 0.03 m proud) leave dashed ink specks: use panel(). Colours drawn in the overlay come out darker than on cards: use OVL / C_() to match them.
   - final file: 35.9 s, -14.7 LUFS, no freezes/black frames, 21.4 MB (CRF 18).
   - TikTok/IG caption: At midnight a hand came out of the ATM with a note… 😨 Did you spot the clue before I did? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 fish-card "His Pet Fish Spent His Real Money… by Playing a Video Game" format: 1 crazy true story | subject: gaming (run 16:21 UTC)
