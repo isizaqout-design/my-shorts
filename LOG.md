@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-15 (bone-exam run): Windsor NOW reports recent uploads (10-15 Dec): best average view = robot vacuum 87% (1,182 views), secret vacuum room re-upload 78% (1,187), subway gate 78% (1,098), text from my own number 77% (1,171), wi-fi warning 77% (997), smart scale 73% (674); doorbell 66% (1,308, most views, 4 subs), claw keys 66%, restaurant pager 65% (1,296 views, 34 likes = most liked, the first comic twist), escape room 58% (334, weakest: UI-screen cold open). Lesson: an everyday object doing something it can't do holds viewers best; funny twist gets the most likes. Nothing yet for the 14-15 Dec afternoon videos. Shares are 0 everywhere: end on a 'send this to...' friend joke.
 - 2026-12-15 (fish-card run): Windsor last 7 d still only old videos with 0-2 views — no signal on recent uploads; kept the rotation (true story was the only format not used in the last 3; gaming last used 6 videos ago).
 - 2026-12-15 (cash-hand run): Windsor last 14 d again only old videos with 0-7 views — no signal on recent uploads; kept the rotation (creepy is the only format not used in the last 3; money last used 6 videos ago).
 - 2026-12-15 (chicken-goal run): Windsor last 7 d still only old videos with 0-2 views — no signal; kept the rotation (what would you do? was the only format not used in the last 3; football last used 7 videos ago).
@@ -236,3 +237,5 @@
   - engine: NEW web/fish.js — fish({who: boss|plum|lime|pearl, view: side|front, expr, held: "card", wear: "specs"|"shades", rz...}), drawFish(), creditCard(); people.js `headset` + `mic` outfit flags; overlay.js subscribeBar 5th arg false = no cursor hand (here a fish bumps the button); story.js has TV screens (shop, terms, card, username keyboard), ovFish() = fish on the overlay with matching colours.
   - final file: 36.0 s, -14.9 LUFS, no freezes/black frames, 39.8 MB (CRF 17).
   - TikTok/IG caption: His pet fish used his credit card… LIVE on stream 😳 True story. Would you believe him? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-15 bone-exam "A Skeleton Took My Math Exam… and Got 94%" format: 2 funny twist story | subject: school (run 20:21 UTC)
+  - script gate: hook 9 (impossible picture in under 3 s), escalation 9 (94% -> student of the month -> president -> replaces me at home), twist 9 (I am now the science skeleton), clarity 9, visual 9; originality 9.
