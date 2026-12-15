@@ -76,6 +76,13 @@ export const OUTFITS = {
   guestD: { jacket: "#24283a", pants: "#24283a", boots: "#141418", hat: "hair", hair: "#c9c2b8", skin: "#e0b48f", moustache: "#c9c2b8", build: "stout" },
   robber: { jacket: "#34405a", pants: "#24242c", boots: "#111116", hat: "cap", cap: "#1d1d24", skin: "#6a6a78" },
   nowMan: { jacket: "#2f9e6a", pants: "#2c2c38", boots: "#e9e4d8", hat: "hair", hair: "#e6e0d6", skin: "#a8704a" },
+  cookVest: { jacket: "#6a3e24", pants: "#3a6ab0", boots: "#5a3420", hat: "hair", hair: "#141012", skin: "#6a3e24", noButtons: true },
+  diverY: { jacket: "#1d1d24", pants: "#24242c", boots: "#f2c14e", hat: "hair", hair: "#3a2a22", skin: "#e8c4a0", helmet: "#f2c14e", moustache: "#5a4030" },
+  diverR: { jacket: "#1d1d24", pants: "#24242c", boots: "#e5322d", hat: "hair", hair: "#141012", skin: "#c99067", helmet: "#e5322d" },
+  cookDiver: { jacket: "#1d1d24", pants: "#24242c", boots: "#3fa3c9", hat: "hair", hair: "#141012", skin: "#6a3e24", helmet: "#3fa3c9" },
+  crewA: { jacket: "#e8643a", pants: "#e8643a", boots: "#2b2b33", hat: "cap", cap: "#fbf7ee", skin: "#8a5a3c", build: "stout" },
+  crewB: { jacket: "#e8643a", pants: "#e8643a", boots: "#2b2b33", hat: "cap", cap: "#f2c14e", skin: "#e0b48f", moustache: "#6b4a30" },
+  crewC: { jacket: "#2f5a8a", pants: "#2f5a8a", boots: "#2b2b33", hat: "cap", cap: "#fbf7ee", skin: "#5a3420" },
   worker: { jacket: "#e8643a", pants: "#34435e", boots: "#4a3020", hat: "cap", cap: "#f2c14e", skin: "#ecd0b6", build: "stout" },
 };
 
@@ -238,6 +245,10 @@ const drawHeld = (p, kind, x, y, u, glow) => {
     p.ell(x - 16 * u, y - 32 * u, 7 * u, 6 * u, "#e5322d", 1.4 * u); // red apple poking out
     p.poly([R(4, -58), R(20, -58), R(20, -40), R(4, -40)], "#2f7de1", 1.6 * u); // book
     p.stroke([R(-20, 6), R(20, 6)], 2 * u, "#8a5a2a");
+  } else if (kind === "torch") {
+    p.poly([[x - 7 * u, y - 4 * u], [x + 7 * u, y - 4 * u], [x + 7 * u, y + 30 * u], [x - 7 * u, y + 30 * u]], "#f2c14e", 2 * u);
+    p.poly([[x - 11 * u, y - 16 * u], [x + 11 * u, y - 16 * u], [x + 7 * u, y - 4 * u], [x - 7 * u, y - 4 * u]], "#2b2b33", 2 * u);
+    p.ell(x, y - 16 * u, 10 * u, 4 * u, glow ? "#fffbe0" : "#cfd6dc", 1.4 * u);
   } else if (kind === "mug") {
     p.poly([[x - 9 * u, y - 10 * u], [x + 9 * u, y - 10 * u], [x + 9 * u, y + 11 * u], [x - 9 * u, y + 11 * u]], "#e45b4b", 2 * u);
     p.ell(x + 12 * u, y, 5 * u, 6 * u, null, 2 * u);
@@ -312,6 +323,21 @@ export const drawPerson = (g, o, s) => {
     p.rot = F.rot; const u = F.W / 100, fx = F.cx + 7 * u * (s.facing ?? 0), g2 = p.g;
     for (const sd of [-1, 1]) { g2.save(); g2.globalAlpha = 0.22; p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, "#cfe9ff", 0); g2.restore(); p.ell(fx + sd * 14 * u, F.cy, 12 * u, 10 * u, null, 3.2 * u); }
     p.stroke([[fx - 3 * u, F.cy - 2 * u], [fx + 3 * u, F.cy - 2 * u]], 3 * u);
+  }
+  if (o.helmet && F) {
+    // commercial diving helmet: shell ring around the face, tinted face window, lamp on top, side valve
+    p.rot = F.rot; const u = F.W / 100, cx = F.cx, cy = F.cy - 6 * u, g2 = p.g;
+    const outer = [], inner = [];
+    for (let i = 0; i <= 48; i++) { const a = (i / 48) * Math.PI * 2; outer.push([cx + Math.cos(a) * 76 * u, cy + Math.sin(a) * 84 * u]); inner.push([cx + Math.cos(a) * 46 * u, cy + 10 * u + Math.sin(a) * 52 * u]); }
+    g2.save(); g2.globalAlpha = 0.28; p.poly(inner.slice(0, 48), "#9fd8ff", 0); g2.restore();
+    g2.beginPath(); [outer, inner.slice().reverse()].forEach((ring) => ring.forEach(([x, y], i) => { const [X, Y] = p.P(x, y); i ? g2.lineTo(X, Y) : g2.moveTo(X, Y); }));
+    g2.fillStyle = o.helmet; g2.fill("evenodd"); g2.lineWidth = 4 * u; g2.strokeStyle = INK; g2.stroke();
+    p.ell(cx, cy + 10 * u, 46 * u, 52 * u, null, 5 * u);
+    g2.save(); g2.globalAlpha = 0.5; p.poly([[cx - 30 * u, cy - 26 * u], [cx - 14 * u, cy - 34 * u], [cx - 22 * u, cy - 6 * u]], "#ffffff", 0); g2.restore();
+    p.poly([[cx - 20 * u, cy - 96 * u], [cx + 20 * u, cy - 96 * u], [cx + 16 * u, cy - 80 * u], [cx - 16 * u, cy - 80 * u]], "#2b2b33", 2.4 * u);
+    p.ell(cx, cy - 96 * u, 16 * u, 7 * u, s.glow === false ? "#cfd6dc" : "#fffbe0", 2 * u);
+    p.ell(cx + 78 * u, cy + 30 * u, 12 * u, 16 * u, "#c0c6cf", 2.4 * u);
+    p.poly([[cx - 40 * u, cy + 70 * u], [cx + 40 * u, cy + 70 * u], [cx + 48 * u, cy + 94 * u], [cx - 48 * u, cy + 94 * u]], "#c0c6cf", 2.6 * u);
   }
   if (s.partyHat && F) {
     p.rot = F.rot; const u = F.W / 100, hx = F.cx + 6 * u, hy = F.cy - 44 * u, g2 = p.g;

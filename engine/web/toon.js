@@ -1515,7 +1515,7 @@ export const bodyFront = (p, o, opts)=>{
                     torsoBot - 0.32 * HH
                 ]
             ], o.sash, 0.13 * HH, 1.8 * u);
-            for(let i = 0; i < 4; i++){
+            for(let i = 0; i < (o.noButtons ? 0 : 4); i++){
                 const y = chin + 0.12 * HH + i * 0.2 * HH;
                 if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
                 p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK);

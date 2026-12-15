@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-15 (air-pocket run): Metricool "videos published in range" (1-15 Dec) returned no rows again — no per-video stats; kept the rotation (crazy true story + survival, the only allowed combo).
 - 2026-12-14 (raid-gym run): Windsor youtube last 3 d listed only 2 old history videos with 1 view each — no signal on recent uploads; kept the rotation (creepy + gaming, the only format not used in the last 3).
 - 2026-12-14 (cheat-note run): Windsor youtube last 7 d again lists only old videos with 0-2 views — no signal on recent uploads; kept the rotation. The 11:21 UTC 'unplugged' claim never finished (no files) — treated as abandoned.
 - 2026-12-14 (penny-notes run): Windsor youtube per-video data for the last 7 days only listed old videos with 0-2 views (new uploads not reported yet) — no usable signal; kept the rotation (first FUNNY TWIST + MONEY video).
@@ -175,4 +176,14 @@
   - engine: people.js new `beard` outfit flag (crescent along the jaw, open around the mouth); hat "none" gives a bald head.
   - final file: 35.4 s, -14.9 LUFS, no freezes/black frames, 22.5 MB.
   - TikTok/IG caption: My game said 6 players were in my bedroom at 2:26 AM… then I saw the gym photo 😨 #viral #fyp #foryou #trending
-- IN PROGRESS 2026-12-15 air-pocket "A Diver Searching for Bodies Felt a Hand Grab Him 😨" format: crazy true story | subject: survival (run 00:21 UTC)
+- DONE 2026-12-15 air-pocket "A Diver Searching for Bodies Felt a Hand Grab Him 😨 #shorts #viral" LINK_PENDING — published Public via Metricool (post 468713208, scheduled 04:13 Indian/Mayotte) after 3 review rounds (owner rule: always publish). format: crazy true story | subject: survival
+  - premise (TRUE STORY, verified: Maritime Executive/Reuters, Global News, ExplorersWeb, All That's Interesting): tug Jascon-4 capsized in heavy swells ~4:50 AM 26 May 2013 off Nigeria, settled upside down ~30 m deep; 12 crew; the cook was in the toilet in his underpants, found an air pocket, waited ~60 h; divers sent to recover bodies found him 28 May when he grabbed a diver's hand ("He's alive!"); ~60 h in a decompression chamber; became a commercial diver two years later. Cola left out (sources disagree). Survivor drawn only as an anonymous generic cook (no name). Cold open = helmet-cam POV of a bare hand reaching for the diver's torch; loops back to it. 38.0 s, 17 shots, Voice 2.
+  - narrator: none on screen (third-person true story); lead = the cook: dark-brown skin, short black hair, bare chest (new `noButtons` outfit flag), blue boxers (outfit cookVest); later in a teal diving helmet (cookDiver). Divers diverY (yellow helmet) / diverR (red helmet) — new `helmet` outfit flag in people.js; crew in orange coveralls.
+  - sets: stormy night sea with a displaced wave mesh + red/black tug (tugBoat() in story.js, flips keel-up), teal underwater seabed with god-rays/bubbles and the upturned tug, mint-tiled ship washroom, upside-down cabin (bunk/desk/chair hanging from the "ceiling", translucent waterline plane), support-ship deck with a yellow decompression chamber + porthole card.
+  - script gate: hook 9, escalation 8, twist 8, clarity 9, visual 8; originality 8 (own score).
+  - review (round 1 -> 2 -> 3): originality 7->7->7, hook 8->8->8, first 2 s 7->7->8, story 8->8->8, visuals 6->7->8, readability 7->8->8, polish 6->7->8.
+  - review: final scores above; unfixed: originality 7 (the Okene story is already widely known); first 2 s 8 not 9 (after round 3 the POV was pushed in so the hand is bigger at f0); "HIM..." one-word caption chunk at ~28 s; ending doesn't cut back to the helmet-cam frame for a seamless loop; first "A light." still frame similar to the 60-hours shot.
+  - lesson: in E.box(w,h,d,m,x,y,z,ry,parent) the parent is the 9th arg — tug house boxes were left out of the group and didn't flip. Viral true stories score originality 7: pick lesser-known true events. Lines ending on a short word make one-word caption chunks — avoid "... kill him..." style breaks.
+  - engine: people.js new `helmet` flag (diving helmet ring + face window + lamp), held prop `torch`, outfits cookVest/diverY/diverR/cookDiver/crewA-C; toon.js `noButtons` outfit flag; story.js has a piecewise remap from re-voiced phrase times onto the blocked shot frames.
+  - final file: 38.0 s, -15.1 LUFS, no freezes/black frames, 19.5 MB.
+  - TikTok/IG caption: A diver searching a sunken ship for bodies felt a hand grab his… 😨 True story. Could you last 60 hours? #viral #fyp #foryou #trending
