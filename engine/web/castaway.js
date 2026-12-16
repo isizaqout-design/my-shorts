@@ -36,7 +36,8 @@ export const drawFlareLit = (g, x, y, k, f) => {
 const coconut = (g, x, y, k = 1) => { g.save(); g.translate(x, y); g.scale(k, k); line(g, [[18, -30], [46, -120], [84, -132]], 22); line(g, [[18, -30], [46, -120], [84, -132]], 11, "#ff5a8a"); ell(g, 0, 10, 72, 62, "#7a4a26", 10); ell(g, 0, -28, 58, 20, "#fff6e0", 9); line(g, [[-40, 20], [-30, 40]], 7, "#a8703e"); line(g, [[10, 46], [30, 40]], 7, "#a8703e"); g.restore(); };
 
 // ---------------- people ----------------
-const LOOK = {
+/** looks; other modules add entries with hooks: hairBack(g), hairFn(g), over(g,s), cloth(g), skirt(g), shoe(g,x,y,sd), brow, longSleeve, stacheCol (see street.js) */
+export const LOOK = {
   you: { skin: "#f59a72", pale: "#ffd9b8", nose: "#ee5f4a", shirt: "#12b5a6", flower: "#ffe24a", shorts: "#ff7a3c", hair: "#f2c85a", foot: "#f59a72" },
   old: { skin: "#d98e5e", nose: "#cf6f4a", shirt: "#8a6a4a", shorts: "#4a6a9a", hair: "#e6e2ec", beard: "#f4f0f8", foot: "#d98e5e", rag: true },
   refill: { skin: "#8a5636", nose: "#7a4428", shirt: "#2f66e0", shorts: "#22336e", hair: "#1d1a26", cap: "#ffcf3a", stache: "#1d1a26", foot: "#2b2b38", boots: true, badge: true },
@@ -44,6 +45,7 @@ const LOOK = {
 const POSE = { hang: [[178, 590], [196, 700]], ring: [[200, 560], [208, 650]], up: [[216, 420], [214, 150]], up2: [[226, 450], [250, 210]], cheeks: [[220, 560], [132, 372]], shrug: [[215, 610], [275, 440]], wave: [[230, 400], [270, 190]], chest: [[190, 620], [70, 560]], chin: [[190, 620], [70, 420]], hips: [[235, 560], [110, 690]], press: [[200, 500], [150, 420]] };
 const face = (g, C, s) => {
   const e = s.expr ?? "neutral", [lx, ly] = s.look ?? [0, 0], cx = 400, cy = 270;
+  C.hairBack?.(g, s);
   // ears, head
   for (const sd of [-1, 1]) ell(g, cx + sd * 150, cy + 8, 26, 34, C.skin, 11);
   ell(g, cx, cy, 152, 144, C.skin, 13);
@@ -52,7 +54,8 @@ const face = (g, C, s) => {
   g.restore();
   if (C.beard) { const sw = (s.sway ?? 0) * 14; path(g, (g) => { g.moveTo(cx - 148, cy + 6); g.quadraticCurveTo(cx - 170, cy + 170, cx - 96 + sw, cy + 330); g.lineTo(cx - 50 + sw, cy + 300); g.lineTo(cx - 8 + sw, cy + 390); g.lineTo(cx + 40 + sw, cy + 306); g.lineTo(cx + 96 + sw, cy + 336); g.quadraticCurveTo(cx + 172, cy + 170, cx + 148, cy + 6); g.quadraticCurveTo(cx + 104, cy + 74, cx + 60, cy + 46); g.quadraticCurveTo(cx, cy + 30, cx - 60, cy + 46); g.quadraticCurveTo(cx - 104, cy + 74, cx - 148, cy + 6); g.closePath(); }, C.beard, 12); for (const k of [-70, -20, 34, 80]) line(g, [[cx + k, cy + 150], [cx + k * 0.8 + sw * 0.6, cy + 245]], 6, "#bdb6cc"); }
   // hair
-  if (C.cap) { path(g, (g) => { g.moveTo(cx - 150, cy - 46); g.bezierCurveTo(cx - 150, cy - 190, cx + 150, cy - 190, cx + 150, cy - 46); g.closePath(); }, C.cap, 12); path(g, (g) => { g.moveTo(cx - 160, cy - 50); g.quadraticCurveTo(cx, cy - 92, cx + 160, cy - 50); g.quadraticCurveTo(cx + 170, cy - 24, cx + 120, cy - 30); g.quadraticCurveTo(cx, cy - 56, cx - 120, cy - 30); g.quadraticCurveTo(cx - 170, cy - 24, cx - 160, cy - 50); }, mix(C.cap, "#c86a10", 0.45), 11); g.fillStyle = INK; g.font = "bold 46px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("MON", cx, cy - 106); }
+  if (C.hairFn) C.hairFn(g, s);
+  else if (C.cap) { path(g, (g) => { g.moveTo(cx - 150, cy - 46); g.bezierCurveTo(cx - 150, cy - 190, cx + 150, cy - 190, cx + 150, cy - 46); g.closePath(); }, C.cap, 12); path(g, (g) => { g.moveTo(cx - 160, cy - 50); g.quadraticCurveTo(cx, cy - 92, cx + 160, cy - 50); g.quadraticCurveTo(cx + 170, cy - 24, cx + 120, cy - 30); g.quadraticCurveTo(cx, cy - 56, cx - 120, cy - 30); g.quadraticCurveTo(cx - 170, cy - 24, cx - 160, cy - 50); }, mix(C.cap, "#c86a10", 0.45), 11); g.fillStyle = INK; g.font = "bold 46px 'Archivo Black'"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("MON", cx, cy - 106); }
   else path(g, (g) => { g.moveTo(cx - 154, cy - 22); for (const [x, y] of [[-172, -96], [-128, -84], [-136, -170], [-78, -134], [-62, -204], [-14, -150], [28, -214], [52, -146], [112, -186], [110, -112], [172, -118], [154, -22], [118, -82], [70, -62], [34, -94], [-12, -66], [-56, -96], [-92, -60], [-124, -80]]) g.lineTo(cx + x, cy + y); g.closePath(); }, C.hair, 12);
   // eyes
   const er = e === "shock" ? 54 : 46, ey = cy - 10;
@@ -66,7 +69,7 @@ const face = (g, C, s) => {
   }
   // brows
   const bw = { shock: [-84, -84, 0], sad: [-58, -78, 1], worry: [-60, -84, 1], strain: [-40, -70, -1], smug: [-58, -60, -1], stern: [-42, -66, -1], cheer: [-64, -64, 0], dry: [-56, -66, 1], think: [-60, -82, 0], neutral: [-66, -66, 0] }[e] ?? [-66, -66, 0];
-  const bc = C.cap ? C.hair : C.beard ? "#bdb6cc" : "#b8802a"; for (const sd of [-1, 1]) { const inn = bw[2] === 1 ? bw[1] : bw[0], out = bw[2] === 1 ? bw[0] : bw[1]; const up = e === "think" && sd > 0 ? -22 : 0; line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 24); line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 12, bc); }
+  const bc = C.brow ? C.brow : C.cap ? C.hair : C.beard ? "#bdb6cc" : "#b8802a"; for (const sd of [-1, 1]) { const inn = bw[2] === 1 ? bw[1] : bw[0], out = bw[2] === 1 ? bw[0] : bw[1]; const up = e === "think" && sd > 0 ? -22 : 0; line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 24); line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 12, bc); }
   ell(g, cx, cy + 34, 27, 22, C.nose, 10); ell(g, cx - 8, cy + 27, 7, 5, "rgba(255,255,255,.7)", 0);
   // mouth
   const my = cy + 88, D = "#5a1428", T = "#ff7a86";
@@ -81,6 +84,7 @@ const face = (g, C, s) => {
   else path(g, (g) => { g.moveTo(cx - 40, my); g.quadraticCurveTo(cx, my + 18, cx + 40, my); }, null, 12);
   if (C.stache) path(g, (g) => { g.moveTo(cx, cy + 54); g.bezierCurveTo(cx - 40, cy + 40, cx - 86, cy + 62, cx - 92, cy + 88); g.quadraticCurveTo(cx - 40, cy + 92, cx, cy + 74); g.quadraticCurveTo(cx + 40, cy + 92, cx + 92, cy + 88); g.bezierCurveTo(cx + 86, cy + 62, cx + 40, cy + 40, cx, cy + 54); }, C.stache, 8);
   if (s.sweat) for (const [x, y, r] of [[-176, -50, 15], [180, -70, 17], [188, 26, 13]]) { const d = ((s.sweat * 5 + x) % 30 + 30) % 30; path(g, (g) => { g.moveTo(cx + x, cy + y + d - r * 1.7); g.quadraticCurveTo(cx + x + r * 1.3, cy + y + d + r * 0.6, cx + x, cy + y + d + r); g.quadraticCurveTo(cx + x - r * 1.3, cy + y + d + r * 0.6, cx + x, cy + y + d - r * 1.7); }, "#8fe0ff", 6); }
+  C.over?.(g, s);
 };
 const hand = (g, C, x, y) => { ell(g, x, y, 34, 32, C.skin, 10); line(g, [[x - 8, y + 4], [x - 6, y + 20]], 5); line(g, [[x + 8, y + 4], [x + 8, y + 19]], 5); };
 export const drawCast = (g, s) => {
@@ -89,18 +93,19 @@ export const drawCast = (g, s) => {
   // ring back
   const RY = 672; if (ring) { ell(g, 400, RY, 238, 84, "#ffc81e", 12); ell(g, 400, RY - 8, 160, 40, "#b8780a", 9); }
   // legs
-  for (const sd of [-1, 1]) { const l = run ? Math.max(0, Math.sin(ph + (sd > 0 ? Math.PI : 0))) * (s.legs === "run" ? 110 : 45) : s.legs === "jump" ? 46 : 0; const fx = 400 + sd * (s.legs === "jump" ? 104 : 72), fy = 940 - l; p.poly(limb([400 + sd * 50, 700], [400 + sd * (s.legs === "jump" ? 120 : 62), 820 - l * 0.4], [fx, fy - 8], 58, 44), C.boots ? C.shorts : C.skin, 11); ell(g, fx + sd * 10, fy + 6, 50, 22, C.foot, 11); if (!C.boots) line(g, [[fx + sd * 32, fy - 4], [fx + sd * 34, fy + 12]], 5); }
-  path(g, (g) => { g.moveTo(292, 660); g.lineTo(508, 660); g.lineTo(516, 800); g.lineTo(412, 800); g.lineTo(400, 750); g.lineTo(388, 800); g.lineTo(284, 800); g.closePath(); }, C.shorts, 12);
+  for (const sd of [-1, 1]) { const l = run ? Math.max(0, Math.sin(ph + (sd > 0 ? Math.PI : 0))) * (s.legs === "run" ? 110 : 45) : s.legs === "jump" ? 46 : 0; const fx = 400 + sd * (s.legs === "jump" ? 104 : 72), fy = 940 - l; p.poly(limb([400 + sd * 50, 700], [400 + sd * (s.legs === "jump" ? 120 : 62), 820 - l * 0.4], [fx, fy - 8], 58, 44), C.boots || C.longLegs ? C.shorts : C.skin, 11); ell(g, fx + sd * 10, fy + 6, 50, 22, C.foot, 11); if (C.shoe) C.shoe(g, fx, fy, sd); else if (!C.boots) line(g, [[fx + sd * 32, fy - 4], [fx + sd * 34, fy + 12]], 5); }
+  path(g, (g) => { g.moveTo(292, 660); g.lineTo(508, 660); g.lineTo(516, 800); g.lineTo(412, 800); g.lineTo(400, 750); g.lineTo(388, 800); g.lineTo(284, 800); g.closePath(); }, C.shorts, 12); C.skirt?.(g, s);
   const P = typeof s.pose === "object" ? s.pose : [s.pose ?? (ring ? "ring" : "hang"), s.pose ?? (ring ? "ring" : "hang")];
   const armOf = (sd, name, px) => { let el, h; if (px) { h = px; const sx = 400 + sd * 92, dx = h[0] - sx, dy = h[1] - 480; el = [sx + dx * 0.5 + sd * 20, 480 + dy * 0.5 + 60]; } else { const [a, b] = POSE[name]; el = [400 + sd * a[0], a[1]]; h = [400 + sd * b[0] + j[0] * sd, b[1] + j[1]]; } return { el, h }; };
   const A = [armOf(-1, P[0], s.L), armOf(1, P[1], s.R)];
-  const drawArm = (sd, { el, h }) => { p.poly(limb([400 + sd * 84, 478], el, h, 58, 40), C.skin, 11); p.poly(limb([400 + sd * 76, 470], [400 + sd * 76 + (el[0] - 400 - sd * 76) * 0.35, 470 + (el[1] - 470) * 0.35], [400 + sd * 84 + (el[0] - 400 - sd * 84) * 0.62, 478 + (el[1] - 478) * 0.62], 78, 76), C.shirt, 11); };
+  const drawArm = (sd, { el, h }) => { p.poly(limb([400 + sd * 84, 478], el, h, C.longSleeve ? 78 : 58, C.longSleeve ? 62 : 40), C.longSleeve ? C.shirt : C.skin, 11); if (C.longSleeve) { ell(g, h[0] + (el[0] - h[0]) * 0.1, h[1] + (el[1] - h[1]) * 0.1, 40, 34, C.cuff ?? C.shirt, 10); return; } p.poly(limb([400 + sd * 76, 470], [400 + sd * 76 + (el[0] - 400 - sd * 76) * 0.35, 470 + (el[1] - 470) * 0.35], [400 + sd * 84 + (el[0] - 400 - sd * 84) * 0.62, 478 + (el[1] - 478) * 0.62], 78, 76), C.shirt, 11); };
   const front = (i) => A[i].h[1] < 640 || s.held; // raised arms go over the body
   [0, 1].forEach((i) => { if (!front(i)) { drawArm(i ? 1 : -1, A[i]); hand(g, C, ...A[i].h); } });
   // torso
   const tor = (g) => { g.moveTo(318, 430); g.quadraticCurveTo(280, 540, 284, 690); g.quadraticCurveTo(400, 724, 516, 690); g.quadraticCurveTo(520, 540, 482, 430); g.closePath(); };
   path(g, tor, C.shirt, 12); g.save(); g.beginPath(); tor(g); g.clip();
   if (C.flower) for (const [x, y, r] of [[322, 500, 24], [470, 540, 26], [350, 612, 24], [452, 648, 22], [300, 680, 20]]) { for (let i = 0; i < 5; i++) ell(g, x + Math.cos(i * 1.257) * r * 0.62, y + Math.sin(i * 1.257) * r * 0.62, r * 0.46, r * 0.46, C.flower, 0); ell(g, x, y, r * 0.34, r * 0.34, "#ff5a8a", 0); }
+  C.cloth?.(g, s);
   if (C.rag) { g.fillStyle = C.skin; g.beginPath(); g.moveTo(370, 420); g.lineTo(440, 420); g.lineTo(420, 720); g.lineTo(380, 720); g.fill(); for (const [x, y] of [[320, 560], [480, 600]]) { path(g, (g) => g.rect(x - 18, y - 18, 36, 36), "#c9a070", 6); } }
   g.fillStyle = "rgba(40,10,70,.16)"; g.beginPath(); g.ellipse(520, 620, 110, 260, 0.1, 0, TAU); g.fill(); g.restore();
   if (C.flower) path(g, (g) => { g.moveTo(352, 424); g.lineTo(400, 500); g.lineTo(448, 424); g.closePath(); }, C.pale, 9);
@@ -115,10 +120,11 @@ export const drawCast = (g, s) => {
   const heldAt = A[1].h; [0, 1].forEach((i) => { if (front(i)) drawArm(i ? 1 : -1, A[i]); });
   if (s.held === "coin") drawCoin(g, heldAt[0], heldAt[1] - 44, 48);
   if (s.held === "bottle" || s.held === "bottle0") drawBottle(g, heldAt[0], heldAt[1] - 46, 0.66, s.heldRot ?? 0, s.held === "bottle0" ? 0 : s.level ?? 1);
+  C.heldFn?.(g, s, A.map((a) => a.h));
   if (s.held === "flare") drawFlareLit(g, heldAt[0], heldAt[1], 0.95, s.flame ?? 0);
   [0, 1].forEach((i) => { if (front(i)) hand(g, C, ...A[i].h); });
 };
-export const cast = (s) => card({ key: ["CS", s.who, s.expr, JSON.stringify(s.pose ?? 0), (s.L ?? []).map((v) => q(v / 6, 1)), (s.R ?? []).map((v) => q(v / 6, 1)), s.legs, q(s.phase, 16), (s.look ?? []).map((v) => q(v, 4)), q(s.blink, 2), s.held, q(s.heldRot, 10), q(s.level, 12), (s.flame ?? 0) % 24, q(s.shake, 2), q(s.sweat, 1), q(s.sway, 6), s.duckSide, s.noRing].join("|"), cw: 800, ch: 1000, scale: 1.4, draw: (g) => drawCast(g, s), h: s.h ?? 1.9, x: s.x, y: s.y ?? -0.06, z: s.z, yaw: s.yaw, flip: s.flip, rz: s.rz, rx: s.rx, opacity: s.opacity, shadow: s.shadow });
+export const cast = (s) => card({ key: ["CS", s.who, s.expr, JSON.stringify(s.pose ?? 0), (s.L ?? []).map((v) => q(v / 6, 1)), (s.R ?? []).map((v) => q(v / 6, 1)), s.legs, q(s.phase, 16), (s.look ?? []).map((v) => q(v, 4)), q(s.blink, 2), s.held, q(s.heldRot, 10), q(s.level, 12), (s.flame ?? 0) % 24, q(s.shake, 2), q(s.sweat, 1), q(s.sway, 6), s.duckSide, s.noRing, s.hk].join("|"), cw: 800, ch: 1000, scale: 1.4, draw: (g) => drawCast(g, s), h: s.h ?? 1.9, x: s.x, y: s.y ?? -0.06, z: s.z, yaw: s.yaw, flip: s.flip, rz: s.rz, rx: s.rx, opacity: s.opacity, shadow: s.shadow });
 
 // ---------------- crab ----------------
 export const drawCrab = (g, s = {}) => {
