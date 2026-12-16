@@ -58,6 +58,8 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
 1. Host the file on the single `upload` branch, replacing whatever is there (branch deletes are blocked; force-push works):
    in a scratch clone: `git checkout --orphan tmp && git rm -rq --cached . && mkdir -p videos && cp <mp4> videos/<slug>.mp4 && git add videos && git commit -m <slug> && git push -f origin tmp:upload`.
    URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload/videos/<slug>.mp4` (must be < 100 MB).
+0. Check the Windsor plan first: `get_current_user` on the Windsor connector. If `is_paid` is true, the owner's rule is: DO NOT USE METRICOOL AT ALL
+   (no uploads, no drafts) — Windsor only. If is_paid is false/unknown, Metricool may still be used as the fallback below.
 2. Upload with **Windsor** FIRST (owner is paying for Windsor Basic: up to 100 YouTube uploads/day):
    Windsor `execute_action` connector `youtube`, account from get_connectors (194709), action `upload_video`:
    video_url = the raw `upload` branch URL, title, description, made_for_kids false, privacy_status "public", category_id "24",
@@ -71,6 +73,10 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
    Description = 1-2 hook sentences + a subscribe line + the pinned-comment text ("📌 …" a question to viewers) + #shorts #viral #fyp #foryou #trending.
    Title = the hook title (≤ 60 chars, curiosity, no lies) + " #shorts #viral" at the end (exactly these two hashtags in the title, the rest stay in the description). HARD LIMIT: the full title including " #shorts #viral" must be at most 100 characters (YouTube's maximum) — count it with len() before uploading and shorten the hook if needed. The MP4 must be < 90 MB: if finish.sh says TOO BIG, re-run it with the CRF it suggests.
 3. Leave the upload branch as is (the next run overwrites it).
+3b-paid. IF WINDSOR IS PAID BUT REFUSES (rare: error, outage, YouTube token expired): do NOT use Metricool. Push the MP4 to the single branch `pending`
+   (keep at most the 5 newest pending videos; one fresh orphan commit; `git push --force-with-lease origin tmp:pending`) and write a PENDING entry in
+   LOG.md with the download link `https://raw.githubusercontent.com/isizaqout-design/my-shorts/pending/videos/<slug>.mp4`, the Windsor error,
+   title, description, tags and caption. If the error says YouTube must be reconnected, say so in the push notification.
 3b. IF BOTH UPLOADERS REFUSE (plan/daily limit) — never stop making videos, the owner uploads these himself:
    - Create a Metricool DRAFT with everything filled in (same createScheduledPost call, using the `upload` branch raw URL as media, with "draft": true,
      "autoPublish": false). Metricool copies the file to its own storage: the response's `media` holds a static.metricool.com/... .mp4 link.
