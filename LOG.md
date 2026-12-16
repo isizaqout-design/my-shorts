@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-16 OWNER: Metricool is disconnected and must NOT be used for anything until he says he reconnected it. Windsor only; failed uploads go to the `pending` branch.
 - 2026-12-16 (lost-back run): Windsor last 7 d has the same numbers again (robot vacuum 87%, secret vacuum room 78%, subway gate 78%); nothing yet for videos after scale-guest. First WHAT IF? video. Metricool is STILL at its account limit (refused at 17:26 UTC), Windsor resets 08:00 UTC: 2 videos now wait for a manual upload (closed-eyes, lost-back). Next: not what-if; money was last used 7 videos before this one.
 - 2026-12-16 YouTube Studio, last 28 days: 34k views (-25%), impressions +37%, avg view 0:26. Stayed-to-watch by video: "Why Your Body Jumps When You Fall Asleep" 69.1% (best),
   "What If You Could Hear Everyone's Thoughts" 60.1%, "Team Chicken… stop this goal" (what-would-you-do, football) 56.5%, own-number text 55.3%, restaurant pager 50.2%.

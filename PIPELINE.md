@@ -58,6 +58,9 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
 1. Host the file on the single `upload` branch, replacing whatever is there (branch deletes are blocked; force-push works):
    in a scratch clone: `git checkout --orphan tmp && git rm -rq --cached . && mkdir -p videos && cp <mp4> videos/<slug>.mp4 && git add videos && git commit -m <slug> && git push -f origin tmp:upload`.
    URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload/videos/<slug>.mp4` (must be < 100 MB).
+**METRICOOL IS OFF (owner, 2026-12-16): never call any Metricool tool for anything (no uploads, drafts, analytics) until the owner writes in LOG.md
+that he reconnected it. Uploads = Windsor only. If Windsor refuses (free plan 1/day used, error, YouTube needs reconnecting) use step 3b-paid
+(`pending` branch + PENDING entry with the raw GitHub download link) — never step 3b.**
 0. Check the Windsor plan first: `get_current_user` on the Windsor connector. If `is_paid` is true, the owner's rule is: DO NOT USE METRICOOL AT ALL
    (no uploads, no drafts) — Windsor only. If is_paid is false/unknown, Metricool may still be used as the fallback below.
 2. Upload with **Windsor** FIRST (owner is paying for Windsor Basic: up to 100 YouTube uploads/day):
