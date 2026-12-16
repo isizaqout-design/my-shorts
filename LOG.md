@@ -1,6 +1,9 @@
 # Shorts log
 
 ## Findings
+- 2026-12-16 YouTube Studio, last 28 days: 34k views (-25%), impressions +37%, avg view 0:26. Stayed-to-watch by video: "Why Your Body Jumps When You Fall Asleep" 69.1% (best),
+  "What If You Could Hear Everyone's Thoughts" 60.1%, "Team Chicken… stop this goal" (what-would-you-do, football) 56.5%, own-number text 55.3%, restaurant pager 50.2%.
+  -> Curiosity-question formats (WHAT IF? / WEIRD SCIENCE WHY?) hold viewers best; creepy stories get views but lose people. Formats 5-6 now ~half of videos.
 - 2026-12-16 NOTE: Metricool is at its account limit again and Windsor's 1 upload for 16 Dec is used (fog-keeper). If Metricool still refuses, the next runs should go to PIPELINE step 3b (draft + PENDING).
 - 2026-12-16 (fog-keeper run): Windsor last 7 d has the same numbers again (robot vacuum 87%, secret vacuum room 78%, subway gate 78%; pager most liked, 34); still nothing for videos after escape room. Rotation left one format (true story; not used in the last 3) and money/football; took football (last used 6 videos ago).
 - 2026-12-16 (mower-circle run): Windsor last 7 d (same numbers as the last two runs): robot vacuum 87% is still the best holder, secret vacuum room 78%, subway gate 78%; still nothing for videos after escape room. Leaned on the winner (a house robot doing something impossible) inside the rotation: creepy = only format not used in the last 3, famous mysteries last used 6 videos ago.

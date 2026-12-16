@@ -11,16 +11,22 @@ Reference sheets of the bar: `quality/reference_doorbell.jpg` (best), `quality/r
 
 ## 00. ROTATION (owner's rule 2026-12-14: "why always the same topic?") — decide this FIRST
 Every video rotates FORMAT and SUBJECT. Read the last 6 LOG.md entries (each has `format:` and `subject:`) and pick:
-- a FORMAT not used in the last 3 videos, from:
+- a FORMAT (respect the WEIGHTING below; never the same as the previous video), from:
   1. CRAZY TRUE STORY — a real, unbelievable, documented event (lucky escape, weird heist, insane record, bizarre accident). Verify every key fact with
      web searches; say "true story" in the description; if a detail is disputed, say "legend says". Real living people must not be drawn as
      recognisable characters or mocked: show them as generic anonymous cartoon people, no real names of private people, no club logos/brands.
   2. FUNNY TWIST STORY — made-up first-person everyday situation that builds and ends with a hilarious/ironic punchline. No horror.
   3. WHAT WOULD YOU DO? — a gripping dilemma told in ~25 s, then the narrator asks viewers to choose ("Comment A or B"); the subscribe line ties in.
   4. CREEPY STORY — the current "impossible device / camera footage" style. At most 1 in 4 videos.
+  5. WHAT IF? — a second-person hypothetical ("What if you could hear everyone's thoughts for 1 day?"): play out the consequences fast,
+     escalate, end on a clever twist and a question to viewers. (Channel data: 60.1% stayed to watch.)
+  6. WEIRD SCIENCE WHY? — an everyday body/world mystery everyone has felt ("Why does your body jump right when you fall asleep?"),
+     answered with a surprising true explanation acted out by cartoon characters; facts verified by web search. (Channel data: 69.1% stayed — the best.)
+  WEIGHTING (from the Nov 18 – Dec 15 analytics): formats 5 and 6 should be about HALF of all videos (they hold viewers best);
+  creepy stories at most 1 in 5. Never two of the same format in a row.
 - a SUBJECT not used in the last 4 videos, from the owner's list: MONEY, FOOTBALL, GAMING, SURVIVAL, SCHOOL, FAMOUS MYSTERIES
   (any subject can go with any format: e.g. a true football miracle, a funny school exam twist, a survival "what would you do", a famous mystery).
-- Hooks: story formats keep a precise-time/date hook ("At exactly 2:13 AM…", "On March 3rd, 1999, …"); dilemma format opens with the choice itself
+- Hooks: question formats (5, 6) open with the question itself as a curiosity gap; story formats keep a precise-time/date hook ("At exactly 2:13 AM…", "On March 3rd, 1999, …"); dilemma format opens with the choice itself
   ("You find $10,000 in your school locker…"). Every hook must still land in under 3 seconds.
 - Write `format: <n name> | subject: <subject>` on the LOG.md line.
 - The analytics lesson "camera footage works" means USE footage/phone-UI VISUALS inside any format when they fit — not that every video is creepy.
