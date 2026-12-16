@@ -305,3 +305,4 @@
   - engine: NEW web/dreamlab.js — makeCritter(shape, colour) = 3D block critters with faces, drawGame() = 2D falling-block or maze mini game for any screen, dreamer()/bust() = castaway cast with lid (game on closed eyelids), wire (sleep sensors), hatch (door in the forehead), neck on every look; looks clMe, doc, lady, p1-p9; noodle({expr, L, R, held, hat}) = brain character. bust() is high resolution, use it for anyone in bed (rx -0.2 on the pillow, or rx -PI/2 seen from above). Render: two renderers with 120-frame chunks + RESUME=1 and retry took 10 min for 1059 frames.
   - final file: 35.3 s, -15.0 LUFS, no freezes/black frames, 32.6 MB (CRF 18).
   - TikTok/IG caption: Why do you still see the game when you close your eyes? 🎮😳 Real science. Send this to the friend who never stops playing 😂 #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-16 lost-back "What If Everything You Ever Lost Came Back at Once?" format: 5 what if? | subject: school (run 16:21 UTC)
