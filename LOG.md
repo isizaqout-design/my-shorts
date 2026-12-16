@@ -272,3 +272,4 @@
   - engine: NEW web/street.js — folk({who: "mowMe"|"droneKid"|"cop"|"nightcap"|"curlers"}) built on castaway cast() (LOOK is now exported and takes hooks hairFn / over / cloth / skirt / shoe / heldFn), alien(), makeMower() (LED face eyes: on|red|off|happy, "-blink"), makeHouse(), makeCar(), makeTree(), makeSaucer() (beam, lamps, dome), makeDrone(), drawTicket(), drawBattery(); story.js has reveal-able grass patterns, a digital clock badge, drone UI, speech bubbles. mesh.userData.noInk = true switches ink lines off per mesh (use when thin trims flicker).
   - final file: 36.0 s, -15.0 LUFS, no freezes/black frames, 37 MB (CRF 18).
   - TikTok/IG caption: My robot mower drew a crop circle at 3:12 AM… with no battery 😨🛸 Wait for the ticket 😂 #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-16 fog-keeper "21 Football Players Vanished... Only the Goalkeeper Stayed" format: crazy true story | subject: football (run 08:21 UTC)
