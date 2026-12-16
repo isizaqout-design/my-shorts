@@ -1,6 +1,7 @@
 # Shorts log
 
 ## Findings
+- 2026-12-16 (slow-fall run, 20:21 UTC): Windsor last 7 d: claw keys now 99% average view (1,197 views), robot vacuum 86%, subway gate 78%, secret vacuum room 78%, own-number text 77%; restaurant pager has most views (1,527) and likes (37); trail cam 68%, penny notes 68%; weakest: escape room 55%, raid gym 57%, air pocket 57%, cheat note 58%. Nothing yet for 15-16 Dec videos. Lesson: an everyday object with a personal, impossible detail about YOU holds best, so this science video hides a detail about 'you' in frame 0 that only the last line explains.
 - 2026-12-16 OWNER: Metricool is disconnected and must NOT be used for anything until he says he reconnected it. Windsor only; failed uploads go to the `pending` branch.
 - 2026-12-16 (lost-back run): Windsor last 7 d has the same numbers again (robot vacuum 87%, secret vacuum room 78%, subway gate 78%); nothing yet for videos after scale-guest. First WHAT IF? video. Metricool is STILL at its account limit (refused at 17:26 UTC), Windsor resets 08:00 UTC: 2 videos now wait for a manual upload (closed-eyes, lost-back). Next: not what-if; money was last used 7 videos before this one.
 - 2026-12-16 YouTube Studio, last 28 days: 34k views (-25%), impressions +37%, avg view 0:26. Stayed-to-watch by video: "Why Your Body Jumps When You Fall Asleep" 69.1% (best),
@@ -323,3 +324,4 @@
   - engine: NEW web/lostfound.js — item({k: pencil|sock|coin|tooth|teddy|mitten|umbrella|key, face, ph, spin...}) / drawItem(), dog() with HOMEWORK, cart({part: back|front}) = shopping cart with a face (seat someone between the two parts), neckTag(), mouthCard(), who({who, H, close}) = cast or high-res bust on the same floor scale. dreamlab.js now exports addLook + HAIR. story.js has setDoors() (hallway or golden glow behind), stream() burst, lens(), walkers() = kids crossing behind. Render: two renderers with ~118-frame chunks + RESUME=1 took 8 min for 944 frames.
   - final file: 31.5 s, -14.9 LUFS, no freezes/black frames, 44.5 MB (CRF 18).
   - TikTok/IG caption: What if everything you ever lost came back, all at once? 😳 What would come back to YOU first? #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-16 slow-fall "Why Does Time Slow Down When You Fall?" format: 6 weird science why? | subject: survival (run 20:21 UTC)
