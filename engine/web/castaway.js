@@ -65,10 +65,10 @@ const face = (g, C, s) => {
     if (e === "strain") { line(g, [[x - sd * 6 + sd * 30, ey - 24], [x - sd * 24, ey], [x + sd * 24, ey + 24]], 13); continue; }
     ell(g, x, ey, er, er * 1.04, "#ffffff", 11);
     const pr = e === "shock" ? 13 : 20, dx = e === "dry" ? sd * 10 : lx * 20 - sd * 5, dy = e === "dry" ? 14 : ly * 18; ell(g, x + dx, ey + dy, pr, pr, INK, 0); ell(g, x + dx - 6, ey + dy - 7, pr * 0.32, pr * 0.32, "#fff", 0);
-    const lid = { smug: 0.46, dry: 0.5, sad: 0.26, think: 0.22 }[e] ?? 0; if (lid) { g.save(); g.beginPath(); g.arc(x, ey, er, 0, TAU); g.clip(); g.fillStyle = C.pale ?? C.skin; g.save(); g.translate(x, ey - er + 2 * er * lid); g.rotate(e === "sad" ? sd * 0.35 : 0); g.fillRect(-er * 1.5, -er * 2.4, er * 3, er * 2.4); line(g, [[-er * 1.4, 0], [er * 1.4, 0]], 10); g.restore(); g.restore(); ell(g, x, ey, er, er * 1.04, null, 11); }
+    const lid = { smug: 0.46, dead: 0.42, dry: 0.5, sad: 0.26, think: 0.22 }[e] ?? 0; if (lid) { g.save(); g.beginPath(); g.arc(x, ey, er, 0, TAU); g.clip(); g.fillStyle = C.pale ?? C.skin; g.save(); g.translate(x, ey - er + 2 * er * lid); g.rotate(e === "sad" ? sd * 0.35 : 0); g.fillRect(-er * 1.5, -er * 2.4, er * 3, er * 2.4); line(g, [[-er * 1.4, 0], [er * 1.4, 0]], 10); g.restore(); g.restore(); ell(g, x, ey, er, er * 1.04, null, 11); }
   }
   // brows
-  const bw = { shock: [-84, -84, 0], sad: [-58, -78, 1], worry: [-60, -84, 1], strain: [-40, -70, -1], smug: [-58, -60, -1], stern: [-42, -66, -1], cheer: [-64, -64, 0], dry: [-56, -66, 1], think: [-60, -82, 0], neutral: [-66, -66, 0] }[e] ?? [-66, -66, 0];
+  const bw = { shock: [-84, -84, 0], sad: [-58, -78, 1], worry: [-60, -84, 1], strain: [-40, -70, -1], smug: [-58, -60, -1], stern: [-42, -66, -1], cheer: [-64, -64, 0], dry: [-56, -66, 1], dead: [-56, -56, 0], think: [-60, -82, 0], neutral: [-66, -66, 0] }[e] ?? [-66, -66, 0];
   const bc = C.brow ? C.brow : C.cap ? C.hair : C.beard ? "#bdb6cc" : "#b8802a"; for (const sd of [-1, 1]) { const inn = bw[2] === 1 ? bw[1] : bw[0], out = bw[2] === 1 ? bw[0] : bw[1]; const up = e === "think" && sd > 0 ? -22 : 0; line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 24); line(g, [[cx + sd * 26, cy + inn + up], [cx + sd * 92, cy + out + up]], 12, bc); }
   ell(g, cx, cy + 34, 27, 22, C.nose, 10); ell(g, cx - 8, cy + 27, 7, 5, "rgba(255,255,255,.7)", 0);
   // mouth
@@ -80,13 +80,14 @@ const face = (g, C, s) => {
   else if (e === "smug") path(g, (g) => { g.moveTo(cx - 34, my + 4); g.quadraticCurveTo(cx + 20, my + 26, cx + 60, my - 22); }, null, 12);
   else if (e === "sad") path(g, (g) => { g.moveTo(cx - 42, my + 20); g.quadraticCurveTo(cx, my - 24, cx + 42, my + 20); }, null, 12);
   else if (e === "worry") path(g, (g) => { g.moveTo(cx - 48, my + 8); g.quadraticCurveTo(cx - 34, my - 16, cx - 18, my + 4); g.quadraticCurveTo(cx, my + 22, cx + 16, my + 2); g.quadraticCurveTo(cx + 32, my - 16, cx + 48, my + 8); }, null, 11);
+  else if (e === "dead") line(g, [[cx - 36, my + 4], [cx + 36, my + 4]], 12);
   else if (e === "think") path(g, (g) => { g.moveTo(cx - 10, my + 6); g.quadraticCurveTo(cx + 24, my - 4, cx + 46, my + 10); }, null, 12);
   else path(g, (g) => { g.moveTo(cx - 40, my); g.quadraticCurveTo(cx, my + 18, cx + 40, my); }, null, 12);
   if (C.stache) path(g, (g) => { g.moveTo(cx, cy + 54); g.bezierCurveTo(cx - 40, cy + 40, cx - 86, cy + 62, cx - 92, cy + 88); g.quadraticCurveTo(cx - 40, cy + 92, cx, cy + 74); g.quadraticCurveTo(cx + 40, cy + 92, cx + 92, cy + 88); g.bezierCurveTo(cx + 86, cy + 62, cx + 40, cy + 40, cx, cy + 54); }, C.stache, 8);
   if (s.sweat) for (const [x, y, r] of [[-176, -50, 15], [180, -70, 17], [188, 26, 13]]) { const d = ((s.sweat * 5 + x) % 30 + 30) % 30; path(g, (g) => { g.moveTo(cx + x, cy + y + d - r * 1.7); g.quadraticCurveTo(cx + x + r * 1.3, cy + y + d + r * 0.6, cx + x, cy + y + d + r); g.quadraticCurveTo(cx + x - r * 1.3, cy + y + d + r * 0.6, cx + x, cy + y + d - r * 1.7); }, "#8fe0ff", 6); }
   C.over?.(g, s);
 };
-const hand = (g, C, x, y) => { ell(g, x, y, 34, 32, C.skin, 10); line(g, [[x - 8, y + 4], [x - 6, y + 20]], 5); line(g, [[x + 8, y + 4], [x + 8, y + 19]], 5); };
+const hand = (g, C, x, y) => { if (C.glove) { ell(g, x, y, 44, 42, C.glove, 11); line(g, [[x - 12, y + 2], [x - 10, y + 26]], 6); line(g, [[x + 12, y + 2], [x + 12, y + 24]], 6); return; } ell(g, x, y, 34, 32, C.skin, 10); line(g, [[x - 8, y + 4], [x - 6, y + 20]], 5); line(g, [[x + 8, y + 4], [x + 8, y + 19]], 5); };
 export const drawCast = (g, s) => {
   const C = LOOK[s.who ?? "you"], p = mkPen(g), ph = (s.phase ?? 0) * TAU, run = s.legs === "run" || s.legs === "walk";
   const ring = (s.who ?? "you") === "you" && !s.noRing, j = s.shake ? [Math.sin(s.shake * 7) * 6, Math.cos(s.shake * 9) * 6] : [0, 0];
@@ -124,7 +125,8 @@ export const drawCast = (g, s) => {
   if (s.held === "flare") drawFlareLit(g, heldAt[0], heldAt[1], 0.95, s.flame ?? 0);
   [0, 1].forEach((i) => { if (front(i)) hand(g, C, ...A[i].h); });
 };
-export const cast = (s) => card({ key: ["CS", s.who, s.expr, JSON.stringify(s.pose ?? 0), (s.L ?? []).map((v) => q(v / 6, 1)), (s.R ?? []).map((v) => q(v / 6, 1)), s.legs, q(s.phase, 16), (s.look ?? []).map((v) => q(v, 4)), q(s.blink, 2), s.held, q(s.heldRot, 10), q(s.level, 12), (s.flame ?? 0) % 24, q(s.shake, 2), q(s.sweat, 1), q(s.sway, 6), s.duckSide, s.noRing, s.hk].join("|"), cw: 800, ch: 1000, scale: 1.4, draw: (g) => drawCast(g, s), h: s.h ?? 1.9, x: s.x, y: s.y ?? -0.06, z: s.z, yaw: s.yaw, flip: s.flip, rz: s.rz, rx: s.rx, opacity: s.opacity, shadow: s.shadow });
+/** s.head = extra canvas px above the head (tall helmets, things held overhead) */
+export const cast = (s) => card({ key: ["CS", s.head ?? 0, s.who, s.expr, JSON.stringify(s.pose ?? 0), (s.L ?? []).map((v) => q(v / 6, 1)), (s.R ?? []).map((v) => q(v / 6, 1)), s.legs, q(s.phase, 16), (s.look ?? []).map((v) => q(v, 4)), q(s.blink, 2), s.held, q(s.heldRot, 10), q(s.level, 12), (s.flame ?? 0) % 24, q(s.shake, 2), q(s.sweat, 1), q(s.sway, 6), s.duckSide, s.noRing, s.hk].join("|"), cw: 800, ch: 1000 + (s.head ?? 0), scale: 1.4, draw: (g) => { g.translate(0, s.head ?? 0); drawCast(g, s); }, h: (s.h ?? 1.9) * (1 + (s.head ?? 0) / 1000), x: s.x, y: s.y ?? -0.06, z: s.z, yaw: s.yaw, flip: s.flip, rz: s.rz, rx: s.rx, opacity: s.opacity, shadow: s.shadow });
 
 // ---------------- crab ----------------
 export const drawCrab = (g, s = {}) => {

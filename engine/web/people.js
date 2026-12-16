@@ -472,6 +472,7 @@ export const person = (s) => {
 
 /** blink amount at frame f for a seed: quick 4-frame blinks every ~0.6-2.3 s */
 export const blinkAt = (f, seed = 1) => {
+  seed = Math.abs(Math.round(seed)); // a negative or fractional seed could loop forever
   let t = 7 + (seed * 13) % 23;
   while (t < f) { const ph = f - t; if (ph < 4) return [0.6, 1, 1, 0.5][ph]; t += 18 + ((t * 7 + seed * 31) % 52); }
   return 0;

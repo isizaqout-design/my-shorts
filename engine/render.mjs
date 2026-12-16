@@ -24,7 +24,9 @@ for (const f of frames) {
   const file = path.join(outDir, `f${String(f).padStart(4, "0")}.jpg`);
   if (process.env.RESUME && fs.existsSync(file)) continue;
   const url = await page.evaluate((f) => { window.renderFrame(f); return window.snap(); }, f);
-  fs.writeFileSync(file, Buffer.from(url.split(",")[1], "base64"));
+  const jpg = Buffer.from(url.split(",")[1], "base64");
+  if (jpg.length < 40000) { console.log(`frame ${f} is blank (${jpg.length} bytes): WebGL context lost, stopping; run again with RESUME=1`); process.exit(3); } // never save black frames
+  fs.writeFileSync(file, jpg);
   n++;
   if (n % 10 === 0 || frames.length < 30) console.log(`frame ${f} (${n}/${frames.length}) ${((Date.now() - t0) / 1000 / n).toFixed(2)} s/frame`);
 }
