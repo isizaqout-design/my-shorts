@@ -14,15 +14,27 @@ export default {
    "end": 5.761
   },
   {
-   "text": "Then, half asleep: what do you see?",
+   "text": "Then, half asleep:",
    "line": 2,
    "start": 5.851,
+   "end": 6.783
+  },
+  {
+   "text": "what do you see?",
+   "line": 2,
+   "start": 6.983,
    "end": 7.691
   },
   {
-   "text": "Most said: blocks.",
+   "text": "Most said:",
    "line": 3,
    "start": 7.781,
+   "end": 8.7
+  },
+  {
+   "text": "Blocks.",
+   "line": 3,
+   "start": 8.783,
    "end": 8.935
   },
   {
@@ -50,15 +62,27 @@ export default {
    "end": 13.675
   },
   {
-   "text": "But in the dark, three of them still saw the blocks.",
+   "text": "But in the dark,",
    "line": 7,
    "start": 13.885,
+   "end": 14.517
+  },
+  {
+   "text": "three of them still saw the blocks.",
+   "line": 7,
+   "start": 14.767,
    "end": 16.348
   },
   {
-   "text": "One even put her fingers on the right keys, with no idea why.",
+   "text": "One even put her fingers on the right keys,",
    "line": 8,
    "start": 16.438,
+   "end": 18.717
+  },
+  {
+   "text": "with no idea why.",
+   "line": 8,
+   "start": 19.033,
    "end": 20.294
   },
   {
@@ -74,9 +98,15 @@ export default {
    "end": 23.079
   },
   {
-   "text": "It saves things without telling you, and replays them as you fall asleep.",
+   "text": "It saves things without telling you,",
    "line": 10,
    "start": 23.149,
+   "end": 24.85
+  },
+  {
+   "text": "and replays them as you fall asleep.",
+   "line": 10,
+   "start": 25.25,
    "end": 27.074
   },
   {
@@ -98,9 +128,15 @@ export default {
    "end": 32.402
   },
   {
-   "text": "And tonight, guess what you'll see when you close your eyes.",
+   "text": "And tonight,",
    "line": 12,
    "start": 32.472,
+   "end": 32.95
+  },
+  {
+   "text": "guess what you'll see when you close your eyes.",
+   "line": 12,
+   "start": 33.217,
    "end": 35.203
   }
  ]
