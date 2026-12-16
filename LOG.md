@@ -248,3 +248,4 @@
   - engine: NEW web/skeleton.js — skeleton({hoodie, beanie, sash, pose or [left, right], held: "pencil"|"mic"|"mug", jaw, tilt, shake, glint, wink, mode: "sit", deskCam...}), boneHand(), pencil(); people.js outfit flags curls / beanie / freckles / stripes / ribs / bonePaint / bun / strings, held score31 / score94 / clip / pointer, poses stiff / paperUp / self, noStub + legsUp for sofas. Render: two renderers in parallel can run out of memory after ~300 frames; RESUME=1 in chunks recovers.
   - final file: 35.3 s, -15.0 LUFS, no freezes/black frames, 31.4 MB (CRF 17).
   - TikTok/IG caption: At 9 AM a skeleton took my math exam… and got 94% 💀 Send this to the friend who never studies 😂 #viral #fyp #foryou #trending
+- IN PROGRESS 2026-12-16 island-coin "Desert Island. 1 Coin. 1 Vending Machine 😳" format: 3 what would you do | subject: survival (run 00:21 UTC)
