@@ -58,14 +58,16 @@ Copy `stories/kitchen-text/audio.py`, rewrite its cue table for the new story (s
 1. Host the file on the single `upload` branch, replacing whatever is there (branch deletes are blocked; force-push works):
    in a scratch clone: `git checkout --orphan tmp && git rm -rq --cached . && mkdir -p videos && cp <mp4> videos/<slug>.mp4 && git add videos && git commit -m <slug> && git push -f origin tmp:upload`.
    URL: `https://raw.githubusercontent.com/isizaqout-design/my-shorts/upload/videos/<slug>.mp4` (must be < 100 MB).
-2. Upload with **Metricool** (Windsor's free plan allows only 1 YouTube upload per day):
-   `createScheduledPost` blogId 8837559, date = now + 5 min (timezone Indian/Mayotte), info:
-   `{"autoPublish": true, "draft": false, "descendants": [], "firstCommentText": "", "hasNotReadNotes": false, "shortener": false, "mediaAltText": [],
-     "media": ["<raw URL>"], "providers": [{"network": "youtube"}], "publicationDate": {"dateTime": "<local time>", "timezone": "Indian/Mayotte"},
-     "text": "<description>", "youtubeData": {"title": "<title>", "type": "short", "privacy": "public", "category": "FILM_ANIMATION", "madeForKids": false,
-     "tags": ["shorts","viral","fyp","foryou","foryoupage","trending","viral video","youtube shorts","trending shorts","viral shorts"]}}`
-   Then poll `getScheduledPosts` until the YouTube status is published and note the link. If Metricool refuses (plan limit), fall back to
-   Windsor `execute_action` youtube `upload_video` (privacy_status "public", made_for_kids false, same tags) — limit 1/day on its free plan.
+2. Upload with **Windsor** FIRST (owner is paying for Windsor Basic: up to 100 YouTube uploads/day):
+   Windsor `execute_action` connector `youtube`, account from get_connectors (194709), action `upload_video`:
+   video_url = the raw `upload` branch URL, title, description, made_for_kids false, privacy_status "public", category_id "24",
+   tags ["shorts","viral","fyp","foryou","foryoupage","trending","viral video","youtube shorts","trending shorts","viral shorts"].
+   If Windsor refuses (plan/daily limit or error), fall back to **Metricool** `createScheduledPost` blogId 8837559, date = now + 5 min
+   (timezone Indian/Mayotte), info: `{"autoPublish": true, "draft": false, "descendants": [], "firstCommentText": "", "hasNotReadNotes": false,
+     "shortener": false, "mediaAltText": [], "media": ["<raw URL>"], "providers": [{"network": "youtube"}],
+     "publicationDate": {"dateTime": "<local time>", "timezone": "Indian/Mayotte"}, "text": "<description>",
+     "youtubeData": {"title": "<title>", "type": "short", "privacy": "public", "category": "FILM_ANIMATION", "madeForKids": false, "tags": [same tags]}}`
+   and poll `getScheduledPosts` until published. If both refuse, go to step 3b.
    Description = 1-2 hook sentences + a subscribe line + the pinned-comment text ("📌 …" a question to viewers) + #shorts #viral #fyp #foryou #trending.
    Title = the hook title (≤ 60 chars, curiosity, no lies) + " #shorts #viral" at the end (exactly these two hashtags in the title, the rest stay in the description). HARD LIMIT: the full title including " #shorts #viral" must be at most 100 characters (YouTube's maximum) — count it with len() before uploading and shorten the hook if needed. The MP4 must be < 90 MB: if finish.sh says TOO BIG, re-run it with the CRF it suggests.
 3. Leave the upload branch as is (the next run overwrites it).
