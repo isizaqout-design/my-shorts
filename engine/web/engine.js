@@ -225,6 +225,8 @@ const dofMat = new THREE.ShaderMaterial({
 const overlayCanvas = document.createElement("canvas"); overlayCanvas.width = W; overlayCanvas.height = H;
 export const overlay = overlayCanvas.getContext("2d");
 const overlayTex = new THREE.CanvasTexture(overlayCanvas); overlayTex.colorSpace = THREE.SRGBColorSpace;
+/** true = overlay colours are shown exactly as drawn (opt-in per story; older stories were tuned with the darker decode) */
+export const overlayRaw = (on) => { overlayTex.colorSpace = on ? THREE.NoColorSpace : THREE.SRGBColorSpace; overlayTex.needsUpdate = true; };
 const finalMat = new THREE.ShaderMaterial({
   uniforms: { tC: { value: null }, tO: { value: overlayTex }, sat: { value: 1.08 }, gain: { value: new THREE.Vector3(1, 1, 1) }, lift: { value: new THREE.Vector3(0, 0, 0) },
     vig: { value: 0.28 }, flash: { value: 0 }, flashCol: { value: new THREE.Color(1, 1, 1) }, fade: { value: 0 },

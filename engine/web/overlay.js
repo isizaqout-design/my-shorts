@@ -11,9 +11,9 @@ const chunks = (PH) => {
   if (chunkCache.has(PH)) return chunkCache.get(PH);
   const out = [];
   for (const p of PH.phrases) {
-    const words = p.text.replace(/[“”]/g, '"').split(/\s+/).filter(Boolean);
+    const words = p.text.replace(/[“”]/g, '"').split(/[ \n]+/).filter(Boolean);
     const groups = []; let cur = [];
-    for (const w of words) { cur.push(w); if (cur.length === 3 || /[.,!?:;]["]?$/.test(w)) { groups.push(cur); cur = []; } }
+    for (const w0 of words) { const brk = w0.endsWith("|"), w = brk ? w0.slice(0, -1) : w0; /* "word|" forces a chunk break */ cur.push(w); if (brk || cur.length === 3 || /[.,!?:;]["]?$/.test(w)) { groups.push(cur); cur = []; } }
     if (cur.length) groups.push(cur);
     const tot = words.join(" ").length, dur = p.end - p.start; let t = p.start;
     for (const g of groups) {
