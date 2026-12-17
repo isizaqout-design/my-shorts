@@ -43,7 +43,7 @@ export const LOOK = {
   refill: { skin: "#8a5636", nose: "#7a4428", shirt: "#2f66e0", shorts: "#22336e", hair: "#1d1a26", cap: "#ffcf3a", stache: "#1d1a26", foot: "#2b2b38", boots: true, badge: true },
 };
 const POSE = { hang: [[178, 590], [196, 700]], ring: [[200, 560], [208, 650]], up: [[216, 420], [214, 150]], up2: [[226, 450], [250, 210]], cheeks: [[220, 560], [132, 372]], shrug: [[215, 610], [275, 440]], wave: [[230, 400], [270, 190]], chest: [[190, 620], [70, 560]], chin: [[190, 620], [70, 420]], hips: [[235, 560], [110, 690]], press: [[200, 500], [150, 420]] };
-const face = (g, C, s) => {
+export const face = (g, C, s) => {
   const e = s.expr ?? "neutral", [lx, ly] = s.look ?? [0, 0], cx = 400, cy = 270;
   C.hairBack?.(g, s);
   // ears, head
